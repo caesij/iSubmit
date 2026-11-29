@@ -45,7 +45,7 @@ def get_admin_dashboard_data():
         .select_related(
             'faculty',
             'faculty__faculty_profile',
-            'requirement',
+            'requirement__period',
             'slot__course',
             'slot__program',
         )

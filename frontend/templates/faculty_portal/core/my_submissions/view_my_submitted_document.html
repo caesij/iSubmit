@@ -1,53 +1,44 @@
 {% extends 'faculty_portal/base.html' %}
-{% block css_modules %}submissions view-my-submitted-document-page{% endblock %}
-{% load static %}
-
-{% block title %}View Document - iSubmit{% endblock %}
+{% load static core_extras %}
+{% block css_modules %}document-file-view-page{% endblock %}
+{% block title %}{{ submitted_document.requirement.requirement_title }} - My Submissions{% endblock %}
 {% block heading %}My Submissions{% endblock %}
-{% block topbar_subtitle %}Monitor submission progress and document status{% endblock %}
-{% block extra_css %}{% endblock %}
-
+{% block topbar_subtitle %}Submission details and review status{% endblock %}
 {% block content %}
-<div class="submission-bin-container">
-    <div class="page-header">
-        <h1>Document Details</h1>
+<div class="dfv-wrap">
+  <a href="{% url 'faculty_portal:my_submissions' %}" class="dfv-back">
+    <img src="{% static 'images/Back Arrow Left.svg' %}" alt=""> Back
+  </a>
+  <div class="dfv-title-row">
+    <div><h1>{{ submitted_document.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=submitted_document %}</div>
+    <div class="uploaded-by">Uploaded by you</div>
+  </div>
+  <div class="dfv-grid">
+    <div class="dfv-viewer">
+      <div class="dfv-viewer-header"><span class="dfv-viewer-name">{{ submitted_document.document_file.name|cut:"submissions/" }}</span><span class="dfv-viewer-date">Submitted {{ submitted_document.submitted_at|display_date:request.user }}</span></div>
+      <div class="dfv-viewer-body"><div class="dfv-page-area"><embed src="{{ submitted_document.document_file.url }}#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf"></div></div>
     </div>
-
-    <p><strong>Requirement:</strong> {{ uploaded_document.requirement.requirement_title }}</p>
-    <p><strong>Category:</strong> {{ uploaded_document.requirement.category }}</p>
-    <p><strong>Status:</strong> {{ uploaded_document.status.label }}</p>
-    <p><strong>Uploaded:</strong> {{ uploaded_document.draft_created_at }}</p>
-    <p><strong>Last Updated:</strong> {{ uploaded_document.draft_updated_at }}</p>
-
-    {% if uploaded_document.draft_file %}
-        {% with file_name=uploaded_document.draft_file.name|lower %}
-            <div class="document-preview">
-                {% if file_name|slice:"-4:" == '.pdf' %}
-                    <!-- PDF: native browser viewer -->
-                    <iframe
-                        src="{{ uploaded_document.draft_file.url }}#toolbar=0&navpanes=0&scrollbar=0"
-                        width="100%"
-                        height="700px"
-                        class="document-preview-frame">
-                    </iframe>
-                {% else %}
-                    <!-- DOCX / XLSX / other: no in-browser preview, offer download -->
-                    <div class="preview-fallback">
-                        <p>Preview isn't available for this file type.</p>
-                        <a href="{{ uploaded_document.draft_file.url }}" download class="btn-continue">
-                            &#8681; Download {{ uploaded_document.draft_file.name }}
-                        </a>
-                    </div>
-                {% endif %}
-            </div>
-        {% endwith %}
-    {% else %}
-        <p>No file uploaded yet.</p>
-    {% endif %}
-
-    <br>
-    <a href="{% url 'faculty_portal:upload_files' %}">&larr; Back to Submission Bin</a>
+    <aside class="dfv-panel">
+      <div class="dfv-card">
+        <h2>Document Details</h2>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Program</span><span class="value">{{ submitted_document.assigned_program_name|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ submitted_document.assigned_section|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ submitted_document.requirement.period.get_semester_display }} · A.Y. {{ submitted_document.requirement.period.academic_year }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Submitted</span><span class="value">{{ submitted_document.submitted_at|display_date:request.user }} {{ submitted_document.submitted_at|display_time:request.user }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Deadline</span><span class="value">{{ submitted_document.requirement.deadline|display_date:request.user }} {{ submitted_document.requirement.deadline|display_time:request.user }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Approval Date</span><span class="value">{% if submitted_document.approved_at %}{{ submitted_document.approved_at|display_date:request.user }} {{ submitted_document.approved_at|display_time:request.user }}{% else %}—{% endif %}</span></div></div>
+      </div>
+      <div class="dfv-card">
+        <h2>Submission Status</h2><div class="dfv-status-value">{{ submitted_document.get_status_display }}</div>
+        {% if submitted_document.review_remarks %}<p class="dfv-status-note">{{ submitted_document.review_remarks }}</p>{% endif %}
+      </div>
+      <div class="dfv-card">
+        <h2>Review Information</h2>
+        {% if submitted_document.reviewed_by %}<div class="dfv-review-item"><span class="label">Reviewed by</span><span class="value">{{ submitted_document.reviewed_by.get_full_name }}</span></div>{% endif %}
+        {% if submitted_document.approved_by %}<div class="dfv-review-item"><span class="label">Approved by</span><span class="value">{{ submitted_document.approved_by.get_full_name }}</span></div>{% endif %}
+        {% if not submitted_document.reviewed_by and not submitted_document.approved_by %}<span class="dfv-empty">No review information available.</span>{% endif %}
+      </div>
+    </aside>
+  </div>
 </div>
-
-
 {% endblock %}

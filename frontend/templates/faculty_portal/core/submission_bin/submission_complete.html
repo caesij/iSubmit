@@ -146,6 +146,7 @@ Upload and manage academic documents
 
                                     <div class="file-name">
                                         {{ doc.requirement.requirement_title }}
+                                        {% include 'shared/_late_badge.html' with submission=doc %}
                                     </div>
 
                                     {% if doc.document_file %}
@@ -180,30 +181,11 @@ Upload and manage academic documents
 
                         <td>
 
-                            {% if doc.status == 'RESUBMITTED' and doc.resubmitted_at %}
-
-                                <div>
-                                    {{ doc.resubmitted_at|display_date:request.user }}
-                                </div>
-
-                                <div class="text-sub">
-                                    {{ doc.resubmitted_at|display_time:request.user }}
-                                </div>
-
-                            {% elif doc.initially_submitted_at %}
-
-                                <div>
-                                    {{ doc.initially_submitted_at|display_date:request.user }}
-                                </div>
-
-                                <div class="text-sub">
-                                    {{ doc.initially_submitted_at|display_time:request.user }}
-                                </div>
-
+                            {% if doc.submitted_at %}
+                                <div>{{ doc.submitted_at|display_date:request.user }}</div>
+                                <div class="text-sub">{{ doc.submitted_at|display_time:request.user }}</div>
                             {% else %}
-
                                 &mdash;
-
                             {% endif %}
 
                         </td>

@@ -143,7 +143,6 @@ def notify_users(
     role_settings_checked=False,
     return_user_ids=False,
 ):
-    """Notify an explicit user queryset/list, applying role and user settings."""
     if hasattr(users, 'filter'):
         recipients = list(users.filter(is_active=True).distinct())
     else:
@@ -300,7 +299,6 @@ def notify_role_subscribers(
     email_message=None,
     send_email_notification=True,
 ):
-    """Notify active users whose roles have enabled this specific event."""
     enabled_role_ids = RoleNotificationSetting.objects.filter(
         notification_type=notification_type,
         enabled=True,

@@ -126,7 +126,8 @@ def faculty_submission_bins_view(request, faculty_id):
 
     submissions = all_submissions.select_related(
     *TITLE_RELATED,
-        'reviewed_by'
+        'reviewed_by',
+        'approved_by'
     ).order_by(
         '-requirement__period__deadline',
         'requirement__order',

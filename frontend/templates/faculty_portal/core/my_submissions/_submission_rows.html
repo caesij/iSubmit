@@ -1,75 +1,49 @@
 {% load static core_extras %}
-
 {% for doc in submitted_documents %}
     <tr>
+        <td><input type="checkbox" name="selected_documents" value="{{ doc.id }}"></td>
         <td>
-            <input
-                type="checkbox"
-                name="selected_documents"
-                value="{{ doc.id }}"
-            >
-        </td>
-        <td>
-            <a
-                href="{% url 'faculty_portal:view_my_submitted_document' doc.id %}"
-                class="file-cell file-link"
-                title="View {{ doc.requirement.requirement_title }}"
-            >
-                <img
-                    class="file-icon"
-                    src="{% static 'images/PDF.svg' %}"
-                    alt="PDF file"
-                >
+            <a href="{% url 'faculty_portal:view_my_submitted_document' doc.id %}" class="file-cell file-link" title="View {{ doc.requirement.requirement_title }}">
+                <img class="file-icon" src="{% static 'images/PDF.svg' %}" alt="PDF file">
                 <div>
-                    <div class="file-name">
-                        {{ doc.requirement.requirement_title }}
-                    </div>
-                    <div class="file-size">
-                        {{ doc.document_file.size|filesizeformat }}
-                    </div>
+                    <div class="file-name">{{ doc.requirement.requirement_title }}</div>
+                    <div class="file-size">{{ doc.document_file.size|filesizeformat }}</div>
+                    {% include 'shared/_late_badge.html' with submission=doc %}
                 </div>
             </a>
         </td>
-        <td>{{ doc.requirement.category }}</td>
+        <td>{{ doc.assigned_program_name|default:'—' }}</td>
+        <td>{{ doc.assigned_section|default:'—' }}</td>
         <td>
-            {% if doc.status == 'RESUBMITTED' and doc.resubmitted_at %}
-                <div>                                {{ doc.resubmitted_at|display_date:request.user }}</div>
-                <div class="text-sub">                                {{ doc.resubmitted_at|display_time:request.user }}</div>
-            {% else %}
-                <div>                                {{ doc.initially_submitted_at|display_date:request.user }}</div>
-                <div class="text-sub">                                {{ doc.initially_submitted_at|display_time:request.user }}</div>
-            {% endif %}
+            <div>{{ doc.requirement.period.get_semester_display }}</div>
+            <div class="text-sub">A.Y. {{ doc.requirement.period.academic_year }}</div>
         </td>
         <td>
-            <div>                        {{ doc.requirement.deadline|display_date:request.user }}</div>
-            <div class="text-sub">                        {{ doc.requirement.deadline|display_time:request.user }}</div>
+            <div>{{ doc.submitted_at|display_date:request.user }}</div>
+            <div class="text-sub">{{ doc.submitted_at|display_time:request.user }}</div>
         </td>
         <td>
-            {% if doc.status == 'APPROVED' %}
-                <span class="pill pill-approved">Approved</span>
-            {% elif doc.status == 'NEEDS_REVISION' %}
-                <span class="pill pill-revision">Needs Revision</span>
-            {% elif doc.status == 'UNDER_REVIEW' %}
-                <span class="pill pill-review">Under Review</span>
-            {% elif doc.status == 'PENDING_APPROVAL' %}
-                <span class="pill pill-review">Pending Approval</span>
-            {% else %}
-                <span class="pill pill-submitted">{{ doc.get_status_display }}</span>
-            {% endif %}
+            <div>{{ doc.requirement.deadline|display_date:request.user }}</div>
+            <div class="text-sub">{{ doc.requirement.deadline|display_time:request.user }}</div>
         </td>
         <td>
-            {% if doc.reviewed_by %}
-                <div>{{ doc.reviewed_by.get_full_name }}</div>
-                <div class="text-sub">{{ doc.reviewed_by.get_role_display }}</div>
-            {% else %}
-                &mdash;
-            {% endif %}
+            {% if doc.approved_at %}
+                <div>{{ doc.approved_at|display_date:request.user }}</div>
+                <div class="text-sub">{{ doc.approved_at|display_time:request.user }}</div>
+            {% else %}—{% endif %}
+        </td>
+        <td>
+            {% if doc.status == 'APPROVED' %}<span class="pill pill-approved">Approved</span>
+            {% elif doc.status == 'NEEDS_REVISION' %}<span class="pill pill-revision">Needs Revision</span>
+            {% elif doc.status == 'UNDER_REVIEW' %}<span class="pill pill-review">Under Review</span>
+            {% elif doc.status == 'PENDING_APPROVAL' %}<span class="pill pill-review">Pending Approval</span>
+            {% else %}<span class="pill pill-submitted">{{ doc.get_status_display }}</span>{% endif %}
+        </td>
+        <td>
+            {% if doc.reviewed_by %}<div>{{ doc.reviewed_by.get_full_name }}</div><div class="text-sub">{{ doc.reviewed_by.get_role_display }}</div>
+            {% else %}&mdash;{% endif %}
         </td>
     </tr>
 {% empty %}
-    <tr>
-        <td colspan="7" class="text-center py-4">
-            No submissions found.
-        </td>
-    </tr>
+    <tr><td colspan="10" class="text-center py-4">No submissions found.</td></tr>
 {% endfor %}

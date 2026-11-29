@@ -245,14 +245,10 @@
                                 </span>
                             </td>
 
-                            <td>{{ submission.requirement.requirement_title }}</td>
+                            <td>{{ submission.requirement.requirement_title }} {% include 'shared/_late_badge.html' with submission=submission %}</td>
 
                             <td>
-                                {% if submission.status == 'RESUBMITTED' and submission.resubmitted_at %}
-                                    {{ submission.resubmitted_at|display_date:request.user }}
-                                {% else %}
-                                    {{ submission.initially_submitted_at|display_date:request.user }}
-                                {% endif %}
+                                {{ submission.submitted_at|display_date:request.user }}
                             </td>
 
                             <td>
@@ -420,7 +416,7 @@
                         ${submission.faculty_type}
                     </span>
                 </td>
-                <td>${submission.bin_title}</td>
+                <td>${submission.bin_title} ${submission.is_late ? '<span class="document-late-badge">Late</span>' : ''}</td>
                 <td>${submission.latest_submission_date}</td>
                 <td>
                     <a href="${submission.faculty_bins_url}" class="view-bins-link">

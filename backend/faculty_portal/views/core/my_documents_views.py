@@ -17,7 +17,11 @@ def all_documents_view(request):
     submissions = active_document_queryset().filter(
         faculty=request.user,
         status=DocumentSubmission.SubmissionStatus.APPROVED
-    ).select_related('requirement')
+    ).select_related(
+        'requirement__period',
+        'slot__program',
+        'slot__course',
+    )
 
     return _render_repository(
         request, submissions,
@@ -34,7 +38,11 @@ def pinned_documents_view(request):
         faculty=request.user,
         status=DocumentSubmission.SubmissionStatus.APPROVED,
         is_pinned=True
-    ).select_related('requirement')
+    ).select_related(
+        'requirement__period',
+        'slot__program',
+        'slot__course',
+    )
 
     return _render_repository(
         request, submissions,
@@ -64,7 +72,13 @@ def toggle_pin_view(request, document_id):
 @require_http_methods(['GET'])
 def document_file_view(request, document_id, source='all'):
     document = get_object_or_404(
-        active_document_queryset().select_related('requirement'),
+        active_document_queryset().select_related(
+            'requirement__period',
+            'slot__program',
+            'slot__course',
+            'reviewed_by',
+            'approved_by',
+        ),
         pk=document_id,
         faculty=request.user,
         status=DocumentSubmission.SubmissionStatus.APPROVED

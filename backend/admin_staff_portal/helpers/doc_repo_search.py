@@ -71,15 +71,18 @@ def _all_terms_match_fields(fields, terms):
     return matches
 
 
+def order_by_submitted_at(submissions, sort_by='newest'):
+    direction = 'effective_submitted_at' if sort_by == 'oldest' else '-effective_submitted_at'
+    return submissions.annotate(
+        effective_submitted_at=Coalesce('resubmitted_at', 'initially_submitted_at')
+    ).order_by(direction)
+
+
 def search_documents(submissions, query, sort_by='newest'):
     query = (query or '').strip()
 
     if not query:
-        return submissions.order_by(
-            'initially_submitted_at'
-            if sort_by == 'oldest'
-            else '-initially_submitted_at'
-        )
+        return order_by_submitted_at(submissions, sort_by)
 
     terms = re.findall(r"[\w']+", query, flags=re.UNICODE)[:MAX_FUZZY_TERMS]
 
@@ -132,6 +135,7 @@ def search_documents(submissions, query, sort_by='newest'):
         'full_text_match': Exists(full_text_matches),
         'full_text_rank': Coalesce(Subquery(full_text_matches.values('search_rank')[:1]), Value(0.0),),
         'fuzzy_title_count': fuzzy_title_count,
+        'effective_submitted_at': Coalesce('resubmitted_at', 'initially_submitted_at'),
 
         'match_tier': Case(
             *match_tier_conditions,
@@ -161,9 +165,9 @@ def search_documents(submissions, query, sort_by='newest'):
         )
 
     date_ordering = (
-        'initially_submitted_at' 
+        'effective_submitted_at'
         if sort_by == 'oldest'
-        else '-initially_submitted_at'
+        else '-effective_submitted_at'
     )
 
     return results.filter(matches).order_by(

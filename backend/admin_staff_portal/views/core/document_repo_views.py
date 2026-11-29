@@ -3,12 +3,13 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from accounts.decorators import access_required
+from accounts.decorators import access_required, access_any_required
 from audits.models import AuditEvent
 from audits.services import record_audit_event
 from submissions.models import DocumentMetadata, DocumentSubmission
@@ -195,20 +196,40 @@ def permanently_delete_document_view(request, document_id):
     return bulk_permanently_delete_document_view(request)
 
 
-@access_required('access_document_repository')
+@access_any_required('access_document_repository', 'access_document_archive')
 @require_http_methods(['GET'])
 def document_file_view(request, document_id):
+    visibility = Q(pk__in=[])
+    if request.user.has_perm('accounts.access_document_repository'):
+        visibility |= Q(is_archived=False)
+    if request.user.has_perm('accounts.access_document_archive'):
+        visibility |= Q(is_archived=True)
+
     document = get_object_or_404(
-        DocumentSubmission.objects.select_related('requirement', 'faculty'),
+        DocumentSubmission.objects.select_related(
+            'requirement__period',
+            'faculty',
+            'faculty__faculty_profile',
+            'slot__program',
+            'slot__course',
+            'reviewed_by',
+            'approved_by',
+        ).filter(visibility),
         pk=document_id,
-        status=DocumentSubmission.SubmissionStatus.APPROVED
+        status=DocumentSubmission.SubmissionStatus.APPROVED,
     )
 
+    back_url_name = (
+        'admin_staff_portal:document_archive'
+        if document.is_archived and request.user.has_perm('accounts.access_document_archive')
+        else 'admin_staff_portal:document_repo'
+    )
     context = {
         'document': document,
         'metadata': DocumentMetadata.objects.filter(
             submission=document
-        ).order_by('-version_number').first()
+        ).order_by('-version_number').first(),
+        'back_url_name': back_url_name,
     }
 
     return render(request, f'{TEMPLATE_DIR}/document_file_view.html', context)

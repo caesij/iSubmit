@@ -565,8 +565,6 @@ def _refine(field_type, value, entity_spans):
 
 
 class _Context:
-    """Reads entity spans from the document that was already processed by spaCy."""
-
     def __init__(self, doc):
         self.entities = tuple(
             (entity.start_char, entity.end_char, entity.label_) for entity in doc.ents

@@ -537,7 +537,7 @@ html:where([data-portal="admin-staff"]),
     border-bottom: 1px solid #f3f4f6;
 }
 
-:where([data-portal="admin-staff"]) .global-search-document-category {
+:where([data-portal="admin-staff"]) .global-search-document-module {
     display: block;
     margin-bottom: 4px;
     color: #777;
@@ -7950,7 +7950,7 @@ html:where([data-css~="submissions"]),
             text-decoration: underline;
         }
 
-        :where([data-page="search-results"]) .document-category {
+        :where([data-page="search-results"]) .document-module {
             display: block;
             margin-bottom: 4px;
             color: #7b8490;
@@ -9265,4 +9265,20 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
   :where([data-css~="audit-module-styles"]) .audit-tabs { gap: 18px; }
   :where([data-css~="audit-module-styles"]) .audit-tab { font-size: 12px; }
   :where([data-css~="audit-module-styles"]) .audit-pagination { align-items: flex-start; flex-direction: column; padding: 12px 14px; }
+}
+
+/* Shared marker for submissions received after their deadline. */
+.document-late-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 0.4rem;
+    padding: 0.16rem 0.45rem;
+    border-radius: 999px;
+    background: #fff1f0;
+    color: #b42318;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: middle;
+    white-space: nowrap;
 }

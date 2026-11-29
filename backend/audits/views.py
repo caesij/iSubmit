@@ -175,7 +175,7 @@ def reset_access_attempt_view(request, attempt_id):
     ip_address = attempt.ip_address
     attempt_id_value = str(attempt.pk)
 
-    # Axes' public reset helper clears the actual lockout records used by its backend.
+    # Axes' public reset helper clears the actual lockout records
     reset_filters = {}
     if username:
         reset_filters['username'] = username
@@ -187,7 +187,6 @@ def reset_access_attempt_view(request, attempt_id):
     else:
         attempt.delete()
 
-    # The project also keeps an account-level lock flag for its login form.
     if username:
         User.objects.filter(email__iexact=username, is_locked_out=True).update(
             is_locked_out=False,

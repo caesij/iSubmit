@@ -23,7 +23,9 @@ def get_staff_dashboard_data():
     submissions = active_document_queryset().select_related(
         'faculty',
         'faculty__faculty_profile',
-        'requirement',
+        'requirement__period',
+        'slot__program',
+        'slot__course',
     )
     
     pending_review_statuses = [

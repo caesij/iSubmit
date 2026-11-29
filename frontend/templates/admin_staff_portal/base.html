@@ -47,7 +47,7 @@
                         <li class="nav-item">
                             <a
                                 class="nav-link {% if current_url == 'admin_dashboard' or current_url == 'staff_dashboard' %}active{% endif %}"
-                                href="{% if request.user.role == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
+                                href="{% if request.user.role.code == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role.code == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
                             >
                                 <span class="icon">
                                     <img src="{% static 'images/dashboard.svg' %}" alt="Dashboard icon">
@@ -308,6 +308,7 @@
                             data-global-search-dropdown
                             hidden
                         >
+{% if perms.accounts.access_user_management or perms.accounts.access_faculty_submissions or perms.accounts.access_document_repository or perms.accounts.access_document_archive %}
                             <div class="global-search-advanced">
 
                                 <div class="global-search-advanced-heading">
@@ -346,6 +347,7 @@
                                 </div>
 
                             </div>
+                            {% endif %}
 
                             <div
                                 class="global-search-menu"

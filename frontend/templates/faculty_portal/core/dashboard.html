@@ -183,10 +183,10 @@
                                 class="overview-icon"
                             >
                             <div>
-                                <div class="overview-name">{{ sub.requirement.requirement_title }}</div>
+                                <div class="overview-name">{{ sub.requirement.requirement_title }} {% include 'shared/_late_badge.html' with submission=sub %}</div>
                                 <div class="overview-when">
-                                    {{ sub.initially_submitted_at|display_date:request.user }} •
-                                    {{ sub.initially_submitted_at|display_time:request.user }}
+                                    {{ sub.submitted_at|display_date:request.user }} •
+                                    {{ sub.submitted_at|display_time:request.user }}
                                 </div>
                             </div>
                         </div>
@@ -335,7 +335,7 @@
                                     class="overview-icon"
                                 >
                                 <div>
-                                    <div class="overview-name">${sub.title}</div>
+                                    <div class="overview-name">${sub.title} ${sub.is_late ? '<span class="document-late-badge">Late</span>' : ''}</div>
                                     <div class="overview-when">${sub.date} • ${sub.time}</div>
                                 </div>
                             </div>
