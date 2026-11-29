@@ -9,104 +9,116 @@
 
 {% block content %}
 <div class="profile-card faculty-profile-card">
-    <div class="profile-section-heading">
-        <div>
-            <h2>Profile Information</h2>
-            <p>Your personal and professional details</p>
-        </div>
-        <button type="button" class="profile-edit" id="profile-edit-button">
-            <img src="{% static 'images/Edit Profile.svg' %}" alt="">
-            Edit Profile
-        </button>
-    </div>
-
-    <div class="profile-summary">
-        <div class="profile-identity">
-            <div class="profile-avatar">
-                {% if request.user.profile_picture %}
-                    <img src="{{ request.user.profile_picture.url }}" alt="Profile photo">
-                {% else %}
-                    <img src="{% static 'images/default profile.jpg' %}" alt="Default profile photo">
-                {% endif %}
-                <button
-                    type="button"
-                    class="profile-picture-edit"
-                    id="profile-picture-edit-button"
-                    aria-label="Change profile picture"
-                >
-                    <img src="{% static 'images/Edit Profile Picture.svg' %}" alt="">
-                </button>
-            </div>
-            <strong>{{ request.user.get_full_name }}</strong>
-            <span>{{ request.user.get_role_display }}</span>
-            <small>{% if request.user.faculty_profile.faculty_type %}{{ request.user.get_faculty_type_display }}{% endif %}</small>
-        </div>
-
-        <div class="profile-details">
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Faculty ID Profile.svg' %}" alt="">Faculty ID</span>
-                <strong>{{ request.user.employee_ID|default:'Not provided' }}</strong>
-            </div>
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Email Profile.svg' %}" alt="">Institutional Email Address</span>
-                <strong>{{ request.user.email }}</strong>
-            </div>
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Program Department Profile.svg' %}" alt="">Program / Department</span>
-                <strong>Not provided</strong>
-            </div>
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Contact Numbe Profile.svg' %}" alt="">Contact Number</span>
-                <strong>Not provided</strong>
-            </div>
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Position Profile.svg' %}" alt="">Position</span>
-                <strong>{{ request.user.get_role_display }}</strong>
-            </div>
-            <div class="profile-detail">
-                <span><img src="{% static 'images/Faculty Type Profile.svg' %}" alt="">Faculty Type</span>
-                <strong>{% if request.user.faculty_profile.faculty_type %}{{ request.user.get_faculty_type_display }}{% else %}Not applicable{% endif %}</strong>
-            </div>
-        </div>
-    </div>
-
-    <form method="POST" enctype="multipart/form-data" class="profile-form" id="profile-edit-form" hidden>
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        class="profile-form profile-inline-form{% if form.errors %} is-editing{% endif %}"
+        data-profile-form
+        data-initial-first-name="{{ request.user.first_name|default_if_none:'' }}"
+        data-initial-middle-name="{{ request.user.middle_name|default_if_none:'' }}"
+        data-initial-last-name="{{ request.user.last_name|default_if_none:'' }}"
+        data-initial-email="{{ request.user.email|default_if_none:'' }}"
+        data-start-editing="{% if form.errors %}true{% else %}false{% endif %}"
+    >
         {% csrf_token %}
-        {% for field in form.visible_fields %}
-            <div class="profile-field{% if field.errors %} has-error{% endif %}">
-                {{ field.label_tag }}
-                {{ field }}
-                {% for error in field.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+        <div class="profile-picture-upload" hidden>{{ form.profile_picture }}</div>
+
+        <div class="profile-section-heading">
+            <div>
+                <h2>Profile Information</h2>
+                <p>View and update your personal and faculty details.</p>
             </div>
-        {% endfor %}
-        <div class="profile-actions">
-            <button type="submit" class="profile-save">Save Changes</button>
+            <div class="profile-toolbar">
+                <button type="button" class="profile-edit" data-profile-edit-toggle aria-expanded="{% if form.errors %}true{% else %}false{% endif %}" aria-controls="profile-summary" {% if form.errors %}hidden{% endif %}>
+                    <img src="{% static 'images/Edit Profile.svg' %}" alt="">
+                    Edit Profile
+                </button>
+                <div class="profile-edit-actions" data-profile-edit-actions {% if not form.errors %}hidden{% endif %}>
+                    <button type="button" class="profile-cancel" data-profile-cancel>Cancel</button>
+                    <button type="submit" class="profile-save">Save Changes</button>
+                </div>
+            </div>
+        </div>
+
+        {{ form.non_field_errors }}
+
+        <div class="profile-summary" id="profile-summary">
+            <div class="profile-identity">
+                <div class="profile-avatar">
+                    {% if request.user.profile_picture %}
+                        <img src="{{ request.user.profile_picture.url }}" alt="Profile photo" data-profile-photo-preview>
+                    {% else %}
+                        <img src="{% static 'images/default profile.jpg' %}" alt="Default profile photo" data-profile-photo-preview>
+                    {% endif %}
+                    <button
+                        type="button"
+                        class="profile-picture-edit"
+                        data-profile-picture-trigger
+                        aria-label="Change profile picture"
+                        title="Change profile picture"
+                    >
+                        <img src="{% static 'images/Edit Profile Picture.svg' %}" alt="">
+                    </button>
+                </div>
+
+                <strong data-profile-display {% if form.errors %}hidden{% endif %}>{{ request.user.get_full_name }}</strong>
+                <div class="profile-name-fields" data-profile-edit-control {% if not form.errors %}hidden{% endif %}>
+                    <div class="profile-name-field">
+                        <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }} <span class="profile-required-mark" aria-hidden="true"></span></label>
+                        {{ form.first_name }}
+                        {% for error in form.first_name.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="profile-name-field">
+                        <label for="{{ form.middle_name.id_for_label }}">{{ form.middle_name.label }}</label>
+                        {{ form.middle_name }}
+                        {% for error in form.middle_name.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="profile-name-field">
+                        <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }} <span class="profile-required-mark" aria-hidden="true"></span></label>
+                        {{ form.last_name }}
+                        {% for error in form.last_name.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+                <span>{{ request.user.role.group.name }}</span>
+                <small>{% if request.user.faculty_profile.faculty_type %}{{ request.user.faculty_profile.get_faculty_type_display }}{% else %}Faculty type not provided{% endif %}</small>
+                {% for error in form.profile_picture.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+            </div>
+
+            <div class="profile-details">
+                <div class="profile-detail">
+                    <span><img src="{% static 'images/Faculty ID Profile.svg' %}" alt="">Faculty ID</span>
+                    <strong>{{ request.user.employee_ID|default:'Not provided' }}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span><img src="{% static 'images/Email Profile.svg' %}" alt="">Institutional Email Address</span>
+                    <strong data-profile-display {% if form.errors %}hidden{% endif %}>{{ request.user.email }}</strong>
+                    <div class="profile-inline-control" data-profile-edit-control {% if not form.errors %}hidden{% endif %}>
+                        <label for="{{ form.email.id_for_label }}">{{ form.email.label }} <span class="profile-required-mark" aria-hidden="true"></span></label>
+                        {{ form.email }}
+                        {% for error in form.email.errors %}<span class="profile-error">{{ error }}</span>{% endfor %}
+                    </div>
+                </div>
+                <div class="profile-detail">
+                    <span><img src="{% static 'images/Program Department Profile.svg' %}" alt="">Assigned Programs</span>
+                    <strong>
+                        {% for program in request.user.faculty_profile.assigned_programs.all %}
+                            <span class="profile-program-name" title="{{ program.program_name }}">{{ program.short_name }}</span>{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Not assigned
+                        {% endfor %}
+                    </strong>
+                </div>
+                <div class="profile-detail">
+                    <span><img src="{% static 'images/Faculty Type Profile.svg' %}" alt="">Faculty Type</span>
+                    <strong>{% if request.user.faculty_profile.faculty_type %}{{ request.user.faculty_profile.get_faculty_type_display }}{% else %}Not provided{% endif %}</strong>
+                </div>
+                <div class="profile-detail">
+                    <span><img src="{% static 'images/Account Status Profile.svg' %}" alt="">Account Status</span>
+                    <strong>{{ request.user.is_active|yesno:'Active,Inactive' }}</strong>
+                </div>
+            </div>
         </div>
     </form>
 </div>
-
-<script>
-document.getElementById("profile-edit-button").addEventListener("click", function () {
-    const form = document.getElementById("profile-edit-form");
-    const card = this.closest(".profile-card");
-    form.hidden = !form.hidden;
-    card.classList.toggle("is-editing", !form.hidden);
-    this.textContent = form.hidden ? "Edit Profile" : "Cancel Editing";
-});
-
-document.getElementById("profile-picture-edit-button").addEventListener("click", function () {
-    const fileInput = document.querySelector("#profile-edit-form input[type='file']");
-    if (fileInput) {
-        fileInput.addEventListener("change", function () {
-            const form = document.getElementById("profile-edit-form");
-            const editButton = document.getElementById("profile-edit-button");
-            const card = editButton.closest(".profile-card");
-            form.hidden = false;
-            card.classList.add("is-editing");
-            editButton.textContent = "Cancel Editing";
-        }, { once: true });
-        fileInput.click();
-    }
-});
-</script>
+<script src="{% static 'js/profile-inline-edit.js' %}" defer></script>
 {% endblock %}

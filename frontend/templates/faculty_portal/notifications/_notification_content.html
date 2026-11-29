@@ -1,128 +1,48 @@
-
-
 <div class="notifications-page">
-    <div class="notifications-header">
-        <div>
-            <h2>Notifications</h2>
-            <p>View and manage your notifications.</p>
-        </div>
+    <div class="notification-filters">
+        <form method="get" class="notification-filter-form">
+            <div class="notification-filter-group">
+                <label for="notification-type">Type</label>
+                <select id="notification-type" name="type" onchange="this.form.submit()">
+                    <option value="">All Types</option>
+                    {% for value, label in notification_type_choices %}
+                        <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
 
-        <form
-            method="post"
-            action="{% url 'notifications:mark_all_read' %}"
-        >
+            <div class="notification-filter-group">
+                <label for="notification-read">Status</label>
+                <select id="notification-read" name="read" onchange="this.form.submit()">
+                    <option value="" {% if not selected_read %}selected{% endif %}>All</option>
+                    <option value="unread" {% if selected_read == 'unread' %}selected{% endif %}>Unread</option>
+                    <option value="read" {% if selected_read == 'read' %}selected{% endif %}>Read</option>
+                </select>
+            </div>
+
+            <div class="notification-filter-group">
+                <label for="notification-sort">Sort</label>
+                <select id="notification-sort" name="sort" onchange="this.form.submit()">
+                    <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest</option>
+                    <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest</option>
+                </select>
+            </div>
+
+            <div class="notification-filter-actions">
+                <a href="{% url 'notifications:notification_list' %}" class="notification-reset-button" aria-label="Clear notification filters">
+                    <span aria-hidden="true">&#8634;</span>
+                    Clear Filters
+                </a>
+            </div>
+        </form>
+
+        <form method="post" action="{% url 'notifications:mark_all_read' %}" class="notification-mark-all-form">
             {% csrf_token %}
-
-            <button
-                type="submit"
-                class="notification-reset-button"
-            >
-                Mark All as Read
-            </button>
+            <button type="submit" class="notification-mark-all-button">Mark All as Read</button>
         </form>
     </div>
-
-    <form
-        method="get"
-        class="notification-filters"
-    >
-        <div class="notification-filter-group">
-            <label for="notification-type">
-                Type
-            </label>
-
-            <select
-                id="notification-type"
-                name="type"
-            >
-                <option value="">
-                    All Types
-                </option>
-
-                {% for value, label in notification_type_choices %}
-                    <option
-                        value="{{ value }}"
-                        {% if selected_type == value %}selected{% endif %}
-                    >
-                        {{ label }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="notification-filter-group">
-            <label for="notification-read">
-                Status
-            </label>
-
-            <select
-                id="notification-read"
-                name="read"
-            >
-                <option
-                    value=""
-                    {% if not selected_read %}selected{% endif %}
-                >
-                    All
-                </option>
-
-                <option
-                    value="unread"
-                    {% if selected_read == 'unread' %}selected{% endif %}
-                >
-                    Unread
-                </option>
-
-                <option
-                    value="read"
-                    {% if selected_read == 'read' %}selected{% endif %}
-                >
-                    Read
-                </option>
-            </select>
-        </div>
-
-        <div class="notification-filter-group">
-            <label for="notification-sort">
-                Sort
-            </label>
-
-            <select
-                id="notification-sort"
-                name="sort"
-            >
-                <option
-                    value="newest"
-                    {% if selected_sort == 'newest' %}selected{% endif %}
-                >
-                    Newest
-                </option>
-
-                <option
-                    value="oldest"
-                    {% if selected_sort == 'oldest' %}selected{% endif %}
-                >
-                    Oldest
-                </option>
-            </select>
-        </div>
-
-        <div class="notification-filter-actions">
-            <button
-                type="submit"
-                class="notification-filter-button"
-            >
-                Apply
-            </button>
-
-            <a
-                href="{% url 'notifications:notification_list' %}"
-                class="notification-reset-button"
-            >
-                Reset
-            </a>
-        </div>
-    </form>
 
     <div id="notification-list-container">
         {% include 'faculty_portal/notifications/_notifications_list.html' %}

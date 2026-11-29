@@ -1,0 +1,28 @@
+--- frontend/templates/admin_staff_portal/notifications/_notifications_list.html
++++ frontend/templates/admin_staff_portal/notifications/_notifications_list.html
+@@ -2,20 +2,14 @@
+ <div class="notification-list" data-notification-list>
+     {% for notification in notifications %}
+         <div class="notification-card{% if not notification.is_read %} unread{% endif %}" data-notification-card>
++            <div class="notification-card-meta">
++                <span class="notification-card-type">{{ notification.get_notification_type_display }}</span>
++                <span class="notification-card-date">{{ notification.created_at|display_date:request.user }} {{ notification.created_at|display_time:request.user }}</span>
++            </div>
++
+             <div class="notification-card-content">
+                 <h3>{{ notification.title }}</h3>
+-
+                 <p>{{ notification.message }}</p>
+-
+-                <div class="notification-meta">
+-                    {{ notification.get_notification_type_display }}
+-                    ·
+-                    {{ notification.created_at|display_date:request.user }} {{ notification.created_at|display_time:request.user }}
+-
+-                    {% if not notification.is_read %}
+-                        · Unread
+-                    {% endif %}
+-                </div>
+             </div>
+ 
+             <div class="notification-card-actions">
