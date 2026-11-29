@@ -1,4 +1,42 @@
 <div class="notifications-page">
+    <div class="notifications-module-toolbar" aria-label="Notification actions">
+        <div class="notifications-header-actions">
+            {% if request.user.is_admin and request.user.is_superuser %}
+                <a
+                    href="{% url 'notifications:create_system_notification' %}"
+                    class="create-notification-button"
+                >
+                    Create Notification
+                </a>
+            {% endif %}
+
+            {% if can_send_deadline_reminders %}
+                {% with period=upcoming_deadline_periods|first %}
+                    {% if period %}
+                        <form method="post" action="{% url 'notifications:send_deadline_reminders' period.id %}" class="deadline-update-form">
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                class="deadline-update-button"
+                                aria-label="Send submission updates for {{ period.academic_year_display }}, {{ period.get_semester_display }}"
+                            >
+                                Send Submission Updates
+                            </button>
+                        </form>
+                    {% else %}
+                        <button
+                            type="button"
+                            class="deadline-update-button"
+                            data-no-active-deadlines
+                        >
+                            Send Submission Updates
+                        </button>
+                    {% endif %}
+                {% endwith %}
+            {% endif %}
+        </div>
+    </div>
+
     <div class="notification-filters">
         <form method="get" class="notification-filter-form">
             <div class="notification-filter-group">
@@ -9,6 +47,7 @@
             <select
                 id="notification-type"
                 name="type"
+                onchange="this.form.submit()"
             >
                 <option value="">
                     All Types
@@ -33,6 +72,7 @@
             <select
                 id="notification-read"
                 name="read"
+                onchange="this.form.submit()"
             >
                 <option
                     value=""
@@ -65,6 +105,7 @@
             <select
                 id="notification-sort"
                 name="sort"
+                onchange="this.form.submit()"
             >
                 <option
                     value="newest"
@@ -83,46 +124,27 @@
             </div>
 
             <div class="notification-filter-actions">
-            <button
-                type="submit"
-                class="notification-filter-button"
-            >
-                Apply
-            </button>
-
             <a
                 href="{% url 'notifications:notification_list' %}"
                 class="notification-reset-button"
+                aria-label="Clear notification filters"
             >
-                Reset
+                <span aria-hidden="true">&#8634;</span>
+                Clear Filters
             </a>
             </div>
         </form>
 
-        <div class="notifications-header-actions">
-            {% if request.user.is_admin and request.user.is_superuser %}
-                <a
-                    href="{% url 'notifications:create_system_notification' %}"
-                    class="create-notification-button"
-                >
-                    Create Notification
-                </a>
-            {% endif %}
-
-            <form
-                method="post"
-                action="{% url 'notifications:mark_all_read' %}"
-            >
-                {% csrf_token %}
-
-                <button
-                    type="submit"
-                    class="notification-reset-button"
-                >
-                    Mark All as Read
-                </button>
-            </form>
-        </div>
+        <form
+            method="post"
+            action="{% url 'notifications:mark_all_read' %}"
+            class="notification-mark-all-form"
+        >
+            {% csrf_token %}
+            <button type="submit" class="notification-mark-all-button">
+                Mark All as Read
+            </button>
+        </form>
     </div>
 
     <div id="notification-list-container">

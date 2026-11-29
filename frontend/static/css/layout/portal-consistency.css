@@ -1347,28 +1347,16 @@
 :where([data-css~="role-management-page"]) .role-management-page [hidden],
 :where([data-css~="role-management-page"]) [hidden] { display: none !important; }
 
-/* Notification action is a compact topbar menu, not another page-level toolbar. */
-:where([data-css~="notification-content-page"]) .topbar-update-menu { position: relative; justify-self: end; min-width: 0; }
-:where([data-css~="notification-content-page"]) .topbar-update-trigger { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 13px; border: 1px solid var(--ui-brand); border-radius: 7px; background: var(--ui-brand); color: #fff; font-size: 12px; font-weight: 700; white-space: nowrap; list-style: none; cursor: pointer; }
-:where([data-css~="notification-content-page"]) .topbar-update-trigger::-webkit-details-marker { display: none; }
-:where([data-css~="notification-content-page"]) .topbar-update-trigger:hover { background: var(--ui-brand-hover); }
-:where([data-css~="notification-content-page"]) .topbar-update-chevron { margin-left: 2px; font-size: 11px; opacity: .85; }
-:where([data-css~="notification-content-page"]) .topbar-update-menu[open] .topbar-update-trigger { box-shadow: 0 0 0 3px #A6070018; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel { position: absolute; top: calc(100% + 9px); left: 0; z-index: 80; width: min(340px, calc(100vw - 32px)); padding: 13px; border: 1px solid #E4E7EC; border-radius: 10px; background: #fff; box-shadow: 0 14px 34px rgba(16, 24, 40, .16); }
-:where([data-css~="notification-content-page"]) .topbar-update-panel > p { margin: 2px 3px 10px; color: var(--ui-muted); font-size: 12px; line-height: 1.5; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel form + form { margin-top: 6px; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 9px 10px; border: 1px solid #EAECF0; border-radius: 7px; background: #fff; color: var(--ui-text); text-align: left; cursor: pointer; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel button:hover { border-color: #E5C7C4; background: #FFF9F8; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel button span { font-size: 12px; font-weight: 650; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel button small { color: var(--ui-brand); font-size: 10px; font-weight: 700; white-space: nowrap; }
-:where([data-css~="notification-content-page"]) .topbar-update-panel .topbar-update-empty { padding: 12px; border-radius: 7px; background: #F8F9FB; }
-@media (min-width: 1025px) {
-    html:where([data-css~="notification-content-page"])[data-portal] .topbar-controls { grid-template-columns: max-content minmax(0, 1fr) 40px 180px; gap: 12px; }
-}
-@media (max-width: 1024px) {
-    :where([data-css~="notification-content-page"]) .topbar-update-menu { order: 0; }
-    :where([data-css~="notification-content-page"]) .topbar-update-trigger { max-width: 100%; }
-    :where([data-css~="notification-content-page"]) .topbar-update-panel { right: 0; left: auto; }
+/* Deadline reminders belong to the Notifications page action row, not the shared portal topbar. */
+:where([data-css~="notification-content-page"]) .notifications-header-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; }
+:where([data-css~="notification-content-page"]) .notifications-header-actions > form { margin: 0; }
+:where([data-css~="notification-content-page"]) .deadline-update-form { display: inline-flex; align-items: center; margin: 0; }
+:where([data-css~="notification-content-page"]) .deadline-update-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 14px; border: 1px solid var(--ui-brand); border-radius: 8px; background: var(--ui-brand); color: #fff; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; cursor: pointer; transition: background .16s ease, border-color .16s ease, box-shadow .16s ease; }
+:where([data-css~="notification-content-page"]) .deadline-update-button:hover { border-color: var(--ui-brand-hover); background: var(--ui-brand-hover); }
+:where([data-css~="notification-content-page"]) .deadline-update-button:focus-visible { outline: 3px solid #A6070026; outline-offset: 2px; }
+:where([data-css~="notification-content-page"]) .notifications-header-actions > .deadline-update-button { flex: 0 0 auto; }
+@media (max-width: 560px) {
+    :where([data-css~="notification-content-page"]) .deadline-update-button { min-height: 40px; padding: 8px 11px; font-size: 12px; }
 }
 
 /* Chart fallback follows the dashboard's compact Figma bar-chart treatment. */
@@ -1393,12 +1381,508 @@
     :where([data-css~="role-management-page"]) .role-filter-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     :where([data-css~="role-management-page"]) .role-filter-actions button { width: 100%; }
     :where([data-css~="role-management-page"]) .role-selected-summary { align-items: flex-start; flex-direction: column; }
-    :where([data-css~="notification-content-page"]) .topbar-update-trigger { min-height: 40px; padding: 8px 10px; font-size: 11px; }
-}
-@media (min-width: 1025px) and (max-width: 1180px) {
-    html:where([data-css~="notification-content-page"])[data-portal] .topbar-controls { grid-template-columns: max-content minmax(80px, 1fr) 36px 145px; gap: 8px; }
-    html:where([data-css~="notification-content-page"])[data-portal] .topbar-controls .user-badge { width: 145px; }
+    :where([data-css~="notification-content-page"]) .deadline-update-trigger { min-height: 40px; padding: 8px 10px; font-size: 11px; }
 }
 @media (max-width: 560px) {
     :where([data-css~="role-management-page"]) .role-filter-actions button:only-child { grid-column: 1 / -1; }
+}
+
+
+/* One shared profile layout for faculty and administrative portals. */
+:where([data-css~="profile"]) [hidden] { display: none !important; }
+:where([data-css~="profile"]) .profile-card { width: 100%; max-width: 100%; min-height: 0; padding: 22px 24px 24px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: #fff; box-shadow: var(--ui-shadow); box-sizing: border-box; }
+:where([data-css~="profile"]) .profile-inline-form { display: block; margin: 0; padding: 0; border: 0; }
+:where([data-css~="profile"]) .profile-card .profile-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 0 0 18px; border-bottom: 1px solid var(--ui-border); }
+:where([data-css~="profile"]) .profile-section-heading h2 { margin: 0; color: var(--ui-text); font-size: 19px; font-weight: 700; }
+:where([data-css~="profile"]) .profile-section-heading p { margin: 5px 0 0; color: var(--ui-muted); font-size: 13px; }
+:where([data-css~="profile"]) .profile-toolbar,
+:where([data-css~="profile"]) .profile-edit-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+:where([data-css~="profile"]) .profile-edit,
+:where([data-css~="profile"]) .profile-save,
+:where([data-css~="profile"]) .profile-cancel { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 9px 15px; border: 1px solid var(--ui-brand); border-radius: 8px; background: var(--ui-brand); color: #fff; font: inherit; font-size: 13px; font-weight: 700; line-height: 1.25; text-decoration: none; cursor: pointer; }
+:where([data-css~="profile"]) .profile-edit:hover,
+:where([data-css~="profile"]) .profile-save:hover { background: var(--ui-brand-hover); border-color: var(--ui-brand-hover); }
+:where([data-css~="profile"]) .profile-edit img { width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1); }
+:where([data-css~="profile"]) .profile-cancel { border-color: #D0D5DD; background: #fff; color: #344054; }
+:where([data-css~="profile"]) .profile-cancel:hover { background: #F8F9FB; border-color: #98A2B3; }
+:where([data-css~="profile"]) .profile-card .profile-summary { display: grid; grid-template-columns: 205px minmax(0, 1fr); align-items: stretch; gap: 28px; min-height: 300px; padding: 24px 0 0; }
+:where([data-css~="profile"]) .profile-card .profile-identity { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: 0; padding: 14px 18px; border-right: 1px solid var(--ui-border); text-align: center; }
+:where([data-css~="profile"]) .profile-card .profile-avatar { position: relative; width: 88px; height: 88px; margin-bottom: 5px; border: 2px solid #F0D6D7; border-radius: 50%; background: #FEF2F2; }
+:where([data-css~="profile"]) .profile-card .profile-avatar > img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+:where([data-css~="profile"]) .profile-card .profile-picture-edit { position: absolute; top: -7px; right: -8px; display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(16, 24, 40, .16); cursor: pointer; }
+:where([data-css~="profile"]) .profile-card .profile-picture-edit img { display: block; width: 23px; height: 23px; border-radius: 0; object-fit: contain; }
+:where([data-css~="profile"]) .profile-card .profile-identity > strong { max-width: 100%; color: var(--ui-text); font-size: 14px; font-weight: 750; line-height: 1.4; overflow-wrap: anywhere; }
+:where([data-css~="profile"]) .profile-card .profile-identity > span { color: #475467; font-size: 12px; font-weight: 600; }
+:where([data-css~="profile"]) .profile-card .profile-identity > small { color: var(--ui-muted); font-size: 11px; }
+:where([data-css~="profile"]) .profile-name-fields { display: grid; gap: 8px; width: 100%; margin: 4px 0 2px; text-align: left; }
+:where([data-css~="profile"]) .profile-name-field { display: grid; gap: 4px; min-width: 0; }
+:where([data-css~="profile"]) .profile-name-field label { color: #475467; font-size: 10px; font-weight: 650; }
+:where([data-css~="profile"]) .profile-required-mark { display: inline-block; margin-left: 3px; color: #E11D48 !important; font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-style: normal; font-weight: 800; line-height: 1; vertical-align: -1px; }
+:where([data-css~="profile"]) .profile-required-mark::before { content: "*"; color: #E11D48 !important; }
+:where([data-css~="profile"]) .profile-name-field input { width: 100%; min-width: 0; min-height: 35px; padding: 7px 9px; border: 1px solid #D0D5DD; border-radius: 7px; background: #fff; color: var(--ui-text); font: inherit; font-size: 12px; box-sizing: border-box; }
+:where([data-css~="profile"]) .profile-card .profile-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 14px 18px; min-width: 0; }
+:where([data-css~="profile"]) .profile-card .profile-detail { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; min-height: 68px; padding: 11px 13px; border: 1px solid #E4E7EC; border-radius: 8px; background: #fff; box-sizing: border-box; }
+:where([data-css~="profile"]) .profile-card .profile-detail > span { display: inline-flex; align-items: center; gap: 7px; color: #475467; font-size: 11px; font-weight: 650; }
+:where([data-css~="profile"]) .profile-card .profile-detail > span img { width: 19px; height: 19px; object-fit: contain; }
+:where([data-css~="profile"]) .profile-card .profile-detail > strong { min-width: 0; color: #344054; font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+:where([data-css~="profile"]) .profile-inline-control { display: grid; gap: 5px; min-width: 0; }
+:where([data-css~="profile"]) .profile-inline-control input { width: 100%; min-width: 0; min-height: 38px; padding: 8px 10px; border: 1px solid #D0D5DD; border-radius: 7px; background: #fff; color: var(--ui-text); font: inherit; font-size: 13px; box-sizing: border-box; }
+:where([data-css~="profile"]) .profile-inline-control input:focus,
+:where([data-css~="profile"]) .profile-name-field input:focus { border-color: var(--ui-brand); outline: 3px solid #A6070018; outline-offset: 1px; }
+:where([data-css~="profile"]) .profile-picture-upload { display: none !important; }
+:where([data-css~="profile"]) .profile-error,
+:where([data-css~="profile"]) .profile-inline-form .errorlist { margin: 0; color: #B42318; font-size: 11px; line-height: 1.4; }
+:where([data-css~="profile"]) .profile-inline-form > .errorlist { margin: 12px 0 0; padding: 10px 12px 10px 30px; border: 1px solid #FECACA; border-radius: 7px; background: #FEF2F2; }
+@media (max-width: 760px) {
+    :where([data-css~="profile"]) .profile-card { padding: 18px 16px; }
+    :where([data-css~="profile"]) .profile-card .profile-summary { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    :where([data-css~="profile"]) .profile-card .profile-identity { border-right: 0; border-bottom: 1px solid var(--ui-border); padding: 8px 8px 20px; }
+    :where([data-css~="profile"]) .profile-card .profile-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+    :where([data-css~="profile"]) .profile-card .profile-section-heading { align-items: flex-start; flex-direction: column; }
+    :where([data-css~="profile"]) .profile-toolbar,
+    :where([data-css~="profile"]) .profile-edit-actions { width: 100%; }
+    :where([data-css~="profile"]) .profile-toolbar > *,
+    :where([data-css~="profile"]) .profile-edit-actions > * { flex: 1 1 0; }
+    :where([data-css~="profile"]) .profile-card .profile-details { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Dashboard welcome cards: retain the existing design with a slightly tighter height. */
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .welcome-card {
+    min-height: 0;
+    padding: 17px 24px;
+}
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .welcome-label {
+    font-size: 16px;
+    line-height: 1.3;
+}
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .welcome-card h2 {
+    margin: 3px 0 1px;
+    line-height: 1.3;
+}
+:where([data-css~="admin-dashboard"]) .welcome-card .dashboard-actions {
+    margin: 8px 0 0;
+}
+
+/* Notifications module — closely follows the supplied reference layout. */
+html:where([data-portal]) .content-shell .notifications-page {
+    padding: 0 0 12px;
+    color: #1D1D1F;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Keep the two administrative actions together at the top-left of this module. */
+html:where([data-portal]) .content-shell .notifications-page .notifications-module-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > a.create-notification-button,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form > button.deadline-update-button,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > button.deadline-update-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 0;
+    min-height: 27px;
+    height: 27px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid #A60700;
+    border-radius: 4px;
+    background: #A60700;
+    color: #FFFFFF;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+}
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > a.create-notification-button:hover,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form > button.deadline-update-button:hover,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > button.deadline-update-button:hover {
+    border-color: #850600;
+    background: #850600;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+/* The filter strip spans the module width, with Mark All as Read on the far right. */
+html:where([data-portal]) .content-shell .notifications-page .notification-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    flex-wrap: wrap;
+    min-height: 65px;
+    margin: 0 0 14px;
+    padding: 10px 16px;
+    border: 1px solid #E7E7E7;
+    border-radius: 9px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .08);
+    box-sizing: border-box;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    min-width: 0;
+    margin: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-filter-group {
+    flex: 0 1 118px;
+    min-width: 104px;
+    max-width: 132px;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-filter-group label {
+    display: block;
+    margin: 0 0 4px;
+    color: #4B5563;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-filters .notification-filter-form .notification-filter-group select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 28px;
+    height: 28px;
+    padding: 5px 8px;
+    border: 1px solid #D9DDE3;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #4B5563;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    line-height: 1.2;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 1px;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 28px;
+    height: 28px;
+    padding: 5px 10px;
+    border: 1px solid #E6E8EC;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #9299A3;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-reset-button:hover {
+    border-color: #C9CDD4;
+    background: #F9FAFB;
+    color: #667085;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-reset-button span {
+    font-size: 13px;
+    line-height: 1;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-mark-all-form {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin: 0 12px 0 auto;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-mark-all-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 121px;
+    min-width: 121px;
+    min-height: 27px;
+    height: 27px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid #A60700;
+    border-radius: 4px;
+    background: #A60700;
+    color: #FFFFFF;
+    font-family: "Poppins", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: none;
+    cursor: pointer;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-mark-all-button:hover {
+    border-color: #850600;
+    background: #850600;
+}
+
+/* Compact three-column notification rows. */
+html:where([data-portal]) .content-shell .notifications-page .notification-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 28px;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card {
+    display: grid;
+    grid-template-columns: minmax(112px, 128px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 14px;
+    min-width: 0;
+    min-height: 71px;
+    padding: 8px 23px;
+    border: 1px solid #E7E7E7;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .08);
+    box-sizing: border-box;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card.unread {
+    padding-left: 20px;
+    border-left: 3px solid #A60700;
+    background: #FFFFFF;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-meta {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-type {
+    color: #171717;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-date {
+    color: #858585;
+    font-size: 8px;
+    line-height: 1.25;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-content {
+    min-width: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-content h3 {
+    margin: 0 0 3px;
+    color: #171717;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-content p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: #666666;
+    font-size: 9px;
+    line-height: 1.35;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 105px;
+    min-height: 27px;
+    height: 27px;
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #E2E2E2;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #555555;
+    font-family: "Poppins", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .10);
+    cursor: pointer;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions button.notification-view-button {
+    min-width: 84px;
+    border-color: #A60700;
+    background: #A60700;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions button:hover:not(:disabled) {
+    border-color: #C9CDD4;
+    background: #F9FAFB;
+    color: #444444;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-card-actions button.notification-view-button:hover:not(:disabled) {
+    border-color: #850600;
+    background: #850600;
+    color: #FFFFFF;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-empty {
+    margin: 0 28px;
+    padding: 32px 20px;
+    border: 1px solid #E7E7E7;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #667085;
+    font-size: 12px;
+    text-align: center;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 28px 0;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-pagination .page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 27px;
+    padding: 5px 8px;
+    border: 1px solid #E2E2E2;
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: #555555;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+}
+html:where([data-portal]) .content-shell .notifications-page .notification-pagination .page-info {
+    color: #858585;
+    font-size: 10px;
+}
+
+@media (max-width: 860px) {
+    html:where([data-portal]) .content-shell .notifications-page .notification-card {
+        grid-template-columns: minmax(100px, 28%) minmax(0, 1fr);
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-actions {
+        grid-column: 2;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-content p {
+        -webkit-line-clamp: 2;
+    }
+}
+@media (max-width: 620px) {
+    html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > a.create-notification-button,
+    html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form > button.deadline-update-button,
+    html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > button.deadline-update-button {
+        min-height: 27px;
+        height: 27px;
+        width: auto;
+        flex: 0 0 auto;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-filters {
+        align-items: flex-end;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-filter-form {
+        flex-basis: 100%;
+        gap: 8px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-filter-group {
+        flex: 1 1 28%;
+        min-width: 85px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-filter-actions {
+        flex: 1 1 100%;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-mark-all-form {
+        margin: 0 0 0 auto;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-list,
+    html:where([data-portal]) .content-shell .notifications-page .notification-empty,
+    html:where([data-portal]) .content-shell .notifications-page .notification-pagination {
+        margin-right: 0;
+        margin-left: 0;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px 10px;
+        min-height: 0;
+        padding: 10px 11px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card.unread {
+        padding-left: 8px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-meta,
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-content,
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-actions {
+        grid-column: 1 / -1;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-content p {
+        -webkit-line-clamp: 2;
+    }
+    html:where([data-portal]) .content-shell .notifications-page .notification-card-actions {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
 }

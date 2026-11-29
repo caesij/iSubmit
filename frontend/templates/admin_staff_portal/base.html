@@ -251,6 +251,10 @@
                             <span class="page-icon">
                                 <img src="{% static 'images/usermanagement.svg' %}" alt="Role Management icon">
                             </span>
+                        {% elif current_url == 'notification_list' %}
+                            <span class="page-icon">
+                                <img src="{% static 'images/Icon - Notifications.svg' %}" alt="Notifications icon">
+                            </span>
                         {% elif current_url == 'preferences' or current_url == 'notification_settings' or current_url == 'account_and_security' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/settings.svg' %}" alt="Settings icon">

@@ -6920,22 +6920,7 @@ html:where([data-css~="submissions"]),
     font-size: 13px;
 }
 
-:where([data-css~="notification-content-page"]) .notification-show-all {
-    display: block;
-    margin: 14px auto 0;
-    padding: 7px 16px;
-    border: 1px solid #7f1d1d;
-    border-radius: 7px;
-    background: #fff;
-    color: #7f1d1d;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
 
-:where([data-css~="notification-content-page"]) .notification-show-all[hidden] {
-    display: none;
-}
 
 :where([data-css~="notification-content-page"]) .notification-pagination {
     display: flex;

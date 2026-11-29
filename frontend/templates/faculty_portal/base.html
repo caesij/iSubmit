@@ -150,6 +150,10 @@
                             <span class="page-icon">
                                 <img src="{% static 'images/submissions.svg' %}" alt="My submissions icon">
                             </span>
+                        {% elif request.resolver_match.url_name == 'notification_list' %}
+                            <span class="page-icon">
+                                <img src="{% static 'images/Icon - Notifications.svg' %}" alt="Notifications icon">
+                            </span>
                         {% elif request.resolver_match.url_name in 'preferences,notification_settings,notification_channel,account_and_security' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/settings.svg' %}" alt="Settings icon">

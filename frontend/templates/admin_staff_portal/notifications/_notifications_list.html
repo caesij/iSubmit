@@ -1,21 +1,15 @@
 {% load core_extras %}
-<div class="notification-list" data-notification-list>
+<div class="notification-list">
     {% for notification in notifications %}
-        <div class="notification-card{% if not notification.is_read %} unread{% endif %}" data-notification-card>
+        <div class="notification-card{% if not notification.is_read %} unread{% endif %}">
+            <div class="notification-card-meta">
+                <span class="notification-card-type">{{ notification.get_notification_type_display }}</span>
+                <span class="notification-card-date">{{ notification.created_at|display_date:request.user }} {{ notification.created_at|display_time:request.user }}</span>
+            </div>
+
             <div class="notification-card-content">
                 <h3>{{ notification.title }}</h3>
-
                 <p>{{ notification.message }}</p>
-
-                <div class="notification-meta">
-                    {{ notification.get_notification_type_display }}
-                    ·
-                    {{ notification.created_at|display_date:request.user }} {{ notification.created_at|display_time:request.user }}
-
-                    {% if not notification.is_read %}
-                        · Unread
-                    {% endif %}
-                </div>
             </div>
 
             <div class="notification-card-actions">
@@ -52,9 +46,6 @@
     {% endfor %}
 </div>
 
-<button type="button" class="notification-show-all" data-notification-show-all hidden>
-    Show All
-</button>
 
 {% if page_obj.has_other_pages %}
     <div class="notification-pagination">
@@ -82,27 +73,3 @@
         {% endif %}
     </div>
 {% endif %}
-
-<script>
-(() => {
-    const list = document.querySelector('[data-notification-list]');
-    const button = document.querySelector('[data-notification-show-all]');
-    if (!list || !button) return;
-
-    const cards = list.querySelectorAll('[data-notification-card]');
-    if (cards.length <= 3) return;
-
-    cards.forEach((card, index) => {
-        if (index >= 3) card.hidden = true;
-    });
-    button.hidden = false;
-    button.addEventListener('click', () => {
-        const showingAll = button.dataset.expanded === 'true';
-        cards.forEach((card, index) => {
-            if (index >= 3) card.hidden = showingAll;
-        });
-        button.dataset.expanded = String(!showingAll);
-        button.textContent = showingAll ? 'Show All' : 'Show Less';
-    });
-})();
-</script>
