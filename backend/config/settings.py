@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'axes',
     'anymail',
     'accounts',
+    'audits.apps.AuditsConfig',
     'role_management.apps.RoleManagementConfig',
     'user_management',
     'programs',
@@ -161,6 +162,7 @@ AUTHENTICATION_BACKENDS = [
 
 
 # Django Axes
+AXES_ENABLE_ADMIN = True
 AXES_FAILURE_LIMIT = 5
 AXES_LOCK_OUT_AT_FAILURE = True
 AXES_COOLOFF_TIME = timedelta(hours=1)

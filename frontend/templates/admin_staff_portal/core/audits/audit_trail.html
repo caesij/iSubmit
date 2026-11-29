@@ -1,0 +1,147 @@
+{% extends 'admin_staff_portal/base.html' %}
+
+{% block css_modules %}audit-module-styles{% endblock %}
+{% block title %}Audit Trail - iSubmit{% endblock %}
+{% block subtitle %}Review important administrative activity and sign-in history across the system.{% endblock %}
+
+{% block content %}
+<section class="audit-page">
+    {% include 'admin_staff_portal/core/audits/_tabs.html' with active_tab='trail' %}
+
+    {% if messages %}
+        <div class="audit-messages" aria-live="polite">
+            {% for message in messages %}
+                <div class="audit-message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="audit-intro">
+        <div>
+            <h2>Administrative activity</h2>
+            <p>A chronological record of account, role, program, document, and submission actions.</p>
+        </div>
+        <span class="audit-readonly-note">Read-only records</span>
+    </div>
+
+    <div class="audit-stat-grid">
+        <article class="audit-stat-card">
+            <span class="audit-stat-label">Matching records</span>
+            <strong>{{ statistics.matching_records|default:0 }}</strong>
+            <span class="audit-stat-foot">Based on your current filters</span>
+        </article>
+        <article class="audit-stat-card">
+            <span class="audit-stat-label">Today</span>
+            <strong>{{ statistics.events_today|default:0 }}</strong>
+            <span class="audit-stat-foot">Events recorded today</span>
+        </article>
+        <article class="audit-stat-card">
+            <span class="audit-stat-label">Last 7 days</span>
+            <strong>{{ statistics.events_this_week|default:0 }}</strong>
+            <span class="audit-stat-foot">Recent administrative activity</span>
+        </article>
+    </div>
+
+    <section class="audit-card">
+        <div class="audit-card-heading">
+            <div>
+                <h3>Activity log</h3>
+                <p>Search by administrator, action, target, description, or IP address.</p>
+            </div>
+            <span class="audit-result-count">{{ page_obj.paginator.count }} record{{ page_obj.paginator.count|pluralize }}</span>
+        </div>
+
+        <form method="get" class="audit-filter-form">
+            <label class="audit-search-field">
+                <span>Search</span>
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Search audit records...">
+            </label>
+            <label>
+                <span>Action</span>
+                <select name="action">
+                    <option value="">All actions</option>
+                    {% for value, label in action_choices %}
+                        <option value="{{ value }}" {% if selected_action == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>
+                <span>From</span>
+                <input type="date" name="from" value="{{ date_from }}">
+            </label>
+            <label>
+                <span>To</span>
+                <input type="date" name="to" value="{{ date_to }}">
+            </label>
+            <div class="audit-filter-actions">
+                <button type="submit" class="audit-button primary">Apply filters</button>
+                <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary">Clear</a>
+            </div>
+        </form>
+
+        <div class="audit-table-wrap">
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Date &amp; time</th>
+                        <th scope="col">Action</th>
+                        <th scope="col">Performed by</th>
+                        <th scope="col">Target</th>
+                        <th scope="col">Activity details</th>
+                        <th scope="col">IP address</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                        <tr>
+                            <td class="audit-date-cell">
+                                <strong>{{ event.created_at|date:'d M Y' }}</strong>
+                                <span>{{ event.created_at|date:'g:i:s A' }}</span>
+                            </td>
+                            <td><span class="audit-action-tag">{{ event.get_action_display }}</span></td>
+                            <td>
+                                <strong class="audit-primary-text">{{ event.actor_name|default:'System' }}</strong>
+                                {% if event.actor and event.actor.email %}<span class="audit-secondary-text">{{ event.actor.email }}</span>{% endif %}
+                            </td>
+                            <td>
+                                <strong class="audit-primary-text">{{ event.target_label|default:'—' }}</strong>
+                                {% if event.target_type %}<span class="audit-secondary-text">{{ event.target_type }}</span>{% endif %}
+                            </td>
+                            <td class="audit-description-cell">{{ event.description }}</td>
+                            <td>{{ event.ip_address|default:'—' }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6">
+                                <div class="audit-empty-state">
+                                    <span class="audit-empty-icon" aria-hidden="true">≡</span>
+                                    <strong>No audit events found</strong>
+                                    <p>New administrative and authentication activity will appear here.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <div class="audit-pagination">
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <div class="audit-pagination-actions">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% else %}
+                        <span class="is-disabled">Previous</span>
+                    {% endif %}
+                    {% if page_obj.has_next %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                    {% else %}
+                        <span class="is-disabled">Next</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

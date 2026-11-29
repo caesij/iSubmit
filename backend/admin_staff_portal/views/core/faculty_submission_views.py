@@ -11,6 +11,8 @@ from django.db import transaction
 from django.urls import reverse
 
 from accounts.decorators import access_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from admin_staff_portal.realtime import refresh_admin_dashboard
 from admin_staff_portal.realtime import refresh_staff_dashboard
 from admin_staff_portal.realtime import refresh_submission_pages
@@ -215,6 +217,12 @@ def mark_under_review_view(request, submission_id):
             'reviewed_at',
             'review_remarks',
         ])
+        record_audit_event(
+            action=AuditEvent.Action.SUBMISSION_REVIEW_START,
+            description=f'Started reviewing {submission.requirement.requirement_title} for {submission.faculty.email}.',
+            request=request,
+            target=submission,
+        )
 
         transaction.on_commit(
             lambda: (
@@ -258,6 +266,12 @@ def mark_reviewed_view(request, submission_id):
         submission.reviewed_at = timezone.now()
         submission.review_remarks = remarks
         submission.save(update_fields=['status', 'reviewed_by', 'reviewed_at', 'review_remarks',])
+        record_audit_event(
+            action=AuditEvent.Action.SUBMISSION_REVIEWED,
+            description=f'Reviewed {submission.requirement.requirement_title} for {submission.faculty.email}.',
+            request=request,
+            target=submission,
+        )
 
         transaction.on_commit(
             lambda: (
@@ -321,6 +335,12 @@ def mark_needs_revision_view(request, submission_id):
         submission.reviewed_by = request.user
         submission.reviewed_at = timezone.now()
         submission.save(update_fields=['status', 'reviewed_by', 'reviewed_at'])
+        record_audit_event(
+            action=AuditEvent.Action.SUBMISSION_RETURN,
+            description=f'Returned {submission.requirement.requirement_title} for revision for {submission.faculty.email}.',
+            request=request,
+            target=submission,
+        )
 
         transaction.on_commit(
             lambda: (
@@ -416,6 +436,15 @@ def approve_selected_submissions_view(request, faculty_id):
         )
 
         if approved_count:
+            record_audit_event(
+                action=AuditEvent.Action.SUBMISSION_APPROVE,
+                description=f'Approved {approved_count} document submission(s) for {faculty_member.email}.',
+                request=request,
+                target_type='submissions.DocumentSubmission',
+                target_label=f'{approved_count} submission(s) for {faculty_member.email}',
+                metadata={'count': approved_count, 'faculty_id': str(faculty_member.pk)},
+            )
+
             def publish_approval_updates():
                 refresh_admin_dashboard()
                 refresh_staff_dashboard()

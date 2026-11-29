@@ -47,15 +47,15 @@
         <div class="welcome-label">Welcome,</div>
         <h2>{{ request.user.get_full_name }}</h2>
         <p>Administrator</p>
-    </div>
 
-    {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
-        <div class="dashboard-actions">
-            <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
-                Generate Printable Compliance Report
-            </a>
-        </div>
-    {% endif %}
+        {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
+            <div class="dashboard-actions">
+                <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
+                    Generate Printable Compliance Report
+                </a>
+            </div>
+        {% endif %}
+    </div>
 
     <!-- Stat cards -->
     <div class="stats-grid">

@@ -216,6 +216,14 @@ PERMISSION_PAGES = (
         ),
     },
     {
+        'key': 'audit_trail',
+        'title': 'Audit Trail',
+        'description': 'Review administrative activity and monitor failed sign-in attempts.',
+        'access_codename': 'access_audit_trail',
+        'available_to': frozenset({'ADMIN'}),
+        'operations': (),
+    },
+    {
         'key': 'preferences',
         'title': 'Preferences',
         'description': 'View and update personal preferences.',

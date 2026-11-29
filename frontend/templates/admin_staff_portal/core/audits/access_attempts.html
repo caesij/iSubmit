@@ -1,0 +1,153 @@
+{% extends 'admin_staff_portal/base.html' %}
+
+{% block css_modules %}audit-module-styles{% endblock %}
+{% block title %}Access Attempts - iSubmit{% endblock %}
+{% block subtitle %}Monitor failed sign-in attempts recorded and enforced by Django Axes.{% endblock %}
+
+{% block content %}
+<section class="audit-page">
+    {% include 'admin_staff_portal/core/audits/_tabs.html' with active_tab='attempts' %}
+
+    {% if messages %}
+        <div class="audit-messages" aria-live="polite">
+            {% for message in messages %}
+                <div class="audit-message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="audit-intro">
+        <div>
+            <h2>Failed sign-in attempts</h2>
+            <p>Review the clients being tracked by Django Axes and clear a lockout when appropriate.</p>
+        </div>
+        <span class="audit-security-note">Axes protection enabled</span>
+    </div>
+
+    <div class="audit-stat-grid">
+        <article class="audit-stat-card">
+            <span class="audit-stat-label">Tracked records</span>
+            <strong>{{ statistics.total_records|default:0 }}</strong>
+            <span class="audit-stat-foot">Username and IP tracking entries</span>
+        </article>
+        <article class="audit-stat-card warning">
+            <span class="audit-stat-label">Currently locked</span>
+            <strong>{{ statistics.locked_records|default:0 }}</strong>
+            <span class="audit-stat-foot">At or above {{ failure_limit }} failures in the cool-off window</span>
+        </article>
+        <article class="audit-stat-card">
+            <span class="audit-stat-label">Failed sign-ins</span>
+            <strong>{{ statistics.total_failures|default:0 }}</strong>
+            <span class="audit-stat-foot">Total failures across tracked records</span>
+        </article>
+    </div>
+
+    <section class="audit-card">
+        <div class="audit-card-heading">
+            <div>
+                <h3>Axes access attempts</h3>
+                <p>Axes groups repeated failures by the configured username, IP address, and client tracking rules.</p>
+            </div>
+            <span class="audit-result-count">{{ page_obj.paginator.count }} record{{ page_obj.paginator.count|pluralize }}</span>
+        </div>
+
+        <form method="get" class="audit-filter-form access-filter-form">
+            <label class="audit-search-field">
+                <span>Search</span>
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Username, IP address, browser, or path...">
+            </label>
+            <label>
+                <span>Lockout status</span>
+                <select name="state">
+                    <option value="">All records</option>
+                    <option value="locked" {% if selected_state == 'locked' %}selected{% endif %}>Currently locked</option>
+                    <option value="unlocked" {% if selected_state == 'unlocked' %}selected{% endif %}>Not locked</option>
+                </select>
+            </label>
+            <div class="audit-filter-actions">
+                <button type="submit" class="audit-button primary">Apply filters</button>
+                <a href="{% url 'audits:access_attempts' %}" class="audit-button secondary">Clear</a>
+            </div>
+        </form>
+
+        <div class="audit-axes-note">
+            <span class="audit-note-icon" aria-hidden="true">i</span>
+            <p>Clearing an entry uses Axes' reset API and also clears this project's account-level lock flag for a matching email address. A future failed sign-in can create a new record.</p>
+        </div>
+
+        <div class="audit-table-wrap">
+            <table class="audit-table access-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Last attempt</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">IP address</th>
+                        <th scope="col">Failures</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Client details</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attempt in attempts %}
+                        <tr>
+                            <td class="audit-date-cell">
+                                <strong>{{ attempt.attempt_time|date:'d M Y' }}</strong>
+                                <span>{{ attempt.attempt_time|date:'g:i:s A' }}</span>
+                            </td>
+                            <td><strong class="audit-primary-text">{{ attempt.username|default:'Unknown username' }}</strong></td>
+                            <td>{{ attempt.ip_address|default:'—' }}</td>
+                            <td><span class="audit-failure-count">{{ attempt.failures_since_start }}</span></td>
+                            <td>
+                                {% if attempt.is_locked %}
+                                    <span class="audit-status locked">Locked</span>
+                                {% else %}
+                                    <span class="audit-status clear">Not locked</span>
+                                {% endif %}
+                            </td>
+                            <td class="audit-client-cell">
+                                <span>{{ attempt.path_info|default:'Login endpoint' }}</span>
+                                <small title="{{ attempt.user_agent }}">{{ attempt.user_agent|default:'Browser details unavailable'|truncatechars:64 }}</small>
+                            </td>
+                            <td>
+                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" onsubmit="return confirm('Clear this Axes attempt record and any matching account lockout?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="audit-button reset-button">Clear attempts</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="7">
+                                <div class="audit-empty-state">
+                                    <span class="audit-empty-icon" aria-hidden="true">✓</span>
+                                    <strong>No access-attempt records found</strong>
+                                    <p>There are no matching failed sign-in records for the selected filters.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if page_obj.has_other_pages %}
+            <div class="audit-pagination">
+                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                <div class="audit-pagination-actions">
+                    {% if page_obj.has_previous %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% else %}
+                        <span class="is-disabled">Previous</span>
+                    {% endif %}
+                    {% if page_obj.has_next %}
+                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+                    {% else %}
+                        <span class="is-disabled">Next</span>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

@@ -6,6 +6,8 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import superuser_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from notifications.services import get_notification_types_for_role
 from role_management.models import Role, RoleUserManagementRule
 from role_management.permissions import ALL_PERMISSION_CODES, ROLE_GROUP_NAMES
@@ -103,6 +105,12 @@ def role_management_view(request):
                 )
 
                 ensure_default_user_management_rules()
+                record_audit_event(
+                    action=AuditEvent.Action.ROLE_CREATE,
+                    description=f'Created custom role {name}.',
+                    request=request,
+                    target=role,
+                )
 
             messages.success(request, f'The {name} role was created.')
             return redirect(_role_url(request, role))
@@ -135,6 +143,12 @@ def role_management_view(request):
                             'can_unlock': (f'can_unlock_{target_role.pk}' in request.POST)
                         }
                     )
+                record_audit_event(
+                    action=AuditEvent.Action.ROLE_USER_ACCESS_UPDATE,
+                    description=f'Updated user-management access rules for role {group.name}.',
+                    request=request,
+                    target=selected_role,
+                )
 
             messages.success(request, f'{group.name} user management access updated successfully.')
             
@@ -164,6 +178,13 @@ def role_management_view(request):
                             )
                         }
                     )
+                record_audit_event(
+                    action=AuditEvent.Action.ROLE_NOTIFICATION_UPDATE,
+                    description=f'Updated notification settings for role {group.name}.',
+                    request=request,
+                    target=selected_role,
+                    metadata={'enabled_types': sorted(requested_types)},
+                )
 
             messages.success(
                 request,
@@ -183,8 +204,15 @@ def role_management_view(request):
                 if error:
                     messages.error(request, error)
                 else:
+                    previous_name = group.name
                     group.name = name
                     group.save(update_fields=['name'])
+                    record_audit_event(
+                        action=AuditEvent.Action.ROLE_RENAME,
+                        description=f'Renamed role {previous_name} to {name}.',
+                        request=request,
+                        target=selected_role,
+                    )
                     messages.success(request, 'Role name updated successfully.')
 
             return redirect(_role_url(request, selected_role))
@@ -212,7 +240,16 @@ def role_management_view(request):
                         role_name = role.group.name
                         
                         try:
+                            role_id_value = role.pk
                             role.group.delete()
+                            record_audit_event(
+                                action=AuditEvent.Action.ROLE_DELETE,
+                                description=f'Deleted custom role {role_name}.',
+                                request=request,
+                                target_type='role_management.Role',
+                                target_id=role_id_value,
+                                target_label=role_name,
+                            )
                             messages.success(request, f'The {role_name} role was deleted successfully.')
                         except ProtectedError:
                             messages.error(
@@ -260,6 +297,13 @@ def role_management_view(request):
                                 'can_unlock': f'can_unlock_{target_role.pk}' in request.POST,
                             },
                         )
+                record_audit_event(
+                    action=AuditEvent.Action.ROLE_PERMISSION_UPDATE,
+                    description=f'Updated page and operation permissions for role {group.name}.',
+                    request=request,
+                    target=selected_role,
+                    metadata={'permission_codes': sorted(selected_codes)},
+                )
 
             messages.success(request, f'{group.name} permissions updated successfully.')
             

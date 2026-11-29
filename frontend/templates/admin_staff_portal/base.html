@@ -102,6 +102,21 @@
                         </li>
                     {% endif %}
 
+                    <!-- Audit Trail & Access Attempts -->
+                    {% if perms.accounts.access_audit_trail %}
+                        <li class="nav-item">
+                            <a
+                                href="{% url 'audits:audit_trail' %}"
+                                class="nav-link {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
+                            >
+                                <span class="icon">
+                                    <img src="{% static 'images/Login Activity.svg' %}" alt="Audit trail icon">
+                                </span>
+                                <span>Audit Trail</span>
+                            </a>
+                        </li>
+                    {% endif %}
+
                     <!-- User Management -->
                     {% if perms.accounts.access_user_management %}
                         <li class="nav-item">
@@ -231,6 +246,10 @@
                         {% elif current_url == 'document_repo' or current_url == 'document_archive' or current_url == 'document_file_view' or current_url == 'archive_document' or current_url == 'restore_document' or current_url == 'permanently_delete_document' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/documents.svg' %}" alt="Documents icon">
+                            </span>
+                        {% elif current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}
+                            <span class="page-icon">
+                                <img src="{% static 'images/Login Activity.svg' %}" alt="Audit trail icon">
                             </span>
                         {% elif current_url == 'role_management' %}
                             <span class="page-icon">

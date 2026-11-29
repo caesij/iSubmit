@@ -9,6 +9,8 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from submissions.models import DocumentMetadata, DocumentSubmission
 from admin_staff_portal.realtime import refresh_document_surfaces
 from faculty_portal.realtime import refresh_faculty_submission_bin
@@ -64,7 +66,16 @@ def bulk_archive_document_view(request):
         archived_at=now,
         archive_expires_at=now + timedelta(days=30),
     )
-    
+    if updated:
+        record_audit_event(
+            action=AuditEvent.Action.DOCUMENT_ARCHIVE,
+            description=f'Archived {updated} approved document(s).',
+            request=request,
+            target_type='submissions.DocumentSubmission',
+            target_label=f'{updated} document(s)',
+            metadata={'count': updated},
+        )
+
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) archived.')
     
@@ -93,7 +104,16 @@ def bulk_restore_document_view(request):
         archived_at=None,
         archive_expires_at=None,
     )
-    
+    if updated:
+        record_audit_event(
+            action=AuditEvent.Action.DOCUMENT_RESTORE,
+            description=f'Restored {updated} archived document(s).',
+            request=request,
+            target_type='submissions.DocumentSubmission',
+            target_label=f'{updated} document(s)',
+            metadata={'count': updated},
+        )
+
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) restored.')
     
@@ -130,8 +150,17 @@ def bulk_permanently_delete_document_view(request):
             )
             return _document_redirect(True)
 
+        if documents:
+            record_audit_event(
+                action=AuditEvent.Action.DOCUMENT_DELETE,
+                description=f'Permanently deleted {len(documents)} archived document(s).',
+                request=request,
+                target_type='submissions.DocumentSubmission',
+                target_label=f'{len(documents)} document(s)',
+                metadata={'count': len(documents)},
+            )
         DocumentSubmission.objects.filter(id__in=[document.id for document in documents]).delete()
-        
+
         for faculty in User.objects.filter(pk__in=set(faculty_ids)):
             refresh_faculty_submission_bin(faculty)
 

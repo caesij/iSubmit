@@ -16,6 +16,8 @@ from django.template.loader import render_to_string
 from django.views.decorators.http import require_GET, require_http_methods
 
 from accounts.decorators import access_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from accounts.models import FacultyProfile
 from core.search_utils import all_terms_query
 from programs.models import Program
@@ -297,6 +299,16 @@ def user_form_view(request, pk=None):
                 FacultyProfile.objects.filter(user=user).delete()
                 user.class_assignments.all().delete()
 
+            action = AuditEvent.Action.USER_CREATE if is_new else AuditEvent.Action.USER_UPDATE
+            verb = 'Created' if is_new else 'Updated'
+            record_audit_event(
+                action=action,
+                description=f'{verb} account {user.email} with role {selected_role.group.name}.',
+                request=request,
+                target=user,
+                metadata={'role': selected_role.group.name},
+            )
+
             if previously_faculty or is_faculty_role(selected_role):
                 active_periods = SubmissionPeriod.objects.filter(status=SubmissionPeriod.ReqStatus.ACTIVE)
 
@@ -448,6 +460,13 @@ def user_toggle_status_view(request, pk):
     with transaction.atomic():
         target_user.is_active = not target_user.is_active
         target_user.save(update_fields=['is_active'])
+        is_activated = target_user.is_active
+        record_audit_event(
+            action=(AuditEvent.Action.USER_ACTIVATE if is_activated else AuditEvent.Action.USER_DEACTIVATE),
+            description=f'{"Activated" if is_activated else "Deactivated"} account {target_user.email}.',
+            request=request,
+            target=target_user,
+        )
 
         if is_faculty_role(target_user.role):
             active_periods = SubmissionPeriod.objects.filter(
@@ -484,6 +503,12 @@ def user_unlock_view(request, pk):
     target_user.is_locked_out = False
     target_user.locked_out_until = None
     target_user.save(update_fields=['is_locked_out', 'locked_out_until'])
+    record_audit_event(
+        action=AuditEvent.Action.USER_UNLOCK,
+        description=f'Cleared the sign-in lockout for {target_user.email}.',
+        request=request,
+        target=target_user,
+    )
 
     messages.success(request, 'The account lockout has been cleared.')
 
