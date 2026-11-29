@@ -7,6 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}iSubmit{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/auth/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout/portal-consistency.css' %}">
+    <script src="{% static 'js/portal-messages.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
 </head>
 
@@ -34,6 +36,16 @@
         </main>
     </div>
 
+    {% if messages %}
+        <div class="portal-toast-stack" data-portal-toast-stack aria-live="polite" aria-relevant="additions">
+            {% for message in messages %}
+                <div class="portal-toast portal-toast-{{ message.tags|default:'info' }}" data-portal-toast role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">
+                    <span class="portal-toast-message">{{ message }}</span>
+                    <button type="button" class="portal-toast-dismiss" data-dismiss-toast aria-label="Dismiss message">&times;</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
 </body>
 
 </html>

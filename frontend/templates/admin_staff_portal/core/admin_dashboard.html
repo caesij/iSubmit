@@ -277,9 +277,21 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 
 <!-- Department compliance chart -->
-<script src="{% static 'admin_staff_portal/js/department-compliance-chart.js' %}"></script>
+{{ compliance_by_department|json_script:"department-compliance-initial-data" }}
+<script src="{% static 'js/department-compliance-chart.js' %}"></script>
 
 <script>
+    const departmentComplianceInitialData = document.getElementById("department-compliance-initial-data");
+    if (departmentComplianceInitialData && typeof updateDepartmentComplianceChart === "function") {
+        try {
+            updateDepartmentComplianceChart({
+                compliance_by_department: JSON.parse(departmentComplianceInitialData.textContent || "[]")
+            });
+        } catch (error) {
+            console.error("Initial department compliance chart data could not be rendered:", error);
+        }
+    }
+
     let selectedDocumentsStatus = "";
 
     async function refreshAdminDashboard() {

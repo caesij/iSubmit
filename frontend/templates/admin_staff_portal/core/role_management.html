@@ -18,164 +18,86 @@ Manage campus roles, page access, and notification permissions.
         <a href="{% url 'role_management:role_management' %}" class="tab-link active" aria-current="page">Role Management</a>
     </nav>
 </div>
-<div class="faculty-settings role-management-page">
+    <div class="faculty-settings role-management-page">
+        <section class="settings-card role-filter-card" aria-label="Find and manage roles">
+            <div class="role-filter-layout">
+                <form method="get" class="role-filter-form">
+                    <label class="role-filter-field role-select-field" for="role-filter-select">
+                        <span>Role</span>
+                        <select id="role-filter-select" name="role">
+                            {% if not selected_role %}<option value="" selected>Choose a role</option>{% endif %}
+                            {% if selected_role %}
+                                <option value="{{ selected_role.pk }}" selected>{{ selected_role_name }} (Current)</option>
+                            {% endif %}
+                            {% for role in roles %}
+                                {% if not selected_role or role.id != selected_role.pk %}
+                                    <option value="{{ role.id }}">{{ role.label }}{% if role.is_default %} — Built-in{% else %} — Custom{% endif %}</option>
+                                {% endif %}
+                            {% empty %}
+                                {% if not selected_role %}<option value="" disabled>No roles found</option>{% endif %}
+                            {% endfor %}
+                        </select>
+                    </label>
 
-    <form method="POST" class="settings-card role-create-form">
-        {% csrf_token %}
-        <input type="hidden" name="action" value="create_role">
+                    <label class="role-filter-field role-type-field" for="role-type-filter">
+                        <span>Role Type</span>
+                        <select id="role-type-filter" name="role_type">
+                            <option value="all" {% if role_type == 'all' %}selected{% endif %}>All Roles</option>
+                            <option value="default" {% if role_type == 'default' %}selected{% endif %}>Built-in</option>
+                            <option value="custom" {% if role_type == 'custom' %}selected{% endif %}>Custom</option>
+                        </select>
+                    </label>
 
-        <h2>
-            <span class="role-section-icon">
-                {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="plus" %}
-            </span>
-            Create a role
-        </h2>
-        <p class="card-sub">
-            Create an admin-side custom role and configure its administrative
-            and shared page access, user-management access, and notification settings.
-            Faculty-only pages and document submission operations are reserved
-            for the built-in Faculty role.
-        </p>
+                    <label class="role-filter-field role-search-field" for="role-search">
+                        <span>Search Roles</span>
+                        <input id="role-search" type="search" name="q" value="{{ search_query }}" placeholder="Search by role name" autocomplete="off">
+                    </label>
 
-        <div class="settings-actions">
-            <div class="role-name-field">
-                <label for="new-role-name">Role name</label>
-                <input
-                    id="new-role-name"
-                    type="text"
-                    name="role_name"
-                    maxlength="150"
-                    placeholder="e.g. Document Reviewer"
-                    required
-                >
-            </div>
-            <button type="submit" class="btn-save">
-                {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="plus" %}
-                Create Role
-            </button>
-        </div>
-    </form>
-
-    <div class="settings-card role-selector-card">
-        <h2>
-            <span class="role-section-icon">
-                {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="users" %}
-            </span>
-            Select a role
-        </h2>
-        <p class="card-sub">
-            Filter the available roles or search for a specific role to manage
-            its permissions and notification event settings.
-        </p>
-
-        {% if role_type != 'all' or search_query %}
-            <p class="card-sub">A previous filter is active. <a href="{{ request.path }}{% if selected_role %}?role={{ selected_role.pk }}{% endif %}">Show all roles</a></p>
-        {% endif %}
-
-        <details class="role-picker">
-            <summary>
-                <span class="role-picker-selection">
-                    <span class="role-picker-caption">Selected role</span>
-                    <strong>{{ selected_role_name|default:'Choose a role' }}</strong>
-                </span>
-                <span class="role-picker-total">{{ roles|length }} available</span>
-            </summary>
-            <div class="role-picker-panel">
-                <div class="role-picker-search">
-                    <label for="role-picker-search">Find in available roles</label>
-                    <input type="search" id="role-picker-search" placeholder="Type a role name..." autocomplete="off">
-                    <div class="role-picker-types" role="group" aria-label="Filter roles by type">
-                        <button type="button" data-role-filter="all" aria-pressed="true">All</button>
-                        <button type="button" data-role-filter="default" aria-pressed="false">Default</button>
-                        <button type="button" data-role-filter="custom" aria-pressed="false">Custom</button>
-                    </div>
-                </div>
-        <div class="settings-tabs role-list" aria-label="Available roles">
-            {% for role in roles %}
-                <a
-                    href="?role={{ role.id }}"
-                    data-role-type="{% if role.is_default %}default{% else %}custom{% endif %}"
-                    class="settings-tab{% if role.selected %} active{% endif %}"
-                    {% if role.selected %}aria-current="true"{% endif %}
-                >
-                    {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="shield" %}
-                    <span>{{ role.label }}</span>
-                    {% if role.is_default %}
-                        <small>Default</small>
-                    {% else %}
-                        <small>Custom</small>
-                    {% endif %}
-                </a>
-            {% empty %}
-                <p class="card-sub">No roles match the selected filters.</p>
-            {% endfor %}
-        </div>
-                <p class="role-picker-no-results" hidden>No matching roles. Try another name.</p>
-            </div>
-        </details>
-    </div>
-
-    {% if selected_role %}
-
-        {% if not selected_role.is_default %}
-            <div class="settings-card role-details-card">
-                <div class="role-details-header">
-                    <div>
-                        <h2>
-                            <span class="role-section-icon">
-                                {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="shield" %}
-                            </span>
-                            {{ selected_role_name }}
-                        </h2>
-                        <p class="card-sub">Custom role</p>
-                    </div>
-                </div>
-
-                <form method="POST" class="settings-actions role-rename-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="action" value="rename_role">
-                    <input type="hidden" name="role_id" value="{{ selected_role.pk }}">
-                    <div class="role-name-field">
-                        <label for="edit-role-name">Rename Role</label>
-                        <input
-                            id="edit-role-name"
-                            type="text"
-                            name="role_name"
-                            value="{{ selected_role_name }}"
-                            maxlength="150"
-                            required
-                        >
-                    </div>
-                    <button type="submit" class="btn-save">
-                        {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="save" %}
-                        Rename Role
-                    </button>
+                    <button type="submit" class="role-filter-submit">Apply Filters</button>
                 </form>
 
-                {% if assigned_user_count %}
-                    <p class="card-sub">
-                        This role cannot be deleted because {{ assigned_user_count }}
-                        user{{ assigned_user_count|pluralize }} {% if assigned_user_count == 1 %}is{% else %}are{% endif %}
-                        currently assigned to it. Reassign these users through User Management before deleting this role.
-                    </p>
-                {% else %}
-                    <form
-                        method="POST"
-                        class="settings-actions"
-                        onsubmit="return confirm('Delete this role? This action cannot be undone.');"
-                    >
-                        {% csrf_token %}
-                        <input type="hidden" name="action" value="delete_role">
-                        <input type="hidden" name="role_id" value="{{ selected_role.pk }}">
-                        <button type="submit" class="btn-danger">
-                            {% include "admin_staff_portal/core/user_mgmt/_form_icon.html" with icon="trash" %}
-                            Delete Role
-                        </button>
-                    </form>
-                {% endif %}
+                <div class="role-filter-actions" aria-label="Role actions">
+                    {% if selected_role and not selected_role.is_default %}
+                        <button type="button" class="btn-cancel" data-open-modal="rename-role-modal">Rename Role</button>
+                        {% if assigned_user_count %}
+                            <button
+                                type="button"
+                                class="btn-danger role-delete-disabled"
+                                disabled
+                                aria-describedby="role-delete-blocked"
+                                title="Reassign users before deleting this role"
+                            >Delete Role</button>
+                        {% else %}
+                            <button type="button" class="btn-danger" data-open-modal="delete-role-modal">Delete Role</button>
+                        {% endif %}
+                    {% endif %}
+                    <button type="button" class="btn-save" data-open-modal="create-role-modal">
+                        <span aria-hidden="true">+</span> Create Role
+                    </button>
+                </div>
             </div>
-        {% endif %}
 
+            {% if selected_role %}
+                <div class="role-selected-summary">
+                    <div>
+                        <span class="role-selected-eyebrow">Selected Role</span>
+                        <h2>{{ selected_role_name }}</h2>
+                        <p>{% if selected_role.is_default %}Built-in role{% else %}Custom role{% endif %}</p>
+                    </div>
+                    <span class="role-assignment-count"><strong>{{ assigned_user_count }}</strong> assigned user{{ assigned_user_count|pluralize }}</span>
+                </div>
+            {% else %}
+                <p class="role-filter-hint">Choose a role to review its access and notification settings, or create a new custom role.</p>
+            {% endif %}
+
+            {% if selected_role and not selected_role.is_default and assigned_user_count %}
+                <p class="role-delete-blocked" id="role-delete-blocked">
+                    This role is assigned to {{ assigned_user_count }} user{{ assigned_user_count|pluralize }}. Reassign those users through User Management before deleting it.
+                </p>
+            {% endif %}
+        </section>
+
+        {% if selected_role %}
         <form method="POST" class="settings-card permissions-card">
             {% csrf_token %}
             <input type="hidden" name="action" value="save_permissions">
@@ -321,4 +243,69 @@ Manage campus roles, page access, and notification permissions.
         </div>
     {% endif %}
 </div>
+
+<dialog class="role-modal" id="create-role-modal" aria-labelledby="create-role-title">
+    <div class="role-modal-header">
+        <div>
+            <h2 id="create-role-title">Create a role</h2>
+            <p>Create an admin-side custom role. Access can be configured after it is created.</p>
+        </div>
+        <button type="button" class="role-modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+    </div>
+    <form method="POST" class="role-modal-form" data-role-modal-form>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create_role">
+        <label for="new-role-name">Role name</label>
+        <input id="new-role-name" type="text" name="role_name" maxlength="150" placeholder="e.g. Document Reviewer" required>
+        <p class="role-modal-help">Faculty-only pages and document submission operations remain reserved for the built-in Faculty role.</p>
+        <div class="role-modal-actions">
+            <button type="button" class="btn-cancel" data-close-modal>Cancel</button>
+            <button type="submit" class="btn-save" data-submitting-label="Creating…">Create Role</button>
+        </div>
+    </form>
+</dialog>
+
+{% if selected_role and not selected_role.is_default %}
+    <dialog class="role-modal" id="rename-role-modal" aria-labelledby="rename-role-title">
+        <div class="role-modal-header">
+            <div>
+                <h2 id="rename-role-title">Rename role</h2>
+                <p>Choose a clear name for this custom role.</p>
+            </div>
+            <button type="button" class="role-modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+        </div>
+        <form method="POST" class="role-modal-form" data-role-modal-form>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="rename_role">
+            <input type="hidden" name="role_id" value="{{ selected_role.pk }}">
+            <label for="edit-role-name">Role name</label>
+            <input id="edit-role-name" type="text" name="role_name" value="{{ selected_role_name }}" maxlength="150" required>
+            <div class="role-modal-actions">
+                <button type="button" class="btn-cancel" data-close-modal>Cancel</button>
+                <button type="submit" class="btn-save" data-submitting-label="Saving…">Save Changes</button>
+            </div>
+        </form>
+    </dialog>
+
+    {% if not assigned_user_count %}
+        <dialog class="role-modal role-modal-danger" id="delete-role-modal" aria-labelledby="delete-role-title">
+            <div class="role-modal-header">
+                <div>
+                    <h2 id="delete-role-title">Delete {{ selected_role_name }}?</h2>
+                    <p>This permanently removes the custom role and its permission configuration.</p>
+                </div>
+                <button type="button" class="role-modal-close" data-close-modal aria-label="Close dialog">&times;</button>
+            </div>
+            <form method="POST" class="role-modal-form" data-role-modal-form>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_role">
+                <input type="hidden" name="role_id" value="{{ selected_role.pk }}">
+                <div class="role-modal-actions">
+                    <button type="button" class="btn-cancel" data-close-modal>Cancel</button>
+                    <button type="submit" class="btn-danger" data-submitting-label="Deleting…">Delete Role</button>
+                </div>
+            </form>
+        </dialog>
+    {% endif %}
+{% endif %}
 {% endblock %}

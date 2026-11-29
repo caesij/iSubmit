@@ -18,19 +18,18 @@
         </nav>
     </div>
 
-    {% if messages %}
-        <div class="program-toast-stack" aria-live="polite">
-            {% for message in messages %}{% if message|stringformat:"s" != "No approved documents match your filters." %}
-                <div class="program-toast program-toast-{{ message.tags|default:'info' }}" role="status">
-                    <span class="program-toast-icon" aria-hidden="true">&#10003;</span>
-                    <span>{{ message }}</span>
-                </div>
-            {% endif %}{% endfor %}
-        </div>
-    {% endif %}
 
+    <header class="program-overview-row">
+        <div>
+            <h2>Academic programs</h2>
+            <p>Keep program details, sections, and curriculum assignments organized in one place.</p>
+        </div>
+        <span class="program-count-pill">{{ page_obj.paginator.count }} program{{ page_obj.paginator.count|pluralize }}</span>
+    </header>
+
+    {% if perms.accounts.manage_programs %}
     <div class="program-create-card">
-    <div class="program-create-heading"><h3>Add a program</h3><p>Enter the program details to get started.</p></div>
+    <div class="program-create-heading"><div><h3>Add a program</h3><p>Enter the program details to get started.</p></div><span class="program-create-note">New programs can be configured after creation.</span></div>
     <form method="post"
         action="{% url 'programs:add_program' %}"
         class="program-add-card">
@@ -78,8 +77,20 @@
 
     </form>
     </div>
+    {% endif %}
 
     <div class="program-table-card">
+        <header class="program-table-toolbar">
+            <div>
+                <h3>Program directory</h3>
+                <p>Review existing programs or open one to manage its sections and courses.</p>
+            </div>
+            <label class="program-search-field">
+                <span>Search this page</span>
+                <input type="search" data-program-search placeholder="Search program names or acronyms..." autocomplete="off">
+            </label>
+        </header>
+        <div class="program-table-wrap" role="region" aria-label="Program directory" tabindex="0">
         <table class="data-table program-table">
             <thead>
                 <tr>
@@ -96,38 +107,30 @@
                 {% for program in programs %}
                     <tr data-program-row>
                         <td>
-                            <span class="program-name-display" data-program-display="program_name" hidden>{{ program.program_name }}</span>
-                            <input
-                                name="program_name"
-                                value="{{ program.program_name }}"
-                                maxlength="150"
-                                required
-                                form="update-program-{{ program.id }}"
-                            >
+                            {% if perms.accounts.manage_programs %}
+                                <span class="program-name-display" data-program-display="program_name" hidden>{{ program.program_name }}</span>
+                                <input name="program_name" value="{{ program.program_name }}" maxlength="150" required form="update-program-{{ program.id }}" hidden disabled>
+                            {% else %}
+                                <span class="program-name-display">{{ program.program_name }}</span>
+                            {% endif %}
                         </td>
 
                         <td>
-                            <span class="program-abbreviation" data-program-display="short_name" hidden>{{ program.short_name }}</span>
-                            <input
-                                name="short_name"
-                                value="{{ program.short_name }}"
-                                maxlength="20"
-                                required
-                                form="update-program-{{ program.id }}"
-                            >
+                            {% if perms.accounts.manage_programs %}
+                                <span class="program-abbreviation" data-program-display="short_name" hidden>{{ program.short_name }}</span>
+                                <input name="short_name" value="{{ program.short_name }}" maxlength="20" required form="update-program-{{ program.id }}" hidden disabled>
+                            {% else %}
+                                <span class="program-abbreviation">{{ program.short_name }}</span>
+                            {% endif %}
                         </td>
 
                         <td>
-                            <span data-program-display="duration_years" hidden>{{ program.duration_years }} years</span>
-                            <input
-                                type="number"
-                                name="duration_years"
-                                value="{{ program.duration_years }}"
-                                min="1"
-                                max="10"
-                                required
-                                form="update-program-{{ program.id }}"
-                            >
+                            {% if perms.accounts.manage_programs %}
+                                <span data-program-display="duration_years" hidden>{{ program.duration_years }} years</span>
+                                <input type="number" name="duration_years" value="{{ program.duration_years }}" min="1" max="10" required form="update-program-{{ program.id }}" hidden disabled>
+                            {% else %}
+                                {{ program.duration_years }} years
+                            {% endif %}
                         </td>
 
                         <td>{{ program.section_count }}</td>
@@ -136,44 +139,19 @@
 
                         <td>
                             <div class="program-actions">
-                                <a
-                                    href="{% url 'programs:program_detail' program.id %}"
-                                    class="program-action-button program-manage-link"
-                                >
-                                    Manage
-                                </a>
-
-                                <button type="button" class="program-action-button program-edit-button" data-program-edit hidden aria-label="Edit {{ program.short_name }}"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</button>
-                                <form
-                                    id="update-program-{{ program.id }}"
-                                    method="post"
-                                    action="{% url 'programs:update_program' program.id %}"
-                                >
-                                    {% csrf_token %}
-
-                                    <button
-                                        type="submit"
-                                        class="program-action-button program-save-button"
-                                    >
-                                        <img src="{% static 'images/Save Button.svg' %}" alt=""> Save
-                                    </button>
-                                    <button type="button" class="program-action-button" data-program-cancel hidden>Cancel</button>
-                                </form>
-
-                                <form
-                                    method="post"
-                                    action="{% url 'programs:delete_program' program.id %}"
-                                    class="program-delete-form"
-                                >
-                                    {% csrf_token %}
-
-                                    <button
-                                        type="submit"
-                                        class="program-action-button program-delete-button" aria-label="Delete {{ program.short_name }}"
-                                    >
-                                        Delete
-                                    </button>
-                                </form>
+                                <a href="{% url 'programs:program_detail' program.id %}" class="program-action-button program-manage-link">{% if perms.accounts.manage_programs %}Manage{% else %}View{% endif %}</a>
+                                {% if perms.accounts.manage_programs %}
+                                    <button type="button" class="program-action-button program-edit-button" data-program-edit hidden aria-label="Edit {{ program.short_name }}"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</button>
+                                    <form id="update-program-{{ program.id }}" method="post" action="{% url 'programs:update_program' program.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="program-action-button program-save-button" hidden disabled>Save</button>
+                                        <button type="button" class="program-action-button" data-program-cancel hidden disabled>Cancel</button>
+                                    </form>
+                                    <form method="post" action="{% url 'programs:delete_program' program.id %}" class="program-delete-form">
+                                        {% csrf_token %}
+                                        <button type="submit" class="program-action-button program-delete-button" aria-label="Delete {{ program.short_name }}">Delete</button>
+                                    </form>
+                                {% endif %}
                             </div>
                         </td>
                     </tr>
@@ -186,6 +164,8 @@
 
             </tbody>
         </table>
+        </div>
+        <p class="program-search-empty" data-program-search-empty hidden>No programs match your search on this page.</p>
     </div>
 
     {% if page_obj.has_other_pages %}
@@ -229,13 +209,25 @@
         const confirmDeleteButton = document.getElementById("confirm-delete-button");
         let deleteFormToSubmit = null;
 
-        document.querySelectorAll(".program-toast").forEach(function (toast) {
-            window.setTimeout(function () {
-                toast.classList.add("program-toast-hidden");
-            }, 4200);
-        });
+        const programSearch = document.querySelector("[data-program-search]");
+        const programRows = Array.from(document.querySelectorAll("[data-program-row]"));
+        const searchEmpty = document.querySelector("[data-program-search-empty]");
 
-        document.querySelector(".program-add-card").addEventListener("submit", function () {
+        if (programSearch) {
+            programSearch.addEventListener("input", function () {
+                const query = this.value.trim().toLocaleLowerCase();
+                let visibleCount = 0;
+                programRows.forEach(row => {
+                    const matches = row.textContent.toLocaleLowerCase().includes(query);
+                    row.hidden = !matches;
+                    if (matches) visibleCount += 1;
+                });
+                if (searchEmpty) searchEmpty.hidden = visibleCount > 0 || !query;
+            });
+        }
+
+        const addProgramForm = document.querySelector(".program-add-card");
+        if (addProgramForm) addProgramForm.addEventListener("submit", function () {
             const button = this.querySelector("button[type='submit']");
             button.disabled = true;
             button.textContent = "Adding...";
@@ -245,6 +237,7 @@
             const fields = [...row.querySelectorAll('input[form]')];
             const original = fields.map(input => input.value);
             const edit = row.querySelector('[data-program-edit]');
+            if (!edit) return;
             const cancel = row.querySelector('[data-program-cancel]');
             const save = row.querySelector('.program-save-button');
             const manage = row.querySelector('.program-manage-link');

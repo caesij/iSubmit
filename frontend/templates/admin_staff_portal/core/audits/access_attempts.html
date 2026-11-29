@@ -8,13 +8,6 @@
 <section class="audit-page">
     {% include 'admin_staff_portal/core/audits/_tabs.html' with active_tab='attempts' %}
 
-    {% if messages %}
-        <div class="audit-messages" aria-live="polite">
-            {% for message in messages %}
-                <div class="audit-message {{ message.tags }}">{{ message }}</div>
-            {% endfor %}
-        </div>
-    {% endif %}
 
     <div class="audit-intro">
         <div>

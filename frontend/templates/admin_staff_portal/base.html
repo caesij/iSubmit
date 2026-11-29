@@ -8,8 +8,10 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/layout/admin_staff_portal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout/portal-consistency.css' %}">
     <script src="{% static 'js/global-search.js' %}" defer></script>
     <script src="{% static 'js/portal-responsive.js' %}" defer></script>
+    <script src="{% static 'js/portal-messages.js' %}" defer></script>
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -109,9 +111,6 @@
                                 href="{% url 'audits:audit_trail' %}"
                                 class="nav-link {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
                             >
-                                <span class="icon">
-                                    <img src="{% static 'images/Login Activity.svg' %}" alt="Audit trail icon">
-                                </span>
                                 <span>Audit Trail</span>
                             </a>
                         </li>
@@ -227,6 +226,7 @@
 
                 <div>
                     <div class="topbar-title-wrap">
+                        {% if current_url != 'audit_trail' and current_url != 'access_attempts' and current_url != 'reset_access_attempt' %}
                         {% if current_url == 'admin_dashboard' or current_url == 'staff_dashboard' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/dashboard.svg' %}" alt="Dashboard icon">
@@ -247,10 +247,6 @@
                             <span class="page-icon">
                                 <img src="{% static 'images/documents.svg' %}" alt="Documents icon">
                             </span>
-                        {% elif current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}
-                            <span class="page-icon">
-                                <img src="{% static 'images/Login Activity.svg' %}" alt="Audit trail icon">
-                            </span>
                         {% elif current_url == 'role_management' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/usermanagement.svg' %}" alt="Role Management icon">
@@ -263,6 +259,7 @@
                             <span class="page-icon">
                                 <img src="{% static 'images/profile.svg' %}" alt="Page icon">
                             </span>
+                        {% endif %}
                         {% endif %}
 
                         <h1 class="topbar-title">
@@ -277,6 +274,8 @@
 
 
                 <div class="topbar-controls">
+
+                    {% block topbar_actions %}{% endblock %}
 
                     <!-- Global search -->
                     <form
@@ -416,6 +415,17 @@
             <div class="content-shell">
                 {% block content %}{% endblock %}
             </div>
+
+            {% if messages %}
+                <div class="portal-toast-stack" data-portal-toast-stack aria-live="polite" aria-relevant="additions">
+                    {% for message in messages %}
+                        <div class="portal-toast portal-toast-{{ message.tags|default:'info' }}" data-portal-toast role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">
+                            <span class="portal-toast-message">{{ message }}</span>
+                            <button type="button" class="portal-toast-dismiss" data-dismiss-toast aria-label="Dismiss message">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
         </main>
 

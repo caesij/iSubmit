@@ -9,6 +9,32 @@
 View and manage your notifications.
 {% endblock %}
 
+{% block topbar_actions %}
+    {% if can_send_deadline_reminders %}
+        <details class="topbar-update-menu">
+            <summary class="topbar-update-trigger">
+                <span aria-hidden="true">&#9993;</span>
+                Send Submission Updates
+                <span class="topbar-update-chevron" aria-hidden="true">&#9662;</span>
+            </summary>
+            <div class="topbar-update-panel">
+                <p>Send a deadline update to eligible faculty for a submission period.</p>
+                {% for period in upcoming_deadline_periods %}
+                    <form method="post" action="{% url 'notifications:send_deadline_reminders' period.id %}">
+                        {% csrf_token %}
+                        <button type="submit">
+                            <span>{{ period.academic_year_display }}, {{ period.get_semester_display }}</span>
+                            <small>Send deadline update</small>
+                        </button>
+                    </form>
+                {% empty %}
+                    <p class="topbar-update-empty">There are no upcoming active deadlines to update.</p>
+                {% endfor %}
+            </div>
+        </details>
+    {% endif %}
+{% endblock %}
+
 {% block content %}
 
 {% include 'admin_staff_portal/notifications/_notification_content.html' %}
