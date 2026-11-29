@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Compliance Report - iSubmit</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            color: #202124;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+        .report {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px;
+            background: #fff;
+        }
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+        .report-header h1 { margin: 0 0 6px; font-size: 25px; }
+        .report-header p { margin: 4px 0; color: #555; }
+        .report-actions { display: flex; gap: 8px; }
+        .report-actions a,
+        .report-actions button {
+            display: inline-block;
+            padding: 10px 14px;
+            border: 1px solid #344054;
+            border-radius: 5px;
+            color: #fff;
+            background: #344054;
+            text-decoration: none;
+            cursor: pointer;
+            font: inherit;
+        }
+        .report-section { margin-top: 28px; }
+        .report-section h2 { margin: 0 0 12px; font-size: 17px; }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .summary-card {
+            padding: 14px;
+            border: 1px solid #d9dee5;
+            border-radius: 6px;
+        }
+        .summary-card span { display: block; color: #555; }
+        .summary-card strong { display: block; margin-top: 6px; font-size: 22px; }
+        .summary-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            padding: 8px 9px;
+            border: 1px solid #d9dee5;
+            text-align: left;
+            vertical-align: top;
+        }
+        th { background: #f0f2f5; font-weight: 700; }
+        .report-note { color: #555; font-size: 11px; }
+        .text-right { text-align: right; }
+        @media (max-width: 760px) {
+            body { padding: 0; }
+            .report { padding: 16px; }
+            .report-header { flex-direction: column; }
+            .summary-grid,
+            .summary-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media print {
+            @page { size: A4 landscape; margin: 12mm; }
+            body { padding: 0; background: #fff; font-size: 10px; }
+            .report { max-width: none; padding: 0; }
+            .report-actions { display: none; }
+            .summary-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .report-section { break-inside: auto; }
+            .report-section h2 { break-after: avoid; }
+            .summary-card { break-inside: avoid; }
+            table { page-break-inside: auto; }
+            tr { page-break-inside: avoid; page-break-after: auto; }
+            thead { display: table-header-group; }
+            th { background: #eee !important; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+<main class="report">
+    <header class="report-header">
+        <div>
+            <h1>Faculty Compliance and Submission Report</h1>
+            <p>iSubmit · Administrative Report</p>
+            <p>Generated: {{ generated_at|date:"F j, Y, g:i A" }}</p>
+        </div>
+        <div class="report-actions">
+            <a href="/">Back to Dashboard</a>
+            <button type="button" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+    </header>
+
+    <section class="report-section">
+        <h2>System Overview</h2>
+        <div class="summary-grid">
+            <div class="summary-card"><span>Active Faculty</span><strong>{{ faculty_count }}</strong></div>
+            <div class="summary-card"><span>Active Requirements</span><strong>{{ active_requirement_count }}</strong></div>
+            <div class="summary-card"><span>Required Assigned Uploads</span><strong>{{ total_required_slots }}</strong></div>
+            <div class="summary-card"><span>Submitted Documents</span><strong>{{ document_counts.total_submitted }}</strong></div>
+        </div>
+    </section>
+
+    <section class="report-section">
+        <h2>Faculty Compliance Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Faculty Count</th>
+                    <th>Percentage of Active Faculty</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Fully Compliant (all required uploads submitted)</td><td>{{ fully_compliant_count }}</td><td>{{ fully_compliant_percentage }}%</td></tr>
+                <tr><td>In Progress</td><td>{{ in_progress_count }}</td><td>{{ in_progress_percentage }}%</td></tr>
+                <tr><td>Not Submitted</td><td>{{ not_submitted_count }}</td><td>{{ not_submitted_percentage }}%</td></tr>
+                <tr><td>No Active Requirements</td><td>{{ no_requirements_count }}</td><td class="text-right">—</td></tr>
+                <tr><td>Fully Approved</td><td>{{ fully_approved_count }}</td><td class="text-right">—</td></tr>
+            </tbody>
+        </table>
+        <p class="report-note">Compliance is based on the active required upload slots assigned to each faculty member. A slot is counted as submitted unless its current submission is marked Needs Revision. Fully Approved is reported separately.</p>
+    </section>
+
+    <section class="report-section">
+        <h2>Document Submission Status</h2>
+        <div class="summary-grid summary-grid-three">
+            <div class="summary-card"><span>Submitted</span><strong>{{ document_counts.submitted }}</strong></div>
+            <div class="summary-card"><span>Resubmitted</span><strong>{{ document_counts.resubmitted }}</strong></div>
+            <div class="summary-card"><span>Under Review</span><strong>{{ document_counts.under_review }}</strong></div>
+            <div class="summary-card"><span>Pending Approval</span><strong>{{ document_counts.pending_approval }}</strong></div>
+            <div class="summary-card"><span>Approved</span><strong>{{ document_counts.approved }}</strong></div>
+            <div class="summary-card"><span>Needs Revision</span><strong>{{ document_counts.needs_revision }}</strong></div>
+        </div>
+        <p class="report-note">Submitted Documents counts all active uploaded submission records, including records marked Needs Revision. Archived submissions are excluded.</p>
+    </section>
+
+    <section class="report-section">
+        <h2>Assigned Requirement Progress</h2>
+        <table>
+            <tbody>
+                <tr><th>Active Required Requirements</th><td>{{ active_required_requirement_count }}</td></tr>
+                <tr><th>Total Required Upload Slots</th><td>{{ total_required_slots }}</td></tr>
+                <tr><th>Completed Required Upload Slots</th><td>{{ completed_required_slots }}</td></tr>
+                <tr><th>Outstanding Required Upload Slots</th><td>{{ outstanding_required_slots }}</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="report-section">
+        <h2>Compliance by Program</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Program</th>
+                    <th>Faculty with Assigned Requirements</th>
+                    <th>Fully Compliant</th>
+                    <th>In Progress</th>
+                    <th>Not Submitted</th>
+                    <th>Compliance Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for program in compliance_by_program %}
+                    <tr>
+                        <td>{{ program.program }}</td>
+                        <td>{{ program.faculty_count }}</td>
+                        <td>{{ program.fully_compliant_count }}</td>
+                        <td>{{ program.in_progress_count }}</td>
+                        <td>{{ program.not_submitted_count }}</td>
+                        <td>{{ program.compliance_percentage }}%</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No program compliance data is available.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="report-section">
+        <h2>Faculty-Level Compliance Details</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee ID</th>
+                    <th>Faculty Member</th>
+                    <th>Email</th>
+                    <th>Required Uploads</th>
+                    <th>Submitted</th>
+                    <th>Approved</th>
+                    <th>Compliance Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for faculty in faculty_rows %}
+                    <tr>
+                        <td>{{ faculty.employee_ID }}</td>
+                        <td>{{ faculty.first_name }} {{ faculty.middle_name }} {{ faculty.last_name }}</td>
+                        <td>{{ faculty.email }}</td>
+                        <td>{{ faculty.total_count }}</td>
+                        <td>{{ faculty.submitted_count }}</td>
+                        <td>{{ faculty.approved_count }}</td>
+                        <td>{{ faculty.report_status }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">No active faculty members were found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>

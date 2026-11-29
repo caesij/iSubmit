@@ -194,6 +194,25 @@ PERMISSION_PAGES = (
                 'label': 'Create System Notifications',
                 'description': 'Compose and send system-wide announcements.',
             },
+            {
+                'codename': 'send_deadline_reminders',
+                'label': 'Send Deadline Reminders',
+                'description': 'Manually send deadline reminders to faculty members with outstanding requirements.',
+            },
+        ),
+    },
+    {
+        'key': 'compliance_reports',
+        'title': 'Compliance Reports',
+        'description': 'Generate printable faculty compliance and document submission reports.',
+        'access_codename': 'access_compliance_reports',
+        'available_to': frozenset({'ADMIN', 'STAFF'}),
+        'operations': (
+            {
+                'codename': 'generate_compliance_reports',
+                'label': 'Generate Compliance Reports',
+                'description': 'View and print the faculty compliance report.',
+            },
         ),
     },
     {
@@ -277,6 +296,9 @@ DEFAULT_ROLE_PERMISSIONS = {
         'access_profile',
         'access_system_notifications',
         'create_system_notifications',
+        'send_deadline_reminders',
+        'access_compliance_reports',
+        'generate_compliance_reports',
     ),
     
     'FACULTY': (

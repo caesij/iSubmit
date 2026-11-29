@@ -15,6 +15,7 @@ class NotificationPreference(models.Model):
 
         REQUIREMENTS_OPENED = 'REQUIREMENTS_OPENED', 'New Submission Requirements'
         DEADLINE_CHANGED = 'DEADLINE_CHANGED', 'Submission Deadline Changed'
+        DEADLINE_REMINDER = 'DEADLINE_REMINDER', 'Upcoming Submission Deadline'
 
         ACCOUNT_LOCKED_OUT = 'ACCOUNT_LOCKED_OUT', 'Account Locked Out'
         NEW_LOGIN = 'NEW_LOGIN', 'New Login Detected'
@@ -112,6 +113,39 @@ class Notification(models.Model):
         return f'{self.user.email} - {self.title}'
 
 
+class DeadlineReminder(models.Model):
+    period = models.ForeignKey(
+        'submissions.SubmissionPeriod',
+        on_delete=models.CASCADE,
+        related_name='deadline_reminders',
+    )
+    faculty = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='deadline_reminders',
+    )
+    deadline_snapshot = models.DateTimeField()
+    sent_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='sent_deadline_reminders',
+    )
+    sent_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('period', 'faculty', 'deadline_snapshot'),
+                name='unique_period_faculty_deadline_reminder',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.period} - {self.faculty} deadline reminder'
+
+
 NOTIFICATION_TYPE_DESCRIPTIONS = {
     NotificationPreference.NotificationType.NEW_DOCUMENT_SUBMITTED: (
         'Receive an alert when a faculty member submits a new document.'
@@ -140,6 +174,9 @@ NOTIFICATION_TYPE_DESCRIPTIONS = {
     NotificationPreference.NotificationType.DEADLINE_CHANGED: (
         'Receive an alert when the deadline for your assigned requirements changes.'
     ),
+    NotificationPreference.NotificationType.DEADLINE_REMINDER: (
+        'Receive an automatic or administrative reminder about an upcoming submission deadline.'
+    ),
     NotificationPreference.NotificationType.ACCOUNT_LOCKED_OUT: (
         'Receive an alert when an account is locked after repeated failed sign-in attempts.'
     ),
@@ -166,6 +203,7 @@ NOTIFICATION_TYPE_AUDIENCES = {
     NotificationPreference.NotificationType.SUBMISSION_APPROVED: 'FACULTY',
     NotificationPreference.NotificationType.REQUIREMENTS_OPENED: 'FACULTY',
     NotificationPreference.NotificationType.DEADLINE_CHANGED: 'FACULTY',
+    NotificationPreference.NotificationType.DEADLINE_REMINDER: 'FACULTY',
 
     NotificationPreference.NotificationType.NEW_LOGIN: 'ALL',
     NotificationPreference.NotificationType.SYSTEM_ANNOUNCEMENT: 'ALL',

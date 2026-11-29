@@ -1,11 +1,40 @@
-
-
 <div class="notifications-page">
     {% for message in messages %}{% if message|stringformat:"s" != "No approved documents match your filters." %}
         <div class="notification-message">
             {{ message }}
         </div>
     {% endif %}{% endfor %}
+
+    {% if can_send_deadline_reminders %}
+        <section class="deadline-reminder-panel">
+            {% for period in upcoming_deadline_periods %}
+                <div class="deadline-reminder-row">
+                    <form method="post"
+                        action="{% url 'notifications:send_deadline_reminders' period.id %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="notification-filter-button">
+                            Send Deadline Reminder
+                        </button>
+                    </form>
+                </div>
+            {% empty %}
+                <div class="deadline-reminder-row">
+                    <button
+                        type="button"
+                        id="show-no-deadline-reminders"
+                        class="notification-filter-button"
+                    >
+                        Send Deadline Reminder
+                    </button>
+                </div>
+
+                <p id="no-deadline-reminders-message" role="status" hidden>
+                    No upcoming active deadlines with active required requirements.
+                </p>
+            {% endfor %}
+        </section>
+    {% endif %}
 
     <div class="notification-filters">
         <form method="get" class="notification-filter-form">

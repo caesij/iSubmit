@@ -223,24 +223,30 @@ CELERY_BEAT_SCHEDULE = {
     'release-expired-account-lockouts': {
         'task': 'accounts.tasks.release_expired_account_lockouts',
         'schedule': 60.0,
-    }
+    },
+
+    'send-two-day-deadline-reminders-daily': {
+        'task': 'notifications.send_two_day_deadline_reminders',
+        'schedule': crontab(hour=8, minute=0),
+    },
 }
 
 
 # Logging
 LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
         },
     },
-    "loggers": {
-        "django.request": {
-            "handlers": ["console"],
-            "level": "ERROR",
-            "propagate": False,
+    
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': False,
         },
     },
 }

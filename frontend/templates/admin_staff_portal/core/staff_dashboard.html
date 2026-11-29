@@ -14,6 +14,12 @@ Overview of system activities and updates
 
 {% block extra_css %}
 <style>
+    .dashboard-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin: 0 0 1rem;
+    }
+
     .dashboard-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -50,6 +56,14 @@ Overview of system activities and updates
 
         <p>Staff</p>
     </div>
+
+    {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
+        <div class="dashboard-actions">
+            <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
+                Generate Printable Compliance Report
+            </a>
+        </div>
+    {% endif %}
 
     <!-- Stat cards -->
     <div class="stats-grid">

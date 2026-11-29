@@ -30,6 +30,7 @@ DEFAULT_ROLE_NOTIFICATION_TYPES = {
         NotificationType.NEW_LOGIN,
         NotificationType.SYSTEM_ANNOUNCEMENT,
     },
+    
     'STAFF': {
         NotificationType.NEW_DOCUMENT_SUBMITTED,
         NotificationType.DOCUMENT_RESUBMITTED,
@@ -38,6 +39,7 @@ DEFAULT_ROLE_NOTIFICATION_TYPES = {
         NotificationType.NEW_LOGIN,
         NotificationType.SYSTEM_ANNOUNCEMENT,
     },
+    
     'FACULTY': {
         NotificationType.SUBMISSION_UNDER_REVIEW,
         NotificationType.SUBMISSION_REVIEWED,
@@ -45,6 +47,7 @@ DEFAULT_ROLE_NOTIFICATION_TYPES = {
         NotificationType.SUBMISSION_APPROVED,
         NotificationType.REQUIREMENTS_OPENED,
         NotificationType.DEADLINE_CHANGED,
+        NotificationType.DEADLINE_REMINDER,
         NotificationType.NEW_LOGIN,
         NotificationType.SYSTEM_ANNOUNCEMENT,
     },
@@ -52,7 +55,6 @@ DEFAULT_ROLE_NOTIFICATION_TYPES = {
 
 
 def get_notification_types_for_role(role):
-    """Return only the event switches relevant to this role's audience."""
     audience = 'FACULTY' if role and role.is_faculty_role else 'ADMIN'
     allowed_audiences = {audience, 'ALL'}
 
@@ -139,6 +141,7 @@ def notify_users(
     send_email_notification=True,
     *,
     role_settings_checked=False,
+    return_user_ids=False,
 ):
     """Notify an explicit user queryset/list, applying role and user settings."""
     if hasattr(users, 'filter'):
@@ -152,7 +155,7 @@ def notify_users(
         recipients = list(unique_users.values())
 
     if not recipients:
-        return 0
+        return [] if return_user_ids else 0
 
     if not role_settings_checked:
         role_ids = {user.role_id for user in recipients if user.role_id}
@@ -169,7 +172,7 @@ def notify_users(
         ]
 
     if not recipients:
-        return 0
+        return [] if return_user_ids else 0
 
     user_ids = [user.pk for user in recipients]
     preferences = list(
@@ -219,7 +222,7 @@ def notify_users(
     ]
 
     if not deliveries:
-        return 0
+        return [] if return_user_ids else 0
 
     notification_recipients = []
     notification_records = []
@@ -263,7 +266,7 @@ def notify_users(
             lambda: send_mass_mail(email_messages, fail_silently=True)
         )
 
-    return len(deliveries)
+    return [user.pk for user, _ in deliveries] if return_user_ids else len(deliveries)
 
 
 def notify_user(
