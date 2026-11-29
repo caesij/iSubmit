@@ -470,7 +470,7 @@ html:where([data-portal="faculty"]),
     border-bottom: 1px solid #f3f4f6;
 }
 
-:where([data-portal="faculty"]) .global-search-document-category {
+:where([data-portal="faculty"]) .global-search-document-module {
     display: block;
     margin-bottom: 4px;
     color: #777;
@@ -6104,7 +6104,7 @@ html:where([data-css~="submissions"]),
             text-decoration: underline;
         }
 
-        :where([data-page="search-results"]) .document-category {
+        :where([data-page="search-results"]) .document-module {
             display: block;
             margin-bottom: 4px;
             color: #7b8490;
@@ -6298,4 +6298,20 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
     html:where([data-css~="shared-header-styles"])[data-portal] .topbar > div:first-of-type { min-height: 68px; display: flex; flex-direction: column; justify-content: center; }
     html:where([data-css~="shared-header-styles"])[data-portal] .topbar-title { line-height: 1.3; }
     html:where([data-css~="shared-header-styles"])[data-portal] .topbar-controls .user-badge { width: 180px; }
+}
+
+/* Shared marker for submissions received after their deadline. */
+.document-late-badge {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: 0.4rem;
+    padding: 0.16rem 0.45rem;
+    border-radius: 999px;
+    background: #fff1f0;
+    color: #b42318;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.35;
+    vertical-align: middle;
+    white-space: nowrap;
 }

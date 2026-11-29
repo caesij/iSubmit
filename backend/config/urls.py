@@ -22,6 +22,7 @@ urlpatterns = [
     path('admin-portal/users/', include('user_management.urls')),
     path('admin-portal/programs/', include('programs.urls')),
     path('admin-portal/role_management/', include('role_management.urls')),
+    path('admin-portal/audits/', include('audits.urls')),
     path('faculty-portal/', include('faculty_portal.urls')),
     path('notifications/', include('notifications.urls')),
 ]

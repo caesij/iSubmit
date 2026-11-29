@@ -523,6 +523,38 @@ class DocumentSubmission(models.Model):
     def full_title(self):
         return self.slot.title_with(self.requirement.requirement_title)
 
+    @property
+    def submitted_at(self):
+        return self.resubmitted_at or self.initially_submitted_at
+
+    @property
+    def is_late(self):
+        submitted_at = self.submitted_at
+        deadline = self.requirement.deadline
+        return bool(submitted_at and deadline and submitted_at > deadline)
+
+    @property
+    def assigned_program_name(self):
+        program = self.slot.program
+        return program.short_name if program else ''
+
+    @property
+    def assigned_section(self):
+        year_level = self.slot.year_level
+        section = self.slot.section
+
+        if year_level and section:
+            return f'{year_level}-{section}'
+        if section:
+            return str(section)
+        if year_level:
+            return f'Year {year_level}'
+        return ''
+
+    @property
+    def academic_term(self):
+        return str(self.requirement.period)
+
     def __str__(self):
         return f'Submission: {self.requirement.requirement_title} by {self.faculty.get_full_name()}'
 

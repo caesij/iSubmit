@@ -3,12 +3,15 @@ from datetime import timedelta
 
 from django.contrib import messages
 from django.db import transaction
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, render
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from accounts.decorators import access_required
+from accounts.decorators import access_required, access_any_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from submissions.models import DocumentMetadata, DocumentSubmission
 from admin_staff_portal.realtime import refresh_document_surfaces
 from faculty_portal.realtime import refresh_faculty_submission_bin
@@ -64,7 +67,16 @@ def bulk_archive_document_view(request):
         archived_at=now,
         archive_expires_at=now + timedelta(days=30),
     )
-    
+    if updated:
+        record_audit_event(
+            action=AuditEvent.Action.DOCUMENT_ARCHIVE,
+            description=f'Archived {updated} approved document(s).',
+            request=request,
+            target_type='submissions.DocumentSubmission',
+            target_label=f'{updated} document(s)',
+            metadata={'count': updated},
+        )
+
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) archived.')
     
@@ -93,7 +105,16 @@ def bulk_restore_document_view(request):
         archived_at=None,
         archive_expires_at=None,
     )
-    
+    if updated:
+        record_audit_event(
+            action=AuditEvent.Action.DOCUMENT_RESTORE,
+            description=f'Restored {updated} archived document(s).',
+            request=request,
+            target_type='submissions.DocumentSubmission',
+            target_label=f'{updated} document(s)',
+            metadata={'count': updated},
+        )
+
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) restored.')
     
@@ -130,8 +151,17 @@ def bulk_permanently_delete_document_view(request):
             )
             return _document_redirect(True)
 
+        if documents:
+            record_audit_event(
+                action=AuditEvent.Action.DOCUMENT_DELETE,
+                description=f'Permanently deleted {len(documents)} archived document(s).',
+                request=request,
+                target_type='submissions.DocumentSubmission',
+                target_label=f'{len(documents)} document(s)',
+                metadata={'count': len(documents)},
+            )
         DocumentSubmission.objects.filter(id__in=[document.id for document in documents]).delete()
-        
+
         for faculty in User.objects.filter(pk__in=set(faculty_ids)):
             refresh_faculty_submission_bin(faculty)
 
@@ -166,20 +196,40 @@ def permanently_delete_document_view(request, document_id):
     return bulk_permanently_delete_document_view(request)
 
 
-@access_required('access_document_repository')
+@access_any_required('access_document_repository', 'access_document_archive')
 @require_http_methods(['GET'])
 def document_file_view(request, document_id):
+    visibility = Q(pk__in=[])
+    if request.user.has_perm('accounts.access_document_repository'):
+        visibility |= Q(is_archived=False)
+    if request.user.has_perm('accounts.access_document_archive'):
+        visibility |= Q(is_archived=True)
+
     document = get_object_or_404(
-        DocumentSubmission.objects.select_related('requirement', 'faculty'),
+        DocumentSubmission.objects.select_related(
+            'requirement__period',
+            'faculty',
+            'faculty__faculty_profile',
+            'slot__program',
+            'slot__course',
+            'reviewed_by',
+            'approved_by',
+        ).filter(visibility),
         pk=document_id,
-        status=DocumentSubmission.SubmissionStatus.APPROVED
+        status=DocumentSubmission.SubmissionStatus.APPROVED,
     )
 
+    back_url_name = (
+        'admin_staff_portal:document_archive'
+        if document.is_archived and request.user.has_perm('accounts.access_document_archive')
+        else 'admin_staff_portal:document_repo'
+    )
     context = {
         'document': document,
         'metadata': DocumentMetadata.objects.filter(
             submission=document
-        ).order_by('-version_number').first()
+        ).order_by('-version_number').first(),
+        'back_url_name': back_url_name,
     }
 
     return render(request, f'{TEMPLATE_DIR}/document_file_view.html', context)

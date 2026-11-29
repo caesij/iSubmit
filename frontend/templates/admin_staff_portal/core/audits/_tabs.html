@@ -1,0 +1,16 @@
+<nav class="audit-tabs" aria-label="Audit and access monitoring pages">
+    <a
+        href="{% url 'audits:audit_trail' %}"
+        class="audit-tab {% if active_tab == 'trail' %}is-active{% endif %}"
+        {% if active_tab == 'trail' %}aria-current="page"{% endif %}
+    >
+        Audit Trail
+    </a>
+    <a
+        href="{% url 'audits:access_attempts' %}"
+        class="audit-tab {% if active_tab == 'attempts' %}is-active{% endif %}"
+        {% if active_tab == 'attempts' %}aria-current="page"{% endif %}
+    >
+        Access Attempts
+    </a>
+</nav>

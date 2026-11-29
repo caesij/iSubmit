@@ -43,6 +43,7 @@
         <td class="font-bold">
             {{ forloop.counter }}.
             {{ row.requirement.requirement_title }}
+            {% if row.submission %}{% include 'shared/_late_badge.html' with submission=row.submission %}{% endif %}
 
             <div class="text-sub">
                 {{ row.requirement.period.get_semester_display }}

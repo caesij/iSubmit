@@ -14,6 +14,12 @@ Overview of system activities and updates
 
 {% block extra_css %}
 <style>
+    .dashboard-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin: 0 0 1rem;
+    }
+
     .dashboard-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -50,6 +56,14 @@ Overview of system activities and updates
 
         <p>Staff</p>
     </div>
+
+    {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
+        <div class="dashboard-actions">
+            <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
+                Generate Printable Compliance Report
+            </a>
+        </div>
+    {% endif %}
 
     <!-- Stat cards -->
     <div class="stats-grid">
@@ -299,14 +313,11 @@ Overview of system activities and updates
 
                             <td>
                                 {{ submission.requirement.requirement_title }}
+                                {% include 'shared/_late_badge.html' with submission=submission %}
                             </td>
 
                             <td>
-                                {% if submission.status == 'RESUBMITTED' and submission.resubmitted_at %}
-                                    {{ submission.resubmitted_at|display_date:request.user }}
-                                {% else %}
-                                    {{ submission.initially_submitted_at|display_date:request.user }}
-                                {% endif %}
+                                {{ submission.submitted_at|display_date:request.user }}
                             </td>
 
                             <td>
@@ -342,9 +353,21 @@ Overview of system activities and updates
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 
 <!-- Department compliance chart -->
-<script src="{% static 'admin_staff_portal/js/department-compliance-chart.js' %}"></script>
+{{ compliance_by_department|json_script:"department-compliance-initial-data" }}
+<script src="{% static 'js/department-compliance-chart.js' %}"></script>
 
 <script>
+    const departmentComplianceInitialData = document.getElementById("department-compliance-initial-data");
+    if (departmentComplianceInitialData && typeof updateDepartmentComplianceChart === "function") {
+        try {
+            updateDepartmentComplianceChart({
+                compliance_by_department: JSON.parse(departmentComplianceInitialData.textContent || "[]")
+            });
+        } catch (error) {
+            console.error("Initial department compliance chart data could not be rendered:", error);
+        }
+    }
+
     let selectedDocumentsStatus = "";
 
     async function refreshStaffDashboard() {
@@ -492,7 +515,7 @@ Overview of system activities and updates
                         ${submission.faculty_type}
                     </span>
                 </td>
-                <td>${submission.bin_title}</td>
+                <td>${submission.bin_title} ${submission.is_late ? '<span class="document-late-badge">Late</span>' : ''}</td>
                 <td>${submission.latest_submission_date}</td>
                 <td>
                     <a href="${submission.faculty_bins_url}" class="view-bins-link">

@@ -16,7 +16,7 @@ def admin_dashboard_data_view(request):
     documents_overview = []
 
     for submission in data['documents_overview']:
-        latest_submission_date = (submission.resubmitted_at or submission.initially_submitted_at)
+        latest_submission_date = submission.submitted_at
 
         documents_overview.append({
             'faculty_id': submission.faculty.id,
@@ -28,6 +28,7 @@ def admin_dashboard_data_view(request):
                 request.user,
             ),
             'status': submission.status,
+            'is_late': submission.is_late,
             'faculty_bins_url': reverse(
                 'admin_staff_portal:faculty_submission_bins_view',
                 args=[submission.faculty.id]
@@ -72,7 +73,7 @@ def staff_dashboard_data_view(request):
     documents_overview = []
     
     for submission in data['documents_overview']:
-        latest_submission_date = (submission.resubmitted_at or submission.initially_submitted_at)
+        latest_submission_date = submission.submitted_at
 
         documents_overview.append({
             'faculty_id': submission.faculty.id,
@@ -84,6 +85,7 @@ def staff_dashboard_data_view(request):
                 request.user,
             ),
             'status': submission.status,
+            'is_late': submission.is_late,
             'faculty_bins_url': reverse(
                 'admin_staff_portal:faculty_submission_bins_view',
                 args=[submission.faculty.id]

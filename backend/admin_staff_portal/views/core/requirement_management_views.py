@@ -11,6 +11,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
+from audits.models import AuditEvent
+from audits.services import record_audit_event
 from submissions.helpers import get_requirement_rows
 from submissions.models import Requirement, SubmissionPeriod
 from submissions.services import publish_updates, save_requirements
@@ -93,6 +95,13 @@ def period_editor(request, period_id=None):
 
             save_requirements(period, formset.cleaned_data)
             sync_upload_slots(period)
+            record_audit_event(
+                action=(AuditEvent.Action.PERIOD_CREATE if is_new else AuditEvent.Action.PERIOD_UPDATE),
+                description=f'{"Created" if is_new else "Updated"} submission period {period}.',
+                request=request,
+                target=period,
+                metadata={'deadline_changed': deadline_changed},
+            )
             transaction.on_commit(lambda: publish_updates(period, notice))
 
         messages.success(request, f'{period} saved.')
@@ -134,8 +143,14 @@ def edit_requirement(request, requirement_id):
                     
                 requirement.save(update_fields=[*Requirement.SETTING_FIELDS, 'updated_at'])
                 sync_upload_slots(period)
+                record_audit_event(
+                    action=AuditEvent.Action.REQUIREMENT_UPDATE,
+                    description=f'Updated requirement {requirement.requirement_title} in {period}.',
+                    request=request,
+                    target=requirement,
+                )
                 transaction.on_commit(publish_updates)
-                
+
                 return JsonResponse({'saved': True})
             
         html = render_to_string(
@@ -151,6 +166,19 @@ def _toggle_status(request, model, pk, message):
     with transaction.atomic():
         obj = get_object_or_404(model.objects.select_for_update(), pk=pk)
         obj.toggle_status()
+        if isinstance(obj, SubmissionPeriod):
+            action = AuditEvent.Action.PERIOD_STATUS
+            description = f'Changed the active status of submission period {obj}.'
+        else:
+            action = AuditEvent.Action.REQUIREMENT_STATUS
+            description = f'Changed the active status of requirement {obj.requirement_title}.'
+        record_audit_event(
+            action=action,
+            description=description,
+            request=request,
+            target=obj,
+            metadata={'status': obj.status},
+        )
         transaction.on_commit(publish_updates)
 
     messages.success(request, message)

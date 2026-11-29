@@ -1,12 +1,4 @@
-
-
 <div class="notifications-page">
-    {% for message in messages %}{% if message|stringformat:"s" != "No approved documents match your filters." %}
-        <div class="notification-message">
-            {{ message }}
-        </div>
-    {% endif %}{% endfor %}
-
     <div class="notification-filters">
         <form method="get" class="notification-filter-form">
             <div class="notification-filter-group">

@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Results - iSubmit</title>
 
-    {% if request.user.role == 'FACULTY' %}
+    {% if request.user.is_faculty %}
     <link rel="stylesheet" href="{% static 'css/layout/faculty_portal.css' %}">
     {% else %}
     <link rel="stylesheet" href="{% static 'css/layout/admin_staff_portal.css' %}">
@@ -18,9 +18,9 @@
 
 <main class="search-results-page">
 
-    <a href="{% url dashboard_url %}" class="back-link">
-        ← Back
-    </a>
+    {% if dashboard_url %}
+        <a href="{% url dashboard_url %}" class="back-link">← Back</a>
+    {% endif %}
 
     <header class="page-header">
         <h1>Search Results</h1>
@@ -47,7 +47,7 @@
 
     <!-- Advanced Search -->
 
-    {% if request.user.role == 'ADMIN' or request.user.role == 'STAFF' %}
+    {% if can_advanced_search %}
 
         <details
             class="advanced-search-dropdown"
@@ -189,9 +189,8 @@
             <ul class="search-results-list">
                 {% for result in documents %}
                     <li>
-                        <small class="document-category">
-                            {{ result.category }}
-                        </small>
+                        <small class="document-module">{{ result.module }}</small>
+                        {% if result.is_late %}<span class="document-late-badge" title="Submitted after the deadline">Late</span>{% endif %}
 
                         <a href="{{ result.url }}">
                             {{ result.label }}

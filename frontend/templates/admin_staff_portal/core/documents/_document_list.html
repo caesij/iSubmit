@@ -4,8 +4,8 @@
 
 <div class="docs-container">
     <div class="docs-tabs">
-        <a href="{% url 'admin_staff_portal:document_repo' %}" class="docs-tab {% if not is_archive %}active{% endif %}">Repository</a>
-        {% if request.user.is_admin %}
+        {% if perms.accounts.access_document_repository %}<a href="{% url 'admin_staff_portal:document_repo' %}" class="docs-tab {% if not is_archive %}active{% endif %}">Repository</a>{% endif %}
+        {% if perms.accounts.access_document_archive %}
             <a href="{% url 'admin_staff_portal:document_archive' %}" class="docs-tab {% if is_archive %}active{% endif %}">Archive</a>
         {% endif %}
     </div>
@@ -46,48 +46,59 @@
 
     <form method="post" action="{% if is_archive %}{% url 'admin_staff_portal:bulk_restore_documents' %}{% else %}{% url 'admin_staff_portal:bulk_archive_documents' %}{% endif %}" class="table-card" data-document-form>
         {% csrf_token %}
-        <div class="bulk-actions">
-            <span><span data-selected-count>0</span> selected</span>
-            {% if is_archive %}
-                <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_restore_documents' %}">Restore selected</button>
-                <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_permanently_delete_documents' %}" data-confirm="Permanently delete selected documents and their files?">Delete permanently</button>
-            {% else %}
-                <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_archive_documents' %}">Archive selected</button>
-            {% endif %}
-        </div>
+        {% if perms.accounts.manage_document_archive %}
+            <div class="bulk-actions">
+                <span><span data-selected-count>0</span> selected</span>
+                {% if is_archive %}
+                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_restore_documents' %}">Restore selected</button>
+                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_permanently_delete_documents' %}" data-confirm="Permanently delete selected documents and their files?">Delete permanently</button>
+                {% else %}
+                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_archive_documents' %}">Archive selected</button>
+                {% endif %}
+            </div>
+        {% endif %}
         <table class="data-table">
             <thead>
                 <tr>
-                    <th class="checkbox-cell"><input type="checkbox" data-select-all aria-label="Select all visible documents"></th>
+                    {% if perms.accounts.manage_document_archive %}<th class="checkbox-cell"><input type="checkbox" data-select-all aria-label="Select all visible documents"></th>{% endif %}
                     <th>File Name</th>
                     <th>Faculty</th>
-                    <th>Category</th>
-                    <th>Semester</th>
-                    <th>Academic Year</th>
-                    <th>{% if is_archive %}Archived{% else %}Approval Date{% endif %}</th>
+                    <th>Program</th>
+                    <th>Section</th>
+                    <th>Academic Term</th>
+                    <th>Approval Date</th>
                 </tr>
             </thead>
             <tbody>
                 {% for sub in submissions %}
                     <tr>
-                        <td class="checkbox-cell"><input type="checkbox" name="document_ids" value="{{ sub.id }}" data-document-select aria-label="Select document"></td>
-                        <td><a href="{% url 'admin_staff_portal:document_file_view' sub.id %}" class="fname-link">{{ sub.requirement.requirement_title }}</a></td>
-                        <td>{{ sub.faculty.get_full_name }}</td>
-                        <td>{{ sub.requirement.category }}</td>
-                        <td>{{ sub.requirement.get_semester_display }}</td>
-                        <td>{{ sub.requirement.academic_year|cut:"A.Y. " }}</td>
+                        {% if perms.accounts.manage_document_archive %}<td class="checkbox-cell"><input type="checkbox" name="document_ids" value="{{ sub.id }}" data-document-select aria-label="Select document"></td>{% endif %}
                         <td>
-                            {% if is_archive and sub.archived_at %}
-                                <div>{{ sub.archived_at|display_date:request.user }}</div>
-                                <div class="text-sub">Expires {{ sub.archive_expires_at|display_date:request.user }}</div>
-                            {% elif sub.approved_at %}
+                            <a href="{% url 'admin_staff_portal:document_file_view' sub.id %}" class="fname-link">{{ sub.requirement.requirement_title }}</a>
+                            {% include 'shared/_late_badge.html' with submission=sub %}
+                        </td>
+                        <td>{{ sub.faculty.get_full_name }}</td>
+                        <td>{{ sub.assigned_program_name|default:'—' }}</td>
+                        <td>{{ sub.assigned_section|default:'—' }}</td>
+                        <td>
+                            <div>{{ sub.requirement.period.get_semester_display }}</div>
+                            <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
+                        </td>
+                        <td>
+                            {% if sub.approved_at %}
                                 <div>{{ sub.approved_at|display_date:request.user }}</div>
                                 <div class="text-sub">{{ sub.approved_at|display_time:request.user }}</div>
-                            {% else %}<span class="text-sub">&mdash;</span>{% endif %}
+                            {% else %}
+                                <span class="text-sub">&mdash;</span>
+                            {% endif %}
+                            {% if is_archive and sub.archived_at %}
+                                <div class="text-sub">Archived {{ sub.archived_at|display_date:request.user }}</div>
+                                <div class="text-sub">Expires {{ sub.archive_expires_at|display_date:request.user }}</div>
+                            {% endif %}
                         </td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="7" class="table-empty-state">No {% if is_archive %}archived{% else %}approved{% endif %} documents to show.</td></tr>
+                    <tr><td colspan="{% if perms.accounts.manage_document_archive %}7{% else %}6{% endif %}" class="table-empty-state">No {% if is_archive %}archived{% else %}approved{% endif %} documents to show.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

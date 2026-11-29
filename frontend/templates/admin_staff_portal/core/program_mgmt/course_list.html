@@ -4,7 +4,9 @@
 {% block title %}Course Catalogue - iSubmit{% endblock %}
 {% block heading %}Course Catalogue{% endblock %}
 {% block subtitle %}Manage reusable courses and their classifications across programs.{% endblock %}
-{% block extra_css %}{% endblock %}
+{% block extra_css %}
+<script src="{% static 'js/course-catalogue.js' %}" defer></script>
+{% endblock %}
 {% block content %}
 <section class="course-page">
     <div class="panel-header management-page-nav">
@@ -13,32 +15,185 @@
             <a href="{% url 'programs:course_list' %}" class="tab-link active" aria-current="page">Course Catalogue</a>
         </nav>
     </div>
+
     <div class="course-count-row">
-        <a class="course-back" href="{% url 'programs:program_list' %}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg>Back</a>
+        <a class="course-back" href="{% url 'programs:program_list' %}">
+            <span aria-hidden="true">&larr;</span> Back to Programs
+        </a>
         <span class="course-total">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }}</span>
     </div>
-    {% if messages %}<div class="course-messages" aria-live="polite">{% for message in messages %}{% if message|stringformat:"s" != "No approved documents match your filters." %}<div class="course-message {{ message.tags }}" role="status">{{ message }}</div>{% endif %}{% endfor %}</div>{% endif %}
-    <section class="course-create-card" aria-labelledby="add-course-heading">
-        <h3 id="add-course-heading">Add a course</h3><p>Enter the course details and choose the classifications that apply.</p>
-        <form method="post" action="{% url 'programs:add_course' %}" class="course-create-form">
-            {% csrf_token %}{{ course_form.non_field_errors }}
-            <div class="course-fields">
-                <div class="course-field">{{ course_form.code.label_tag }}{{ course_form.code }}{{ course_form.code.errors }}</div>
-                <div class="course-field">{{ course_form.title.label_tag }}{{ course_form.title }}{{ course_form.title.errors }}</div>
+
+    {% if perms.accounts.manage_programs %}
+        <section class="course-create-card" aria-labelledby="add-course-heading">
+            <div class="course-section-heading">
+                <div>
+                    <h2 id="add-course-heading">Add a Course</h2>
+                    <p>Enter the course details and choose the classifications that apply.</p>
+                </div>
             </div>
-            <fieldset class="course-classifications"><legend>Course classification</legend>
-                <label class="course-option" for="{{ course_form.is_ojt.id_for_label }}">{{ course_form.is_ojt }}<span><strong>OJT / Practicum course</strong><span>Uses OJT requirements instead of regular exam and teaching material requirements.</span></span></label>
-                <label class="course-option" for="{{ course_form.has_lab.id_for_label }}">{{ course_form.has_lab }}<span><strong>Has laboratory</strong><span>Requires a Laboratory Manual.</span></span></label>
-                {{ course_form.is_ojt.errors }}{{ course_form.has_lab.errors }}
-            </fieldset>
-            <div class="course-form-footer"><p>Leave both unchecked for a regular course.</p><button type="submit" class="course-add-button"><span aria-hidden="true">+</span> Add Course</button></div>
-        </form>
+            <form method="post" action="{% url 'programs:add_course' %}" class="course-create-form">
+                {% csrf_token %}
+                {{ course_form.non_field_errors }}
+                <div class="course-fields">
+                    <div class="course-field">
+                        {{ course_form.code.label_tag }}
+                        {{ course_form.code }}
+                        {{ course_form.code.errors }}
+                    </div>
+                    <div class="course-field">
+                        {{ course_form.title.label_tag }}
+                        {{ course_form.title }}
+                        {{ course_form.title.errors }}
+                    </div>
+                </div>
+                <fieldset class="course-classifications">
+                    <legend>Course Classification</legend>
+                    <label class="course-option" for="{{ course_form.is_ojt.id_for_label }}">
+                        {{ course_form.is_ojt }}
+                        <span>
+                            <strong>OJT / Practicum Course</strong>
+                            <span>Uses OJT requirements instead of regular exam and teaching material requirements.</span>
+                        </span>
+                    </label>
+                    <label class="course-option" for="{{ course_form.has_lab.id_for_label }}">
+                        {{ course_form.has_lab }}
+                        <span>
+                            <strong>Has Laboratory</strong>
+                            <span>Requires a Laboratory Manual.</span>
+                        </span>
+                    </label>
+                    {{ course_form.is_ojt.errors }}
+                    {{ course_form.has_lab.errors }}
+                </fieldset>
+                <div class="course-form-footer">
+                    <p>Leave both classifications unchecked for a regular course.</p>
+                    <button type="submit" class="course-add-button"><span aria-hidden="true">+</span> Add Course</button>
+                </div>
+            </form>
+        </section>
+    {% endif %}
+
+    <section class="course-directory-card" aria-labelledby="course-directory-heading">
+        <header class="course-directory-toolbar">
+            <div>
+                <h2 id="course-directory-heading">Course Directory</h2>
+                <p>Search the catalogue and manage course details and classifications.</p>
+            </div>
+            <label class="course-search-field">
+                <span>Search This Page</span>
+                <input type="search" data-course-search placeholder="Search by code or title..." autocomplete="off">
+            </label>
+        </header>
+
+        <div class="course-table-wrap" role="region" aria-label="Course catalogue table" tabindex="0">
+            <table class="course-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Course Code</th>
+                        <th scope="col">Course Title</th>
+                        <th scope="col">Classification</th>
+                        <th scope="col">Programs</th>
+                        <th scope="col">Faculty Assignments</th>
+                        {% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                        <tr data-course-row data-course-search-text="{{ course.code }} {{ course.title|escape }}">
+                            <td>
+                                <span class="course-code" data-course-display>{{ course.code }}</span>
+                                {% if perms.accounts.manage_programs %}
+                                    <input class="course-edit-field" data-course-input data-course-field="code" type="text" value="{{ course.code }}" maxlength="20" required aria-label="Course code for {{ course.code }}" hidden disabled>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="course-title" data-course-display>{{ course.title }}</span>
+                                {% if perms.accounts.manage_programs %}
+                                    <input class="course-edit-field" data-course-input data-course-field="title" type="text" value="{{ course.title }}" maxlength="150" required aria-label="Course title for {{ course.code }}" hidden disabled>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="course-badges" data-course-display>
+                                    {% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% endif %}
+                                    {% if course.has_lab %}<span class="course-badge course-laboratory">Laboratory</span>{% endif %}
+                                    {% if not course.is_ojt and not course.has_lab %}<span class="course-badge course-regular">Regular</span>{% endif %}
+                                </div>
+                                {% if perms.accounts.manage_programs %}
+                                    <div class="course-edit-classification" data-course-edit-group hidden>
+                                        <label><input type="checkbox" data-course-input data-course-field="is_ojt" {% if course.is_ojt %}checked{% endif %} disabled> OJT / Practicum</label>
+                                        <label><input type="checkbox" data-course-input data-course-field="has_lab" {% if course.has_lab %}checked{% endif %} disabled> Laboratory</label>
+                                    </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="course-usage-count">{{ course.program_count }}</span>
+                                <span class="course-usage-label">program{{ course.program_count|pluralize }}</span>
+                            </td>
+                            <td>
+                                <span class="course-usage-count">{{ course.assignment_count }}</span>
+                                <span class="course-usage-label">class{{ course.assignment_count|pluralize }}</span>
+                            </td>
+                            {% if perms.accounts.manage_programs %}
+                                <td>
+                                    <div class="course-actions">
+                                        <button type="button" class="course-action-button course-edit-button" data-course-edit>Edit</button>
+                                        <form id="update-course-{{ course.id }}" method="post" action="{% url 'programs:update_course' course.id %}" class="course-update-form" data-course-update-form>
+                                            {% csrf_token %}
+                                            <input type="hidden" name="code" data-course-payload="code" value="{{ course.code }}">
+                                            <input type="hidden" name="title" data-course-payload="title" value="{{ course.title }}">
+                                            <input type="hidden" name="is_ojt" data-course-payload="is_ojt" value="{% if course.is_ojt %}1{% endif %}">
+                                            <input type="hidden" name="has_lab" data-course-payload="has_lab" value="{% if course.has_lab %}1{% endif %}">
+                                            <button type="submit" class="course-action-button course-save-button" data-course-save hidden disabled>Save</button>
+                                            <button type="button" class="course-action-button course-cancel-button" data-course-cancel hidden disabled>Cancel</button>
+                                        </form>
+                                        {% if course.program_count or course.assignment_count %}
+                                            <button type="button" class="course-action-button course-delete-button is-disabled" disabled title="Remove this course from all programs and faculty assignments before deleting">Delete</button>
+                                            <span class="course-delete-note">In use</span>
+                                        {% else %}
+                                            <form method="post" action="{% url 'programs:delete_course' course.id %}" class="course-delete-form" data-course-delete-form>
+                                                {% csrf_token %}
+                                                <button type="submit" class="course-action-button course-delete-button">Delete</button>
+                                            </form>
+                                        {% endif %}
+                                    </div>
+                                    {% if course.assignment_count %}<small class="course-action-help">Assigned to {{ course.assignment_count }} faculty class{{ course.assignment_count|pluralize }}.</small>{% elif course.program_count %}<small class="course-action-help">Remove from its program{{ course.program_count|pluralize }} before deleting.</small>{% endif %}
+                                </td>
+                            {% endif %}
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="{% if perms.accounts.manage_programs %}6{% else %}5{% endif %}" class="course-empty">
+                                <strong>No Courses Found</strong>
+                                <span>{% if perms.accounts.manage_programs %}Add a course using the form above. Courses can then be assigned to programs.{% else %}There are no courses in the catalogue yet.{% endif %}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="course-search-empty" data-course-search-empty hidden>No courses match your search on this page.</p>
     </section>
-    <div class="course-table-card" tabindex="0" role="region" aria-label="Course catalogue table">
-        <table class="course-table"><thead><tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col">Classification</th><th scope="col">Programs</th></tr></thead>
-        <tbody>{% for course in courses %}<tr><td><span class="course-code">{{ course.code }}</span></td><td class="course-title">{{ course.title }}</td><td><div class="course-badges">{% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% endif %}{% if course.has_lab %}<span class="course-badge">Laboratory</span>{% endif %}{% if not course.is_ojt and not course.has_lab %}<span class="course-badge course-regular">Regular</span>{% endif %}</div></td><td>{{ course.program_count }}</td></tr>
-        {% empty %}<tr><td colspan="4" class="course-empty"><strong>No courses added yet</strong><span>Add your first course using the form above. Courses can then be assigned to programs.</span></td></tr>{% endfor %}</tbody></table>
-    </div>
-    {% if page_obj.has_other_pages %}<nav class="course-pagination" aria-label="Course catalogue pages">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+
+    {% if page_obj.has_other_pages %}
+        <nav class="course-pagination" aria-label="Course catalogue pages">
+            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+        </nav>
+    {% endif %}
 </section>
+
+{% if perms.accounts.manage_programs %}
+    <dialog class="course-delete-modal" id="course-delete-modal" aria-labelledby="course-delete-title" aria-describedby="course-delete-description">
+        <div class="course-delete-modal-content">
+            <span class="course-delete-modal-mark" aria-hidden="true">!</span>
+            <h2 id="course-delete-title">Delete Course?</h2>
+            <p id="course-delete-description">This action permanently removes the course from the catalogue. Courses in use by a program or faculty assignment cannot be deleted.</p>
+            <div class="course-delete-modal-actions">
+                <button type="button" class="course-modal-cancel" data-course-modal-cancel>Cancel</button>
+                <button type="button" class="course-modal-confirm" data-course-modal-confirm>Delete Course</button>
+            </div>
+        </div>
+    </dialog>
+{% endif %}
 {% endblock %}

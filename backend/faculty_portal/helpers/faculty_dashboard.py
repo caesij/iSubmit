@@ -6,7 +6,7 @@ def get_overview_queryset(user, tab='all'):
     overview_qs = (
         active_document_queryset()
         .filter(faculty=user)
-        .select_related('requirement')
+        .select_related('requirement__period', 'slot__program', 'slot__course')
         .order_by('-initially_submitted_at')
     )
 
@@ -45,9 +45,10 @@ def serialize_overview_submissions(overview_qs, user):
     return [
         {
             'title': submission.requirement.requirement_title,
-            'date': format_display_date(submission.initially_submitted_at, user),
-            'time': format_display_time(submission.initially_submitted_at, user),
+            'date': format_display_date(submission.submitted_at, user),
+            'time': format_display_time(submission.submitted_at, user),
             'status': submission.status,
+            'is_late': submission.is_late,
         }
         for submission in overview_qs[:5]
     ]

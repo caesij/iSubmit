@@ -7,14 +7,17 @@
 {% block extra_css %}{% endblock %}
 {% block content %}
 <section class="program-detail-page">
-    <a class="detail-back-link" href="{% url 'programs:program_list' %}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg>Back to Programs</a>
+    <div class="panel-header management-page-nav">
+        <nav class="section-tabs" aria-label="Program management">
+            <a href="{% url 'programs:program_list' %}" class="tab-link active" aria-current="page">Programs</a>
+            <a href="{% url 'programs:course_list' %}" class="tab-link">Course Catalogue</a>
+        </nav>
+    </div>
+
     <header class="detail-heading">
         <div><h2>{{ program.program_name }}</h2><p>Organize sections and manage the courses included in this program.</p></div>
         <div class="detail-meta"><span class="detail-badge">{{ program.short_name }}</span><span>{{ program.duration_years }} year{{ program.duration_years|pluralize }}</span></div>
     </header>
-    {% if messages %}
-    <div class="detail-messages" aria-live="polite">{% for message in messages %}{% if message|stringformat:"s" != "No approved documents match your filters." %}<div class="detail-message {{ message.tags }}" role="status">{{ message }}</div>{% endif %}{% endfor %}</div>
-    {% endif %}
 
     <section class="detail-card" aria-labelledby="sections-heading">
         <header class="detail-card-header">
@@ -25,37 +28,41 @@
                 <noscript><button type="submit" class="detail-secondary">Apply</button></noscript>
             </form>
         </header>
-        <form method="post" action="{% url 'programs:add_program_section' program.id %}" class="detail-add-form detail-section-form">
-            {% csrf_token %}
-            {{ section_form.non_field_errors }}
-            <div class="detail-field">{{ section_form.academic_year.label_tag }}{{ section_form.academic_year }}{{ section_form.academic_year.errors }}</div>
-            <div class="detail-field">{{ section_form.year_level.label_tag }}{{ section_form.year_level }}{{ section_form.year_level.errors }}</div>
-            <div class="detail-field">{{ section_form.section.label_tag }}{{ section_form.section }}{{ section_form.section.errors }}</div>
-            <button type="submit" class="detail-primary"><span aria-hidden="true">+</span> Add Section</button>
-        </form>
+        {% if perms.accounts.manage_programs %}
+            <form method="post" action="{% url 'programs:add_program_section' program.id %}" class="detail-add-form detail-section-form">
+                {% csrf_token %}
+                {{ section_form.non_field_errors }}
+                <div class="detail-field">{{ section_form.academic_year.label_tag }}{{ section_form.academic_year }}{{ section_form.academic_year.errors }}</div>
+                <div class="detail-field">{{ section_form.year_level.label_tag }}{{ section_form.year_level }}{{ section_form.year_level.errors }}</div>
+                <div class="detail-field">{{ section_form.section.label_tag }}{{ section_form.section }}{{ section_form.section.errors }}</div>
+                <button type="submit" class="detail-primary"><span aria-hidden="true">+</span> Add Section</button>
+            </form>
+        {% endif %}
         <div class="detail-table-wrap" tabindex="0" role="region" aria-label="Program sections table">
-            <table class="detail-table"><thead><tr><th scope="col">Year Level</th><th scope="col">Section</th><th scope="col">Actions</th></tr></thead>
+            <table class="detail-table"><thead><tr><th scope="col">Year Level</th><th scope="col">Section</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
                 <tbody>{% for section in sections %}<tr>
                     <td>Year {{ section.year_level }}</td><td><span class="detail-badge">{{ program.short_name }} {{ section.year_level }}-{{ section.section }}</span></td>
-                    <td><form method="post" action="{% url 'programs:delete_program_section' program.id section.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Delete section {{ program.short_name }} {{ section.year_level }}-{{ section.section }}">Delete</button></form></td>
-                </tr>{% empty %}<tr><td colspan="3" class="detail-empty"><strong>No sections added yet</strong><span>No sections configured for A.Y. {{ selected_academic_year }}. Add a section above to get started.</span></td></tr>{% endfor %}</tbody>
+                    {% if perms.accounts.manage_programs %}<td><form method="post" action="{% url 'programs:delete_program_section' program.id section.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Delete section {{ program.short_name }} {{ section.year_level }}-{{ section.section }}">Delete</button></form></td>{% endif %}
+                </tr>{% empty %}<tr><td colspan="{% if perms.accounts.manage_programs %}3{% else %}2{% endif %}" class="detail-empty"><strong>No sections added yet</strong><span>No sections are configured for A.Y. {{ selected_academic_year }}.{% if perms.accounts.manage_programs %} Add a section above to get started.{% endif %}</span></td></tr>{% endfor %}</tbody>
             </table>
         </div>
     </section>
 
     <section class="detail-card" aria-labelledby="courses-heading">
         <header class="detail-card-header"><div><h3 id="courses-heading">Program Courses <span class="detail-count">{{ program_courses|length }}</span></h3><p>Manage the courses included in this program.</p></div><a href="{% url 'programs:course_list' %}" class="detail-secondary">Manage Course Catalogue</a></header>
-        <form method="post" action="{% url 'programs:attach_program_course' program.id %}" class="detail-add-form detail-course-form">
-            {% csrf_token %}{{ course_form.non_field_errors }}
-            <div class="detail-field">{{ course_form.course.label_tag }}{{ course_form.course }}{{ course_form.course.errors }}</div>
-            <button type="submit" class="detail-primary"><span aria-hidden="true">+</span> Add Course</button>
-        </form>
+        {% if perms.accounts.manage_programs %}
+            <form method="post" action="{% url 'programs:attach_program_course' program.id %}" class="detail-add-form detail-course-form">
+                {% csrf_token %}{{ course_form.non_field_errors }}
+                <div class="detail-field">{{ course_form.course.label_tag }}{{ course_form.course }}{{ course_form.course.errors }}</div>
+                <button type="submit" class="detail-primary"><span aria-hidden="true">+</span> Add Course</button>
+            </form>
+        {% endif %}
         <div class="detail-table-wrap" tabindex="0" role="region" aria-label="Program courses table">
-            <table class="detail-table"><thead><tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col">Course Type</th><th scope="col">Laboratory</th><th scope="col">Actions</th></tr></thead>
+            <table class="detail-table"><thead><tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col">Course Type</th><th scope="col">Laboratory</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
                 <tbody>{% for item in program_courses %}<tr>
                     <td><span class="detail-badge">{{ item.course.code }}</span></td><td>{{ item.course.title }}</td><td>{% if item.course.is_ojt %}OJT{% else %}Regular{% endif %}</td><td>{% if item.course.has_lab %}Yes{% else %}No{% endif %}</td>
-                    <td><form method="post" action="{% url 'programs:remove_program_course' program.id item.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Remove {{ item.course.code }} from this program">Remove</button></form></td>
-                </tr>{% empty %}<tr><td colspan="5" class="detail-empty"><strong>No courses assigned yet</strong><span>Select a course above to add it to this program. Create new courses in the course catalogue.</span></td></tr>{% endfor %}</tbody>
+                    {% if perms.accounts.manage_programs %}<td><form method="post" action="{% url 'programs:remove_program_course' program.id item.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Remove {{ item.course.code }} from this program">Remove</button></form></td>{% endif %}
+                </tr>{% empty %}<tr><td colspan="{% if perms.accounts.manage_programs %}5{% else %}4{% endif %}" class="detail-empty"><strong>No courses assigned yet</strong><span>{% if perms.accounts.manage_programs %}Select a course above to add it to this program. Create new courses in the course catalogue.{% else %}No courses have been assigned to this program yet.{% endif %}</span></td></tr>{% endfor %}</tbody>
             </table>
         </div>
     </section>

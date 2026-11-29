@@ -83,9 +83,10 @@
 
                 ${items.map(document => `
                     <div class="global-search-document-result">
-                        <small class="global-search-document-category">
-                            ${escapeHtml(document.category || "Document")}
+                        <small class="global-search-document-module">
+                            ${escapeHtml(document.module || "Document")}
                         </small>
+                        ${document.is_late ? '<span class="document-late-badge">Late</span>' : ''}
 
                         <a
                             class="global-search-result"

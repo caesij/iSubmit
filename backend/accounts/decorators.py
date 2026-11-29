@@ -44,3 +44,21 @@ def superuser_required(view_func):
         return view_func(request, *args, **kwargs)
 
     return _wrapped
+
+
+def access_any_required(*permission_codenames):
+    User = get_user_model()
+    app_label = User._meta.app_label
+    permission_names = tuple(
+        f'{app_label}.{codename}' for codename in dict.fromkeys(permission_codenames)
+    )
+
+    def decorator(view_func):
+        @wraps(view_func)
+        @login_required
+        def _wrapped(request, *args, **kwargs):
+            if not any(request.user.has_perm(permission) for permission in permission_names):
+                raise PermissionDenied('You do not have permission to perform this action.')
+            return view_func(request, *args, **kwargs)
+        return _wrapped
+    return decorator

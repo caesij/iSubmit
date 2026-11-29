@@ -8,8 +8,10 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/layout/admin_staff_portal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout/portal-consistency.css' %}">
     <script src="{% static 'js/global-search.js' %}" defer></script>
     <script src="{% static 'js/portal-responsive.js' %}" defer></script>
+    <script src="{% static 'js/portal-messages.js' %}" defer></script>
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -47,7 +49,7 @@
                         <li class="nav-item">
                             <a
                                 class="nav-link {% if current_url == 'admin_dashboard' or current_url == 'staff_dashboard' %}active{% endif %}"
-                                href="{% if request.user.role == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
+                                href="{% if request.user.role.code == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role.code == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
                             >
                                 <span class="icon">
                                     <img src="{% static 'images/dashboard.svg' %}" alt="Dashboard icon">
@@ -98,6 +100,18 @@
                                     <img src="{% static 'images/settings.svg' %}" alt="Role Management icon">
                                 </span>
                                 <span>Role Management</span>
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    <!-- Audit Trail & Access Attempts -->
+                    {% if perms.accounts.access_audit_trail %}
+                        <li class="nav-item">
+                            <a
+                                href="{% url 'audits:audit_trail' %}"
+                                class="nav-link {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
+                            >
+                                <span>Audit Trail</span>
                             </a>
                         </li>
                     {% endif %}
@@ -212,6 +226,7 @@
 
                 <div>
                     <div class="topbar-title-wrap">
+                        {% if current_url != 'audit_trail' and current_url != 'access_attempts' and current_url != 'reset_access_attempt' %}
                         {% if current_url == 'admin_dashboard' or current_url == 'staff_dashboard' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/dashboard.svg' %}" alt="Dashboard icon">
@@ -245,6 +260,7 @@
                                 <img src="{% static 'images/profile.svg' %}" alt="Page icon">
                             </span>
                         {% endif %}
+                        {% endif %}
 
                         <h1 class="topbar-title">
                             {% block heading %}{{ page_title|default:'User Management' }}{% endblock %}
@@ -258,6 +274,8 @@
 
 
                 <div class="topbar-controls">
+
+                    {% block topbar_actions %}{% endblock %}
 
                     <!-- Global search -->
                     <form
@@ -289,6 +307,7 @@
                             data-global-search-dropdown
                             hidden
                         >
+{% if perms.accounts.access_user_management or perms.accounts.access_faculty_submissions or perms.accounts.access_document_repository or perms.accounts.access_document_archive %}
                             <div class="global-search-advanced">
 
                                 <div class="global-search-advanced-heading">
@@ -327,6 +346,7 @@
                                 </div>
 
                             </div>
+                            {% endif %}
 
                             <div
                                 class="global-search-menu"
@@ -395,6 +415,17 @@
             <div class="content-shell">
                 {% block content %}{% endblock %}
             </div>
+
+            {% if messages %}
+                <div class="portal-toast-stack" data-portal-toast-stack aria-live="polite" aria-relevant="additions">
+                    {% for message in messages %}
+                        <div class="portal-toast portal-toast-{{ message.tags|default:'info' }}" data-portal-toast role="{% if 'error' in message.tags %}alert{% else %}status{% endif %}">
+                            <span class="portal-toast-message">{{ message }}</span>
+                            <button type="button" class="portal-toast-dismiss" data-dismiss-toast aria-label="Dismiss message">&times;</button>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
 
         </main>
 

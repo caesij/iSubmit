@@ -385,7 +385,7 @@ def _load_drafts_with_metadata(user, slots):
     drafts = list(
         DraftUpload.objects
         .filter(faculty=user, slot__in=slots)
-        .select_related('requirement')
+        .select_related('requirement__period')
     )
  
     metadata_by_draft = {
@@ -419,7 +419,7 @@ def _load_needs_revision(user, slots, include_history):
             slot__in=slots,
             status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION
         )
-        .select_related('requirement')
+        .select_related('requirement__period')
     )
     
     if include_history:

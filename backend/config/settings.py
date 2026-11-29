@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'axes',
     'anymail',
     'accounts',
+    'audits.apps.AuditsConfig',
     'role_management.apps.RoleManagementConfig',
     'user_management',
     'programs',
@@ -161,6 +162,7 @@ AUTHENTICATION_BACKENDS = [
 
 
 # Django Axes
+AXES_ENABLE_ADMIN = True
 AXES_FAILURE_LIMIT = 5
 AXES_LOCK_OUT_AT_FAILURE = True
 AXES_COOLOFF_TIME = timedelta(hours=1)
@@ -223,24 +225,30 @@ CELERY_BEAT_SCHEDULE = {
     'release-expired-account-lockouts': {
         'task': 'accounts.tasks.release_expired_account_lockouts',
         'schedule': 60.0,
-    }
+    },
+
+    'send-two-day-deadline-reminders-daily': {
+        'task': 'notifications.send_two_day_deadline_reminders',
+        'schedule': crontab(hour=8, minute=0),
+    },
 }
 
 
 # Logging
 LOGGING = {
-    "version": 1,
-    "disable_existing_loggers": False,
-    "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
         },
     },
-    "loggers": {
-        "django.request": {
-            "handlers": ["console"],
-            "level": "ERROR",
-            "propagate": False,
+    
+    'loggers': {
+        'django.request': {
+            'handlers': ['console'],
+            'level': 'ERROR',
+            'propagate': False,
         },
     },
 }

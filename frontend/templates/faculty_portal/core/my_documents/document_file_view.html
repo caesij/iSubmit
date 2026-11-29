@@ -24,7 +24,7 @@
   </div>
 
   <div class="dfv-title-row">
-    <h1>{{ document.requirement.requirement_title }}</h1>
+    <div><h1>{{ document.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=document %}</div>
     <div class="uploaded-by">Uploaded by {{ document.faculty.get_full_name }}</div>
   </div>
 
@@ -49,8 +49,9 @@
         <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Name</span><span class="value">{{ document.document_file.name|cut:"submissions/" }}</span></div></div>
         <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Type</span><span class="value">{{ document.document_file.name|slice:"-3:"|upper }} Document</span></div></div>
         <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Size</span><span class="value">{{ document.document_file.size|filesizeformat }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.get_semester_display }}, A.Y. {{ document.requirement.academic_year|cut:"A.Y. " }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Category</span><span class="value">{{ document.requirement.category }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Program</span><span class="value">{{ document.assigned_program_name|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
       </div>
 
       <div class="dfv-card">

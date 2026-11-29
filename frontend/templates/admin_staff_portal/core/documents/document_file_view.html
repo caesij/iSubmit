@@ -11,19 +11,19 @@
 
 <div class="adf-wrap">
 
-  <a href="{% url 'admin_staff_portal:document_repo' %}" class="adf-back">
+  <a href="{% url back_url_name %}" class="adf-back">
     <img src="{% static 'images/Back Arrow Left.svg' %}" alt="">
     Back
   </a>
 
   <div class="adf-crumbs">
-    <a href="{% url 'admin_staff_portal:document_repo' %}">Documents</a>
+    <a href="{% url back_url_name %}">Documents</a>
     <span class="sep">›</span>
     <span class="current">{{ document.requirement.requirement_title }}</span>
   </div>
 
   <div class="adf-title-row">
-    <h1>{{ document.requirement.requirement_title }}</h1>
+    <div><h1>{{ document.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=document %}</div>
     <div class="uploaded-by">Uploaded by {{ document.faculty.get_full_name }}</div>
   </div>
 
@@ -75,10 +75,12 @@
         <div class="adf-row">
           <span class="dot"></span>
           <div>
-            <span class="label">Category</span>
-            <span class="value">{{ document.requirement.category }}</span>
+            <span class="label">Program</span>
+            <span class="value">{{ document.assigned_program_name|default:'—' }}</span>
           </div>
         </div>
+        <div class="adf-row"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
+        <div class="adf-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
         <div class="adf-row">
           <span class="dot"></span>
           <div>
@@ -90,21 +92,7 @@
           <span class="dot"></span>
           <div>
             <span class="label">Submitted on</span>
-            <span class="value">                        {{ document.initially_submitted_at|display_date:request.user }} {{ document.initially_submitted_at|display_time:request.user }}</span>
-          </div>
-        </div>
-        <div class="adf-row">
-          <span class="dot"></span>
-          <div>
-            <span class="label">Academic Year</span>
-            <span class="value">{{ document.requirement.academic_year|cut:"A.Y. " }}</span>
-          </div>
-        </div>
-        <div class="adf-row">
-          <span class="dot"></span>
-          <div>
-            <span class="label">Term / Semester</span>
-            <span class="value">{{ document.requirement.get_semester_display }}</span>
+            <span class="value">{{ document.submitted_at|display_date:request.user }} {{ document.submitted_at|display_time:request.user }}</span>
           </div>
         </div>
       </div>
@@ -141,13 +129,13 @@
         {% if document.reviewed_by %}
           <div class="adf-review-item">
             <div class="who">Reviewed by {{ document.reviewed_by.get_full_name }}</div>
-            <div class="when">                        {{ document.reviewed_at|display_date:request.user }} {{ document.reviewed_at|display_time:request.user }}</div>
+            <div class="when">{{ document.reviewed_at|display_date:request.user }} {{ document.reviewed_at|display_time:request.user }}</div>
           </div>
         {% endif %}
         {% if document.approved_by %}
           <div class="adf-review-item">
             <div class="who">Approved by {{ document.approved_by.get_full_name }}</div>
-            <div class="when">                        {{ document.approved_at|display_date:request.user }} {{ document.approved_at|display_time:request.user }}</div>
+            <div class="when">{{ document.approved_at|display_date:request.user }} {{ document.approved_at|display_time:request.user }}</div>
           </div>
         {% endif %}
       </div>

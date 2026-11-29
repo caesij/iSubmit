@@ -61,6 +61,8 @@
             <thead>
                 <tr>
                     <th>File Name</th>
+                    <th>Program</th>
+                    <th>Section</th>
                     <th>Academic Term</th>
                     <th>Submitted</th>
                     <th>Approved</th>
@@ -80,20 +82,23 @@
                                     </button>
                                 </form>
                                 <a href="{% url 'faculty_portal:document_file_view_all' sub.id %}" class="fname-link font-bold">{{ sub.requirement.requirement_title }}</a>
+                                {% include 'shared/_late_badge.html' with submission=sub %}
                             </div>
                         </td>
+                        <td>{{ sub.assigned_program_name|default:'—' }}</td>
+                        <td>{{ sub.assigned_section|default:'—' }}</td>
                         <td>
-                            <div>{{ sub.requirement.get_semester_display }}</div>
-                            <div class="text-sub">A.Y. {{ sub.requirement.academic_year|cut:"A.Y. " }}</div>
+                            <div>{{ sub.requirement.period.get_semester_display }}</div>
+                            <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
                         </td>
                         <td>
-                            <div>                                                        {{ sub.initially_submitted_at|display_date:request.user }}</div>
-                            <div class="text-sub">                                                        {{ sub.initially_submitted_at|display_time:request.user }}</div>
+                            <div>{{ sub.submitted_at|display_date:request.user }}</div>
+                            <div class="text-sub">{{ sub.submitted_at|display_time:request.user }}</div>
                         </td>
                         <td>
                             {% if sub.approved_at %}
-                                <div>                                                                {{ sub.approved_at|display_date:request.user }}</div>
-                                <div class="text-sub">                                                                {{ sub.approved_at|display_time:request.user }}</div>
+                                <div>{{ sub.approved_at|display_date:request.user }}</div>
+                                <div class="text-sub">{{ sub.approved_at|display_time:request.user }}</div>
                             {% else %}
                                 <span class="text-sub">&mdash;</span>
                             {% endif %}
@@ -108,7 +113,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="6" class="table-empty-state">No documents to show.</td>
+                        <td colspan="8" class="table-empty-state">No documents to show.</td>
                     </tr>
                 {% endfor %}
             </tbody>

@@ -1,3 +1,5 @@
+from admin_staff_portal.views.core.report_views import compliance_report_view
+
 from admin_staff_portal.views.core.dashboard_views import (
     admin_dashboard_data_view,
     admin_dashboard_view,
@@ -46,6 +48,7 @@ from admin_staff_portal.views.general.settings_views import (
 from admin_staff_portal.views.general.profile_views import profile_view
 
 __all__ = [
+    'compliance_report_view',
     'admin_dashboard_data_view',
     'admin_dashboard_view',
     

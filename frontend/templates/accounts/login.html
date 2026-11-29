@@ -19,19 +19,6 @@
     Access your account using your authorized campus credentials.
 </p>
 
-<!-- Error Messages -->
-{% if messages %}
-    <ul>
-        {% for message in messages %}
-            {% if message.tags == 'error' %}
-                <li class="auth-error">{{ message }}</li>
-            {% elif message.tags == 'warning' %}
-                <li class="auth-warning">{{ message }}</li>
-            {% endif %}
-        {% endfor %}
-    </ul>
-{% endif %}
-
 <!-- Login Form -->
 <form method="POST" action="{% url 'accounts:login' %}">
     {% csrf_token %}
