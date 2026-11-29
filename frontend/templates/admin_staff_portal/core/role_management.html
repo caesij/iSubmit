@@ -39,21 +39,7 @@ Manage campus roles, page access, and notification permissions.
                         </select>
                     </label>
 
-                    <label class="role-filter-field role-type-field" for="role-type-filter">
-                        <span>Role Type</span>
-                        <select id="role-type-filter" name="role_type">
-                            <option value="all" {% if role_type == 'all' %}selected{% endif %}>All Roles</option>
-                            <option value="default" {% if role_type == 'default' %}selected{% endif %}>Built-in</option>
-                            <option value="custom" {% if role_type == 'custom' %}selected{% endif %}>Custom</option>
-                        </select>
-                    </label>
-
-                    <label class="role-filter-field role-search-field" for="role-search">
-                        <span>Search Roles</span>
-                        <input id="role-search" type="search" name="q" value="{{ search_query }}" placeholder="Search by role name" autocomplete="off">
-                    </label>
-
-                    <button type="submit" class="role-filter-submit">Apply Filters</button>
+                    <button type="submit" class="role-filter-submit">View Role</button>
                 </form>
 
                 <div class="role-filter-actions" aria-label="Role actions">

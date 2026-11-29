@@ -16,18 +16,18 @@
 
     <div class="filter-card faculty-list-filters">
         <form method="GET" action="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="filter-form">
-            <span class="search-icon">
-                <img src="{% static 'images/search.svg' %}" alt="Search">
-            </span>
-
-            <div class="search-input-wrap faculty-search">
-                <input type="text" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search requirements, documents, or submissions...">
+            <div class="faculty-search-field">
+                <label for="faculty-submission-search">Search submissions</label>
+                <div class="search-input-wrap faculty-search">
+                    <span class="search-icon" aria-hidden="true"><img src="{% static 'images/search.svg' %}" alt=""></span>
+                    <input id="faculty-submission-search" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search requirements, documents, or submissions...">
+                </div>
             </div>
             <button type="submit" class="btn-search">Search</button>
 
             <div class="select-wrap">
-                <label>Faculty Type</label>
-                <select name="faculty_type" onchange="this.form.submit()">
+                <label for="faculty-filter-faculty_type">Faculty Type</label>
+                <select id="faculty-filter-faculty_type" name="faculty_type" onchange="this.form.submit()">
                     <option value="">Types</option>
                     {% for value, label in faculty_type_choices %}
                         <option value="{{ value }}" {% if request.GET.faculty_type == value %}selected{% endif %}>{{ label }}</option>
@@ -36,8 +36,8 @@
             </div>
 
             <div class="select-wrap">
-                <label>Completion</label>
-                <select name="completion" onchange="this.form.submit()">
+                <label for="faculty-filter-completion">Completion</label>
+                <select id="faculty-filter-completion" name="completion" onchange="this.form.submit()">
                     <option value="">All</option>
                     {% for value, label in completion_choices %}
                         <option value="{{ value }}" {% if request.GET.completion == value %}selected{% endif %}>{{ label }}</option>
@@ -46,8 +46,8 @@
             </div>
 
             <div class="select-wrap">
-                <label>Approval Status</label>
-                <select name="status" onchange="this.form.submit()">
+                <label for="faculty-filter-status">Approval Status</label>
+                <select id="faculty-filter-status" name="status" onchange="this.form.submit()">
                     <option value="">All</option>
                     {% for value, label in status_choices %}
                         <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
@@ -63,7 +63,7 @@
     </div>
 
     <div class="table-card">
-        <table class="data-table">
+        <table class="admin-data-table data-table">
             <thead>
                 <tr>
                     <th>Faculty Member</th>
