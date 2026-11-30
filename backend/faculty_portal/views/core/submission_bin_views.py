@@ -1,3 +1,4 @@
+from core.document_preview import document_preview_response
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -214,6 +215,9 @@ def view_document(request, document_id):
         pk=document_id,
         faculty=request.user
     )
+
+    if request.GET.get('preview') == '1':
+        return document_preview_response(request, uploaded_document.draft_file)
 
     context = {
         'uploaded_document': uploaded_document,

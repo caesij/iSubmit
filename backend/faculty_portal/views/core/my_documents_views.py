@@ -1,3 +1,4 @@
+from core.document_preview import document_preview_response
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
@@ -83,6 +84,9 @@ def document_file_view(request, document_id, source='all'):
         faculty=request.user,
         status=DocumentSubmission.SubmissionStatus.APPROVED
     )
+
+    if request.GET.get('preview') == '1':
+        return document_preview_response(request, document.document_file)
 
     if source == 'pinned':
         back_url_name, breadcrumb_label = 'faculty_portal:pinned_documents', 'Pinned Documents'

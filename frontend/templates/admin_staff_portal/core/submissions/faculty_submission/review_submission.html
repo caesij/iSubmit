@@ -44,7 +44,7 @@
         <span>Uploaded                 {{ submission.submitted_at|display_date:request.user }} {{ submission.submitted_at|display_time:request.user }}</span>
       </div>
       <div class="rs-viewer-body">
-        <embed src="{{ submission.document_file.url }}" type="application/pdf" />
+        <iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe>
       </div>
     </div>
 

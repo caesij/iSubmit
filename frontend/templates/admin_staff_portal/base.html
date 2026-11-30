@@ -111,6 +111,9 @@
                                 href="{% url 'audits:audit_trail' %}"
                                 class="nav-link {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
                             >
+                                <span class="icon">
+                                    <img src="{% static 'images/Audit Trail.svg' %}" alt="" aria-hidden="true">
+                                </span>
                                 <span>Audit Trail</span>
                             </a>
                         </li>

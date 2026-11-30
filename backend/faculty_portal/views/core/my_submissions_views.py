@@ -1,3 +1,4 @@
+from core.document_preview import document_preview_response
 from django.contrib import messages
 from django.db.models import Count, Q
 from django.db.models.functions import Coalesce
@@ -104,6 +105,9 @@ def submissions_data_view(request):
 def view_my_submitted_document(request, document_id):
     submitted_document = get_object_or_404(_faculty_submissions(request.user), pk=document_id,)
     
+    if request.GET.get('preview') == '1':
+        return document_preview_response(request, submitted_document.document_file)
+
     context = {'submitted_document': submitted_document}
     
     return render(request, f'{TEMPLATE_DIR}/view_my_submitted_document.html', context)

@@ -4619,9 +4619,11 @@ html:where([data-css~="submissions"]),
             height: 56px;
         }
         :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .font-bold {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
         }
         :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .status-badge,
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .ocr-badge,
