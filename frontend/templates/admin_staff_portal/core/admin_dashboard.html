@@ -46,7 +46,7 @@
     <div class="welcome-card">
         <div class="welcome-label">Welcome,</div>
         <h2>{{ request.user.get_full_name }}</h2>
-        <p>Administrator</p>
+        <p>{{ request.user.role.group.name }}</p>
 
         {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
             <div class="dashboard-actions">

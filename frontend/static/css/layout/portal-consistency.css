@@ -2426,3 +2426,52 @@ html[data-portal="faculty"] .content-shell .document-view-button {
     text-decoration: none;
 }
 html[data-portal="faculty"] .content-shell .document-view-button:hover { border-color: #a60700; background: #f7eaea; }
+
+/* Reviewer Dashboard: use the same card, chart, and table layout as Management Dashboard. */
+:where([data-css~="staff-dashboard-page"]) .welcome-card .dashboard-actions {
+    margin: 8px 0 0;
+}
+
+:where([data-css~="staff-dashboard-page"]) .dashboard-grid > .dashboard-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e1e5eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(16, 24, 40, .06);
+}
+:where([data-css~="staff-dashboard-page"]) .dashboard-grid > .dashboard-card .card-header {
+    min-height: 24px;
+    margin-bottom: 20px;
+}
+:where([data-css~="staff-dashboard-page"]) .dashboard-grid > .dashboard-card .card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+:where([data-css~="staff-dashboard-page"]) .dashboard-grid :is(.compliance-content, .trend-chart, .department-chart-wrapper) {
+    box-sizing: border-box;
+    height: 260px;
+    min-height: 260px;
+}
+:where([data-css~="staff-dashboard-page"]) .dashboard-grid #trend-line {
+    height: calc(100% - 33px);
+}
+
+:where([data-css~="staff-dashboard-page"]) .pending-card th {
+    padding: 8px 12px;
+    background: #F6E6E6;
+    color: #000;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+}
+:where([data-css~="staff-dashboard-page"]) .pending-card td {
+    padding: 9px 12px;
+    border-top: 1px solid #eee;
+    color: #000;
+    font-size: 11px;
+}
+
