@@ -12,6 +12,7 @@ def get_compliance_by_department(faculty):
         program['id']: {
             'program_id': program['id'],
             'program': program['program_name'],
+            'short_name': program['short_name'],
             'faculty_count': 0,
             'fully_compliant_count': 0,
             'in_progress_count': 0,
@@ -21,6 +22,7 @@ def get_compliance_by_department(faculty):
         for program in Program.objects.order_by('program_name').values(
             'id',
             'program_name',
+            'short_name',
         )
     }
 

@@ -39,7 +39,7 @@
             </form>
         {% endif %}
         <div class="detail-table-wrap" tabindex="0" role="region" aria-label="Program sections table">
-            <table class="detail-table"><thead><tr><th scope="col">Year Level</th><th scope="col">Section</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
+            <table class="admin-data-table detail-table"><thead><tr><th scope="col">Year Level</th><th scope="col">Section</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
                 <tbody>{% for section in sections %}<tr>
                     <td>Year {{ section.year_level }}</td><td><span class="detail-badge">{{ program.short_name }} {{ section.year_level }}-{{ section.section }}</span></td>
                     {% if perms.accounts.manage_programs %}<td><form method="post" action="{% url 'programs:delete_program_section' program.id section.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Delete section {{ program.short_name }} {{ section.year_level }}-{{ section.section }}">Delete</button></form></td>{% endif %}
@@ -58,7 +58,7 @@
             </form>
         {% endif %}
         <div class="detail-table-wrap" tabindex="0" role="region" aria-label="Program courses table">
-            <table class="detail-table"><thead><tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col">Course Type</th><th scope="col">Laboratory</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
+            <table class="admin-data-table detail-table"><thead><tr><th scope="col">Course Code</th><th scope="col">Course Title</th><th scope="col">Course Type</th><th scope="col">Laboratory</th>{% if perms.accounts.manage_programs %}<th scope="col">Actions</th>{% endif %}</tr></thead>
                 <tbody>{% for item in program_courses %}<tr>
                     <td><span class="detail-badge">{{ item.course.code }}</span></td><td>{{ item.course.title }}</td><td>{% if item.course.is_ojt %}OJT{% else %}Regular{% endif %}</td><td>{% if item.course.has_lab %}Yes{% else %}No{% endif %}</td>
                     {% if perms.accounts.manage_programs %}<td><form method="post" action="{% url 'programs:remove_program_course' program.id item.id %}">{% csrf_token %}<button type="submit" class="detail-remove" aria-label="Remove {{ item.course.code }} from this program">Remove</button></form></td>{% endif %}

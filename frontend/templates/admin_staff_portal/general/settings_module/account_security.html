@@ -65,7 +65,7 @@
         </div>
         {% if login_activity %}
             <form id="session-selection-form" method="POST" action="{% url 'accounts:revoke_selected_sessions' %}">{% csrf_token %}</form>
-            <table class="activity-table">
+            <table class="admin-data-table activity-table">
                 <thead><tr><th></th><th>Device / Browser</th><th>First Seen</th><th>Last Active</th><th>Session</th><th></th></tr></thead>
                 <tbody>
                     {% for activity in login_activity %}

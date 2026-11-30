@@ -86,7 +86,7 @@
         </header>
 
         <div class="course-table-wrap" role="region" aria-label="Course catalogue table" tabindex="0">
-            <table class="course-table">
+            <table class="admin-data-table course-table">
                 <thead>
                     <tr>
                         <th scope="col">Course Code</th>
@@ -117,6 +117,7 @@
                                     {% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% endif %}
                                     {% if course.has_lab %}<span class="course-badge course-laboratory">Laboratory</span>{% endif %}
                                     {% if not course.is_ojt and not course.has_lab %}<span class="course-badge course-regular">Regular</span>{% endif %}
+                                    {% if course.program_count or course.assignment_count %}<span class="course-badge course-in-use" title="Used by programs or faculty assignments. Remove these links before deleting.">In use</span>{% endif %}
                                 </div>
                                 {% if perms.accounts.manage_programs %}
                                     <div class="course-edit-classification" data-course-edit-group hidden>
@@ -131,7 +132,7 @@
                             </td>
                             <td>
                                 <span class="course-usage-count">{{ course.assignment_count }}</span>
-                                <span class="course-usage-label">class{{ course.assignment_count|pluralize }}</span>
+                                <span class="course-usage-label">class{{ course.assignment_count|pluralize:"es" }}</span>
                             </td>
                             {% if perms.accounts.manage_programs %}
                                 <td>
@@ -148,7 +149,6 @@
                                         </form>
                                         {% if course.program_count or course.assignment_count %}
                                             <button type="button" class="course-action-button course-delete-button is-disabled" disabled title="Remove this course from all programs and faculty assignments before deleting">Delete</button>
-                                            <span class="course-delete-note">In use</span>
                                         {% else %}
                                             <form method="post" action="{% url 'programs:delete_course' course.id %}" class="course-delete-form" data-course-delete-form>
                                                 {% csrf_token %}
@@ -156,7 +156,6 @@
                                             </form>
                                         {% endif %}
                                     </div>
-                                    {% if course.assignment_count %}<small class="course-action-help">Assigned to {{ course.assignment_count }} faculty class{{ course.assignment_count|pluralize }}.</small>{% elif course.program_count %}<small class="course-action-help">Remove from its program{{ course.program_count|pluralize }} before deleting.</small>{% endif %}
                                 </td>
                             {% endif %}
                         </tr>

@@ -108,7 +108,7 @@
                             <div class="text-sub">{{ sub.document_file.size|filesizeformat }}</div>
                         </td>
                         <td>
-                            <a href="{% url 'faculty_portal:document_file_view_all' sub.id %}" class="btn-icon" aria-label="View">⋮</a>
+                            <a href="{% url 'faculty_portal:document_file_view_all' sub.id %}" class="document-view-button">View</a>
                         </td>
                     </tr>
                 {% empty %}

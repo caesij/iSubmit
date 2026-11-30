@@ -1360,7 +1360,7 @@
 }
 
 /* Chart fallback follows the dashboard's compact Figma bar-chart treatment. */
-:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-chart-wrapper { min-height: 180px; }
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-chart-wrapper { position: relative; height: 260px; min-height: 260px; }
 :where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-chart-fallback { display: block; width: 100%; height: 100%; min-height: 180px; overflow: visible; }
 :where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-chart-gridline { stroke: #EAECF0; stroke-width: 1; }
 :where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-chart-axis-label,
@@ -1886,3 +1886,543 @@ html:where([data-portal]) .content-shell .notifications-page .notification-pagin
         flex-wrap: wrap;
     }
 }
+
+/* Department compliance chart presentation. */
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-card {
+    border-radius: 14px;
+    box-shadow: 0 2px 7px rgba(16, 24, 40, .10);
+}
+:where([data-css~="admin-dashboard"], [data-css~="staff-dashboard-page"]) .department-card .card-header h2 {
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 500;
+}
+
+/* Keep the admin dashboard's three chart cards visually consistent. */
+:where([data-css~="admin-dashboard"]) .dashboard-grid > .dashboard-card {
+    padding: 20px;
+    border: 1px solid #e1e5eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(16, 24, 40, .06);
+    min-width: 0;
+}
+:where([data-css~="admin-dashboard"]) .dashboard-grid > .dashboard-card .card-header {
+    min-height: 24px;
+    margin-bottom: 20px;
+}
+:where([data-css~="admin-dashboard"]) .dashboard-grid > .dashboard-card .card-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+:where([data-css~="admin-dashboard"]) .dashboard-grid :is(.compliance-content, .trend-chart, .department-chart-wrapper) {
+    box-sizing: border-box;
+    height: 260px;
+    min-height: 260px;
+}
+:where([data-css~="admin-dashboard"]) .dashboard-grid #trend-line {
+    height: calc(100% - 33px);
+}
+
+/* Shared page navigation across the admin and staff portal. */
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--ui-border, #e1e5eb);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0 0 -1px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: normal;
+    text-decoration: none;
+    color: #596273;
+}
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a:is(.active, .is-active, [aria-current="page"]) {
+    color: var(--ui-brand, #a60700);
+    border-bottom-color: var(--ui-brand, #a60700);
+    background: transparent;
+}
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a::after {
+    content: none;
+}
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a:hover {
+    color: var(--ui-brand, #a60700);
+    background: #f8f9fb;
+}
+
+/* Admin portal tables share the Submission Bin's typography and rose header. */
+html[data-portal="admin-staff"] .content-shell table.admin-data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #d4d4d4;
+    border-radius: 9px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th {
+    padding: 24px 18px;
+    border: 0;
+    border-bottom: 1px solid #d8d8d8;
+    background: #f1dada;
+    color: #111;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    vertical-align: middle;
+    white-space: normal;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th:first-child { border-top-left-radius: 8px; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th:last-child { border-top-right-radius: 8px; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr { background: #fff; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody td {
+    box-sizing: border-box;
+    height: 86px;
+    padding: 24px 18px;
+    border: 0;
+    border-bottom: 1px solid #e1e5eb;
+    color: #606060;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: left;
+    vertical-align: middle;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td { border-bottom: 0; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:is(:hover, :focus-within) { background: #f7eaea; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.text-sub, small) {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #666;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.status-badge, .badge) {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    border-radius: 4px;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.checkbox-cell, .select-column) {
+    width: 34px;
+    padding-left: 18px;
+    padding-right: 0;
+}
+
+/* Center the Program directory action heading over its button group. */
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.program-table thead th:last-child,
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.program-table tbody td:last-child {
+    text-align: center;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.program-table .program-actions {
+    justify-content: center;
+    align-items: center;
+}
+
+/* Management directories keep neutral rows while their controls remain interactive. */
+html[data-portal="admin-staff"] .content-shell :is(.user-management-page, .program-list-page, .program-detail-page, .course-page) table.admin-data-table tbody tr:is(:hover, :focus-within) {
+    background: #fff;
+    box-shadow: none;
+}
+/* Denser spacing for the nine-column user directory. */
+html[data-portal="admin-staff"] .content-shell .user-management-page table.admin-data-table {
+    table-layout: auto;
+    font-size: 14px;
+}
+html[data-portal="admin-staff"] .content-shell .user-management-page table.admin-data-table thead th {
+    padding: 16px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+html[data-portal="admin-staff"] .content-shell .user-management-page table.admin-data-table tbody td {
+    height: 76px;
+    padding: 14px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+html[data-portal="admin-staff"] .content-shell .user-management-page table.admin-data-table :is(th, td):last-child {
+    width: 80px;
+    min-width: 80px;
+    white-space: nowrap;
+    text-align: center;
+    overflow-wrap: normal;
+}
+
+/* User action menus follow the portal's select dropdown styling. */
+html[data-portal="admin-staff"] .user-management-page .action-menu {
+    box-sizing: border-box;
+    width: 150px;
+    padding: 6px;
+    border: 1px solid #e6d5d5;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(16, 24, 40, .12);
+}
+html[data-portal="admin-staff"] .user-management-page .action-menu .action-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    height: auto;
+    margin: 0;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #4b4b4b;
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: none;
+}
+html[data-portal="admin-staff"] .user-management-page .action-menu .action-menu-item:is(:hover, :focus-visible) {
+    border: 0;
+    background: #f1dada;
+    color: #a60700;
+    box-shadow: none;
+    outline-offset: -2px;
+    transform: none;
+}
+html[data-portal="admin-staff"] .user-management-page .action-menu form { margin: 0; }
+
+/* Place directory and document toolbars directly on the page background. */
+html[data-portal="admin-staff"] .content-shell .program-list-page .program-table-card,
+html[data-portal="admin-staff"] .content-shell .docs-container form.table-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+html[data-portal="admin-staff"] .content-shell .program-table-toolbar,
+html[data-portal="admin-staff"] .content-shell .docs-container .bulk-actions {
+    margin-bottom: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Match the Course Directory to the Program directory toolbar. */
+html[data-portal="admin-staff"] .content-shell .course-directory-card {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+html[data-portal="admin-staff"] .content-shell .course-directory-toolbar {
+    margin-bottom: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Balance course information, usage counts, and row actions. */
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.course-table {
+    min-width: 1100px;
+    table-layout: fixed;
+}
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(1) { width: 12%; }
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(2) { width: 32%; }
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(3) { width: 16%; }
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(4) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(5) { width: 14%; }
+html[data-portal="admin-staff"] .content-shell table.course-table thead th:nth-child(6) { width: 16%; }
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.course-table tbody td {
+    height: 96px;
+    padding: 16px 18px;
+}
+html[data-portal="admin-staff"] .content-shell table.admin-data-table.course-table :is(th, td):nth-child(n+4) { text-align: center; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-actions {
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+html[data-portal="admin-staff"] .content-shell .course-table .course-action-button {
+    box-sizing: border-box;
+    min-width: 60px;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: #fff;
+    color: #344054;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    box-shadow: none;
+}
+html[data-portal="admin-staff"] .content-shell .course-table .course-delete-button { border-color: #e5c7c4; color: #a60700; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-action-button:hover:not(:disabled) { background: #f7eaea; border-color: #a60700; color: #a60700; box-shadow: none; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-action-button:disabled { background: #f8f9fb; border-color: #e4e7ec; color: #98a2b3; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-save-button { background: #a60700; border-color: #a60700; color: #fff; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-action-help {
+    margin-top: 6px;
+    color: #667085;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+html[data-portal="admin-staff"] .content-shell .course-table .course-badges { align-items: center; }
+html[data-portal="admin-staff"] .content-shell .course-table .course-in-use {
+    background: #f2f4f7;
+    color: #667085;
+    white-space: nowrap;
+}
+
+/* Role selection no longer includes type or search filters. */
+html[data-portal="admin-staff"] .content-shell .role-filter-form {
+    grid-template-columns: minmax(180px, 360px) auto;
+    justify-content: start;
+}
+@media (max-width: 600px) {
+    html[data-portal="admin-staff"] .content-shell .role-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        justify-content: stretch;
+    }
+}
+
+/* Match Rename, Delete, and Create Role button sizing. */
+html[data-portal="admin-staff"] .content-shell .role-filter-actions > button {
+    box-sizing: border-box;
+    min-width: 124px;
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    gap: 8px;
+}
+
+/* Faculty Submission filters: one aligned row of controls, with responsive wrapping. */
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters { padding: 18px; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex: 1 1 320px; min-width: 0; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 0 1 150px; min-width: 140px; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters label {
+    display: block;
+    margin: 0 0 6px;
+    color: #475467;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .search-icon img { width: 18px; height: 18px; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(input, select) {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    margin: 0;
+    padding: 9px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #fff;
+    font: inherit;
+    font-size: 14px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search input { padding-left: 40px; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(.btn-search, .btn-clear) {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    padding: 9px 16px;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+@media (max-width: 600px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex-basis: 100%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 1 1 140px; }
+}
+
+/* Reserve a separate icon slot so search text cannot overlap it. */
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #fff;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search .search-icon {
+    position: static;
+    flex: 0 0 18px;
+    margin: 0 0 0 12px;
+    transform: none;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    padding: 9px 12px;
+    border: 0;
+    background: transparent;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search:focus-within {
+    outline: 2px solid var(--ui-brand, #a60700);
+    outline-offset: 2px;
+}
+
+/* Override the shared form-control border inside this composite search field. */
+html[data-portal="admin-staff"] #faculty-submission-search {
+    appearance: none;
+    min-height: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    background: transparent;
+    padding: 9px 12px;
+    box-shadow: none;
+}
+html[data-portal="admin-staff"] #faculty-submission-search:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Submission filters share the Role Management dropdown design. */
+@supports (appearance: base-select) {
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select,
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker(select) { appearance: base-select; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; background-image: none; font-weight: 600; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker-icon { color: #777; transition: rotate 150ms ease; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:open { border-color: #a60700; box-shadow: 0 0 0 3px #a6070012; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:open::picker-icon { rotate: 180deg; color: #a60700; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker(select) {
+        margin-top: 6px; padding: 6px; border: 1px solid #e5d7d7; border-radius: 8px;
+        background: #fff; box-shadow: 0 6px 20px #4500001a;
+        max-height: 280px; overflow-y: auto;
+    }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option {
+        display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+        border-radius: 5px; background: #fff; color: #444; font: inherit;
+        font-size: 14px; cursor: pointer;
+    }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:hover,
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:focus { background: #f7eaea; color: #a60700; outline: none; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:checked { background: #f3dede; color: #a60700; font-weight: 600; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option::checkmark { color: #a60700; }
+    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:disabled { cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) {
+        html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker-icon { transition: none; }
+    }
+}
+
+/* Keep the faculty deadline list within its card as more items are added. */
+html[data-portal="faculty"] #upcoming-deadlines {
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding: 2px 6px 2px 2px;
+}
+html[data-portal="faculty"] #upcoming-deadlines:focus-visible {
+    outline: 2px solid var(--ui-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* My Documents: visible pin icon and a direct View action. */
+html[data-portal="faculty"] .content-shell .document-pin-form .star-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    box-sizing: border-box;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 5px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    box-shadow: none;
+}
+html[data-portal="faculty"] .content-shell .document-pin-form .star-btn img { width: 26px; height: 26px; opacity: 1; }
+html[data-portal="faculty"] .content-shell .document-pin-form .star-btn:hover { background: transparent; box-shadow: none; }
+html[data-portal="faculty"] .content-shell .document-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 7px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: #fff;
+    color: #a60700;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+}
+html[data-portal="faculty"] .content-shell .document-view-button:hover { border-color: #a60700; background: #f7eaea; }

@@ -11,6 +11,7 @@ function getDepartmentChartRows(data) {
         .filter(department => Number(department.faculty_count) > 0)
         .map(department => ({
             name: String(department.program || 'Unnamed program'),
+            label: String(department.short_name || department.program || 'Unnamed program'),
             facultyCount: Number(department.faculty_count) || 0,
             compliantCount: Number(department.fully_compliant_count) || 0,
             percentage: Math.max(0, Math.min(100, Number(department.compliance_percentage) || 0))
@@ -60,7 +61,7 @@ function createDepartmentChartSvg(rows) {
 
     [0, 25, 50, 75, 100].forEach(value => {
         const y = top + chartHeight - (value / 100) * chartHeight;
-        addElement('line', { x1: left, y1: y, x2: width - right, y2: y, class: 'department-chart-gridline' });
+
         addElement('text', { x: left - 10, y: y + 4, 'text-anchor': 'end', class: 'department-chart-axis-label' }, `${value}%`);
     });
 
@@ -80,15 +81,12 @@ function createDepartmentChartSvg(rows) {
         title.textContent = `${department.name}: ${department.percentage}% (${department.compliantCount} of ${department.facultyCount} faculty fully compliant)`;
         bar.appendChild(title);
 
-        const label = department.name.length > 10
-            ? `${department.name.slice(0, 9)}…`
-            : department.name;
         addElement('text', {
             x: left + step * index + step / 2,
             y: top + chartHeight + 22,
             'text-anchor': 'middle',
             class: 'department-chart-category'
-        }, label);
+        }, department.label);
     });
 
     addElement('text', {
@@ -140,7 +138,7 @@ function updateDepartmentComplianceChart(data) {
     fallback?.remove();
     canvas.hidden = false;
 
-    const labels = rows.map(row => row.name);
+    const labels = rows.map(row => row.label);
     const percentages = rows.map(row => row.percentage);
     const tooltipLabel = context => {
         const department = rows[context.dataIndex];
@@ -155,12 +153,13 @@ function updateDepartmentComplianceChart(data) {
         maintainAspectRatio: false,
         plugins: {
             legend: { display: false },
-            tooltip: { callbacks: { label: tooltipLabel } }
+            tooltip: { callbacks: { title: items => rows[items[0].dataIndex].name, label: tooltipLabel } }
         },
         scales: {
             x: {
                 grid: { display: false },
-                ticks: { color: '#667085', maxRotation: 0, minRotation: 0, autoSkip: false },
+                border: { display: false },
+                ticks: { color: '#222222', font: { size: 10 }, maxRotation: 0, minRotation: 0, autoSkip: false },
                 title: { display: false }
             },
             y: {
@@ -171,7 +170,8 @@ function updateDepartmentComplianceChart(data) {
                     color: '#667085',
                     callback: value => `${value}%`
                 },
-                grid: { color: '#EAECF0' },
+                grid: { display: false },
+                border: { display: false },
                 title: { display: true, text: 'Compliance Rate', color: '#667085' }
             }
         }
@@ -186,7 +186,9 @@ function updateDepartmentComplianceChart(data) {
                     label: 'Compliance Rate',
                     data: percentages,
                     backgroundColor: DEPARTMENT_CHART_COLOR,
-                    borderRadius: 5,
+                    borderRadius: 6,
+                    barPercentage: 0.9,
+                    categoryPercentage: 1,
                     maxBarThickness: 48
                 }]
             },

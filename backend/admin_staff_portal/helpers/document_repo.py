@@ -63,14 +63,10 @@ def render_document_list(request, *, template_name, archived=False):
     submissions = get_document_queryset(request, archived=archived)
     page_obj = Paginator(submissions, 7).get_page(request.GET.get('page'))
 
-    if not page_obj.object_list:
+    if not archived and not page_obj.object_list:
         messages.info(
             request,
-            (
-                'No archived documents match your filters.'
-                if archived
-                else 'No approved documents match your filters.'
-            ),
+            'No approved documents match your filters.',
         )
 
     return render(request, template_name, {
