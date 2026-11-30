@@ -18,9 +18,9 @@
                             <button
                                 type="submit"
                                 class="deadline-update-button"
-                                aria-label="Send submission updates for {{ period.academic_year_display }}, {{ period.get_semester_display }}"
+                                aria-label="Send deadline reminders for {{ period.academic_year_display }}, {{ period.get_semester_display }}"
                             >
-                                Send Submission Updates
+                                Send Deadline Reminders
                             </button>
                         </form>
                     {% else %}
@@ -29,7 +29,7 @@
                             class="deadline-update-button"
                             data-no-active-deadlines
                         >
-                            Send Submission Updates
+                            Send Deadline Reminders
                         </button>
                     {% endif %}
                 {% endwith %}

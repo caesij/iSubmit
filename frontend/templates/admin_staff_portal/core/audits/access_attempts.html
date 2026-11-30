@@ -2,7 +2,7 @@
 
 {% block css_modules %}audit-module-styles{% endblock %}
 {% block title %}Access Attempts - iSubmit{% endblock %}
-{% block subtitle %}Monitor failed sign-in attempts recorded and enforced by Django Axes.{% endblock %}
+{% block subtitle %}Monitor failed sign-in attempts.{% endblock %}
 
 {% block content %}
 <section class="audit-page">
@@ -12,21 +12,20 @@
     <div class="audit-intro">
         <div>
             <h2>Failed sign-in attempts</h2>
-            <p>Review the clients being tracked by Django Axes and clear a lockout when appropriate.</p>
+            <p>Review access attempts of users and clear an account lockout when appropriate.</p>
         </div>
-        <span class="audit-security-note">Axes protection enabled</span>
     </div>
 
     <div class="audit-stat-grid">
         <article class="audit-stat-card">
             <span class="audit-stat-label">Tracked records</span>
             <strong>{{ statistics.total_records|default:0 }}</strong>
-            <span class="audit-stat-foot">Username and IP tracking entries</span>
+            <span class="audit-stat-foot">Email and IP tracking entries</span>
         </article>
         <article class="audit-stat-card warning">
             <span class="audit-stat-label">Currently locked</span>
             <strong>{{ statistics.locked_records|default:0 }}</strong>
-            <span class="audit-stat-foot">At or above {{ failure_limit }} failures in the cool-off window</span>
+            <span class="audit-stat-foot">Currently locked accounts that exceeded {{failure_limit}} failures</span>
         </article>
         <article class="audit-stat-card">
             <span class="audit-stat-label">Failed sign-ins</span>
@@ -38,8 +37,8 @@
     <section class="audit-card">
         <div class="audit-card-heading">
             <div>
-                <h3>Axes access attempts</h3>
-                <p>Axes groups repeated failures by the configured username, IP address, and client tracking rules.</p>
+                <h3>Access attempts</h3>
+                <p>Groups repeated failures by the configured email, IP address, and client tracking rules.</p>
             </div>
             <span class="audit-result-count">{{ page_obj.paginator.count }} record{{ page_obj.paginator.count|pluralize }}</span>
         </div>
@@ -47,7 +46,7 @@
         <form method="get" class="audit-filter-form access-filter-form">
             <label class="audit-search-field">
                 <span>Search</span>
-                <input type="search" name="q" value="{{ search_query }}" placeholder="Username, IP address, browser, or path...">
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Email, IP address, browser, or path...">
             </label>
             <label>
                 <span>Lockout status</span>
@@ -65,19 +64,19 @@
 
         <div class="audit-axes-note">
             <span class="audit-note-icon" aria-hidden="true">i</span>
-            <p>Clearing an entry uses Axes' reset API and also clears this project's account-level lock flag for a matching email address. A future failed sign-in can create a new record.</p>
+            <p>Clearing an entry resets the account-level lock flag for a matching email address. A future failed sign-in can create a new record.</p>
         </div>
 
         <div class="audit-table-wrap">
             <table class="admin-data-table audit-table access-table">
                 <thead>
                     <tr>
-                        <th scope="col">Last attempt</th>
+                        <th scope="col">Last Attempt</th>
                         <th scope="col">Email</th>
-                        <th scope="col">IP address</th>
+                        <th scope="col">IP Address</th>
                         <th scope="col">Failures</th>
                         <th scope="col">Status</th>
-                        <th scope="col">Client details</th>
+                        <th scope="col">Client Details</th>
                         <th scope="col">Action</th>
                     </tr>
                 </thead>
@@ -88,7 +87,7 @@
                                 <strong>{{ attempt.attempt_time|date:'d M Y' }}</strong>
                                 <span>{{ attempt.attempt_time|date:'g:i:s A' }}</span>
                             </td>
-                            <td><strong class="audit-primary-text">{{ attempt.username|default:'Unknown username' }}</strong></td>
+                            <td><strong class="audit-primary-text">{{ attempt.username|default:'Unknown email' }}</strong></td>
                             <td>{{ attempt.ip_address|default:'—' }}</td>
                             <td><span class="audit-failure-count">{{ attempt.failures_since_start }}</span></td>
                             <td>
@@ -103,7 +102,7 @@
                                 <small title="{{ attempt.user_agent }}">{{ attempt.user_agent|default:'Browser details unavailable'|truncatechars:64 }}</small>
                             </td>
                             <td>
-                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" onsubmit="return confirm('Clear this Axes attempt record and any matching account lockout?');">
+                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" onsubmit="return confirm('Clear this access attempt record and any matching account lockout?');">
                                     {% csrf_token %}
                                     <button type="submit" class="audit-button reset-button">Clear attempts</button>
                                 </form>

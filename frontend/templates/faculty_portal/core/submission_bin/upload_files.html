@@ -95,7 +95,13 @@
 
     <div class="table-card">
 
-        <table class="data-table">
+        <div
+            class="upload-table-scroll"
+            role="region"
+            aria-label="Upload requirements"
+            tabindex="0"
+        >
+            <table class="data-table">
 
             <thead>
                 <tr>
@@ -117,11 +123,12 @@
                 </tr>
             </thead>
 
-            <tbody id="submission-bin-body">
-                {% include 'faculty_portal/core/submission_bin/_upload_rows.html' %}
-            </tbody>
+                <tbody id="submission-bin-body">
+                    {% include 'faculty_portal/core/submission_bin/_upload_rows.html' %}
+                </tbody>
 
-        </table>
+            </table>
+        </div>
 
     </div>
 

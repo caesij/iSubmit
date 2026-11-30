@@ -9163,7 +9163,6 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
 :where([data-css~="audit-module-styles"]) .audit-intro h2 { margin: 0 0 5px; color: #282828; font-size: 21px; font-weight: 700; line-height: 1.35; }
 :where([data-css~="audit-module-styles"]) .audit-intro p { margin: 0; color: #6c6c6c; font-size: 13px; line-height: 1.6; }
 :where([data-css~="audit-module-styles"]) .audit-readonly-note,
-:where([data-css~="audit-module-styles"]) .audit-security-note { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 30px; padding: 5px 10px; border: 1px solid #e5dada; border-radius: 20px; background: #fbf6f6; color: #8b3030; font-size: 11px; font-weight: 600; }
 :where([data-css~="audit-module-styles"]) .audit-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 :where([data-css~="audit-module-styles"]) .audit-stat-card { display: flex; min-width: 0; flex-direction: column; gap: 4px; padding: 17px 18px; border: 1px solid #e1dddd; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px #00000008; }
 :where([data-css~="audit-module-styles"]) .audit-stat-card.warning { border-color: #ead7c5; background: #fffdfa; }
