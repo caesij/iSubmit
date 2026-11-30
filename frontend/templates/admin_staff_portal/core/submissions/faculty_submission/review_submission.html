@@ -10,16 +10,16 @@
 {% block content %}
 
 
-<div class="rs-wrap">
+<div class="rs-wrap file-view-page">
 
   <div class="rs-tabs">
     <a href="{% url 'admin_staff_portal:requirements_list' %}">Submission Bin</a>
     <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="active">Faculty Submission</a>
   </div>
 
-  <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' submission.faculty.id %}" class="rs-back">← Back</a>
+  <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' submission.faculty.id %}" class="rs-back file-view-back"><img src="{% static 'images/Back Arrow Left.svg' %}" alt=""> Back</a>
 
-  <div class="rs-crumbs">
+  <div class="rs-crumbs file-view-crumbs">
     <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}">Faculty Submissions</a>
     <span class="sep">›</span>
     <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' submission.faculty.id %}">{{ submission.faculty.get_full_name }}</a>
@@ -27,42 +27,44 @@
     <span class="current">{{ submission.requirement.requirement_title }}</span>
   </div>
 
-  <div class="rs-header">
+  <div class="rs-header file-view-title">
     <div>
       <h1>{{ submission.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=submission %}
       <div class="text-sub">{{ submission.assigned_program_name|default:'—' }} · {{ submission.assigned_section|default:'—' }} · {{ submission.requirement.period.get_semester_display }} · A.Y. {{ submission.requirement.period.academic_year }}</div>
-      <div class="rs-sub">Uploaded by {{ submission.faculty.get_full_name }}</div>
+      <div class="rs-sub uploaded-by">Uploaded by {{ submission.faculty.get_full_name }}</div>
     </div>
   </div>
 
-  <div class="rs-grid">
+  <div class="rs-grid file-view-grid">
 
     <!-- Document viewer -->
-    <div class="rs-viewer">
-      <div class="rs-viewer-toolbar">
-        <span class="fname">{{ submission.document_file.name|cut:"submissions/" }}</span>
+    <div class="rs-viewer file-view-viewer">
+      <div class="rs-viewer-toolbar file-view-toolbar">
+        <span class="fname">{{ submission.document_file.name|file_basename }}</span>
         <span>Uploaded                 {{ submission.submitted_at|display_date:request.user }} {{ submission.submitted_at|display_time:request.user }}</span>
       </div>
-      <div class="rs-viewer-body">
+      <div class="rs-viewer-body file-view-body">
         <iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe>
       </div>
     </div>
 
     <!-- Side panel -->
-    <div class="rs-panel-live" data-live-panel="review-panel-{{ submission.id }}">
+    <div class="rs-panel-live file-view-panel" data-live-panel="review-panel-{{ submission.id }}">
 
-      <div class="rs-card">
+      <div class="rs-card file-view-card">
         <h2>Document Details</h2>
-        <div class="rs-detail-row"><div><span class="label">File Name</span><span class="value">{{ submission.document_file.name|cut:"submissions/" }}</span></div></div>
-        <div class="rs-detail-row"><div><span class="label">Program</span><span class="value">{{ submission.assigned_program_name|default:'—' }}</span></div></div>
-        <div class="rs-detail-row"><div><span class="label">Section</span><span class="value">{{ submission.assigned_section|default:'—' }}</span></div></div>
-        <div class="rs-detail-row"><div><span class="label">Academic Term</span><span class="value">{{ submission.requirement.period.get_semester_display }}, A.Y. {{ submission.requirement.period.academic_year }}</span></div></div>
-        <div class="rs-detail-row"><div><span class="label">Deadline</span><span class="value">                {{ submission.requirement.deadline|display_date:request.user }}, {{ submission.requirement.deadline|display_time:request.user }}</span></div></div>
+        <div class="rs-detail-row file-view-detail"><div><span class="label">File Name</span><span class="value">{{ submission.document_file.name|file_basename }}</span></div></div>
+        <div class="rs-detail-row file-view-detail"><div><span class="label">Program</span><span class="value">{{ submission.assigned_program_name|default:'—' }}</span></div></div>
+        <div class="rs-detail-row file-view-detail"><div><span class="label">Section</span><span class="value">{{ submission.assigned_section|default:'—' }}</span></div></div>
+        <div class="rs-detail-row file-view-detail"><div><span class="label">Academic Term</span><span class="value">{{ submission.requirement.period.get_semester_display }}, A.Y. {{ submission.requirement.period.academic_year }}</span></div></div>
+        <div class="rs-detail-row file-view-detail"><div><span class="label">Deadline</span><span class="value">                {{ submission.requirement.deadline|display_date:request.user }}, {{ submission.requirement.deadline|display_time:request.user }}</span></div></div>
       </div>
 
-      <div class="rs-card">
+      {% include 'shared/document_validation.html' %}
+
+      <div class="rs-card file-view-card">
         <h2>Document Status</h2>
-        <span class="rs-status-pill st-{{ submission.status|lower }}">
+        <span class="rs-status-pill file-view-status st-{{ submission.status|lower }}">
           <span class="sw"></span>{{ submission.get_status_display }}
         </span>
 
@@ -85,22 +87,22 @@
         {% endif %}
       </div>
 
-      <div class="rs-card">
+      <div class="rs-card file-view-card">
         <h2>Review Information</h2>
         {% if submission.reviewed_by %}
-          <div class="rs-review-item">
+          <div class="rs-review-item file-view-review-item">
             <div class="who">Reviewed by {{ submission.reviewed_by.get_full_name }}</div>
             <div class="when">                        {{ submission.reviewed_at|display_date:request.user }} {{ submission.reviewed_at|display_time:request.user }}</div>
           </div>
         {% endif %}
         {% if submission.approved_by %}
-          <div class="rs-review-item">
+          <div class="rs-review-item file-view-review-item">
             <div class="who">Approved by {{ submission.approved_by.get_full_name }}</div>
             <div class="when">                        {{ submission.approved_at|display_date:request.user }} {{ submission.approved_at|display_time:request.user }}</div>
           </div>
         {% endif %}
         {% if submission.review_remarks %}
-            <div class="rs-review-item">
+            <div class="rs-review-item file-view-review-item">
                 <div class="who">Review Remarks</div>
                 <div class="when">{{ submission.review_remarks|linebreaksbr }}</div>
             </div>
@@ -111,7 +113,7 @@
       </div>
 
       {% if submission.status != 'APPROVED' and submission.status != 'NEEDS_REVISION' %}
-      <div class="rs-card rs-actions">
+      <div class="rs-card rs-actions file-view-card">
         <h2>Actions</h2>
 
         {% if submission.status == 'SUBMITTED' or submission.status == 'RESUBMITTED' %}

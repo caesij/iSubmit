@@ -19,7 +19,7 @@ from admin_staff_portal.realtime import refresh_reviewer_dashboard
 from admin_staff_portal.realtime import refresh_submission_pages
 from notifications.services import build_approval_email, notify_user
 from notifications.models import NotificationPreference
-from submissions.models import DocumentSubmission, DocumentRevision, Requirement, active_q
+from submissions.models import DocumentMetadata, DocumentSubmission, DocumentRevision, Requirement, active_q
 from role_management.models import Role
 from accounts.models import FacultyProfile
 from admin_staff_portal.helpers.submissions import get_active_submissions
@@ -190,6 +190,7 @@ def review_submission(request, submission_id):
 
     context = {
         'submission': submission,
+        'metadata': DocumentMetadata.objects.filter(submission=submission).order_by('-version_number').first(),
         'can_review_submissions': (
             is_superuser
             or request.user.has_perm('accounts.review_faculty_submissions')

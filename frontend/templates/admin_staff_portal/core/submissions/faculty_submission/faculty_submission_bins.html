@@ -10,7 +10,7 @@
 {% block content %}
 
 
-<div class="submissions-container">
+<div class="submissions-container faculty-bins-page">
     <div class="tab-nav">
         <a href="{% url 'admin_staff_portal:requirements_list' %}" class="tab-link">Submission Bin</a>
         <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="tab-link active">Faculty Submission</a>
@@ -21,10 +21,10 @@
 
     <div class="faculty-header">
         <div class="faculty-header-left">
-            <div class="faculty-avatar">{{ faculty_member.first_name|first }}{{ faculty_member.last_name|first }}</div>
+            <div class="faculty-avatar">{% if faculty_member.profile_picture %}<img src="{{ faculty_member.profile_picture.url }}" alt="">{% else %}{{ faculty_member.first_name|first }}{{ faculty_member.last_name|first }}{% endif %}</div>
             <div>
                 <div class="faculty-name">{{ faculty_member.get_full_name }}</div>
-                <div class="faculty-role">{{ faculty_member.get_faculty_type_display }}</div>
+                <div class="faculty-role">{{ faculty_member.faculty_profile.get_faculty_type_display }}</div>
             </div>
         </div>
     </div>
@@ -73,7 +73,7 @@
                         class="btn-approve-all"
                         disabled
                     >
-                        Approve ({{ pending_approval_count }})
+                        Approve (0)
                     </button>
                 </form>
                 <p class="approve-help">
@@ -168,18 +168,7 @@
                             {% endif %}
                         </td>
                         <td class="action-cell">
-                            <div class="dropdown">
-                                <button type="button" class="btn-icon" aria-label="Actions" aria-expanded="false">⋮</button>
-                                <div class="dropdown-menu">
-                                    {% if sub.status == 'SUBMITTED' or sub.status == 'RESUBMITTED' %}
-                                        <form method="post" action="{% url 'admin_staff_portal:mark_under_review' sub.id %}">
-                                            {% csrf_token %}
-                                            <button type="submit">Start Review</button>
-                                        </form>
-                                    {% endif %}
-                                    <a href="{% url 'admin_staff_portal:review_submission' sub.id %}">View File</a>
-                                </div>
-                            </div>
+                            <a href="{% url 'admin_staff_portal:review_submission' sub.id %}" class="faculty-bin-view" aria-label="View {{ sub.requirement.requirement_title }}"><img src="{% static 'images/view file.svg' %}" alt="">View</a>
                         </td>
                     </tr>
                 {% empty %}
@@ -237,6 +226,7 @@ function updateApprovalSelection() {
     });
 
     approveSelectedButton.disabled = selectedSubmissions.length === 0;
+    approveSelectedButton.textContent = 'Approve (' + selectedSubmissions.length + ')';
     if (selectAllSubmissions) {
         selectAllSubmissions.checked = (
             submissionCheckboxes.length > 0
@@ -273,22 +263,5 @@ function bindApprovalSelection() {
 bindApprovalSelection();
 document.addEventListener("submissions-refreshed", bindApprovalSelection);
 
-document.addEventListener("click", function (event) {
-    const trigger = event.target.closest(".dropdown .btn-icon");
-    document.querySelectorAll(".dropdown-menu.show").forEach(function (menu) {
-        if (!trigger || !trigger.closest(".dropdown").contains(menu)) {
-            menu.classList.remove("show");
-            menu.previousElementSibling.setAttribute("aria-expanded", "false");
-        }
-    });
-
-    if (!trigger) {
-        return;
-    }
-
-    const menu = trigger.closest(".dropdown").querySelector(".dropdown-menu");
-    const isOpen = menu.classList.toggle("show");
-    trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-});
 </script>
 {% endblock %}

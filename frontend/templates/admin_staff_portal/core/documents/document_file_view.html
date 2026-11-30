@@ -9,86 +9,68 @@
 {% block content %}
 
 
-<div class="adf-wrap">
+<div class="adf-wrap file-view-page">
 
-  <a href="{% url back_url_name %}" class="adf-back">
+  <a href="{% url back_url_name %}" class="adf-back file-view-back">
     <img src="{% static 'images/Back Arrow Left.svg' %}" alt="">
     Back
   </a>
 
-  <div class="adf-crumbs">
+  <div class="adf-crumbs file-view-crumbs">
     <a href="{% url back_url_name %}">Documents</a>
     <span class="sep">›</span>
     <span class="current">{{ document.requirement.requirement_title }}</span>
   </div>
 
-  <div class="adf-title-row">
+  <div class="adf-title-row file-view-title">
     <div><h1>{{ document.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=document %}</div>
     <div class="uploaded-by">Uploaded by {{ document.faculty.get_full_name }}</div>
   </div>
 
-  <div class="adf-grid">
+  <div class="adf-grid file-view-grid">
 
-    <div class="adf-viewer">
-      <div class="adf-viewer-header">
-        <span class="adf-viewer-name">{{ document.document_file.name|cut:"submissions/" }}</span>
-        <span class="adf-viewer-date">
+    <div class="adf-viewer file-view-viewer">
+      <div class="adf-viewer-header file-view-toolbar">
+        <span class="adf-viewer-name file-view-filename">{{ document.document_file.name|file_basename }}</span>
+        <span class="adf-viewer-date file-view-date">
           Approved on {{ document.approved_at|display_date:request.user }}; {{ document.approved_at|display_time:request.user }}
         </span>
       </div>
-      <div class="adf-viewer-body">
-        <div class="adf-page-area">
+      <div class="adf-viewer-body file-view-body">
+        <div class="adf-page-area file-view-preview">
           <iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe>
         </div>
       </div>
     </div>
 
-    <div class="adf-panel">
+    <div class="adf-panel file-view-panel">
 
-      <div class="adf-card">
-        <h2>Faculty</h2>
-        <div class="adf-faculty-head">
-          <div class="adf-avatar">{{ document.faculty.first_name|first }}{{ document.faculty.last_name|first }}</div>
-          <div>
-            <div class="adf-faculty-name">{{ document.faculty.get_full_name }}</div>
-            <div class="adf-faculty-sub">{{ document.faculty.get_faculty_type_display }}</div>
-          </div>
-        </div>
-        <div class="adf-row">
-          <span class="dot"></span>
-          <div>
-            <span class="label">Email</span>
-            <span class="value">{{ document.faculty.email }}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="adf-card">
+      <div class="adf-card file-view-card">
         <h2>Document Details</h2>
-        <div class="adf-row">
+        <div class="adf-row file-view-detail">
           <span class="dot"></span>
           <div>
             <span class="label">File Name</span>
-            <span class="value">{{ document.document_file.name }}</span>
+            <span class="value">{{ document.document_file.name|file_basename }}</span>
           </div>
         </div>
-        <div class="adf-row">
+        <div class="adf-row file-view-detail">
           <span class="dot"></span>
           <div>
             <span class="label">Program</span>
             <span class="value">{{ document.assigned_program_name|default:'—' }}</span>
           </div>
         </div>
-        <div class="adf-row"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
-        <div class="adf-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
-        <div class="adf-row">
+        <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
+        <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
+        <div class="adf-row file-view-detail">
           <span class="dot"></span>
           <div>
             <span class="label">File Size</span>
             <span class="value">{{ document.document_file.size|filesizeformat }}</span>
           </div>
         </div>
-        <div class="adf-row">
+        <div class="adf-row file-view-detail">
           <span class="dot"></span>
           <div>
             <span class="label">Submitted on</span>
@@ -97,43 +79,46 @@
         </div>
       </div>
 
-      <div class="adf-card">
+      {% include 'shared/document_validation.html' %}
+
+      <div class="adf-card file-view-card">
+        <h2>Faculty</h2>
+        <div class="adf-faculty-head">
+          <div class="adf-avatar">{{ document.faculty.first_name|first }}{{ document.faculty.last_name|first }}</div>
+          <div>
+            <div class="adf-faculty-name">{{ document.faculty.get_full_name }}</div>
+            <div class="adf-faculty-sub">{{ document.faculty.faculty_profile.get_faculty_type_display }}</div>
+          </div>
+        </div>
+        <div class="adf-row file-view-detail">
+          <span class="dot"></span>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">{{ document.faculty.email }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="adf-card file-view-card">
         <h2>Document Status</h2>
-        <span class="adf-status-pill">
+        <span class="adf-status-pill file-view-status st-{{ document.status|lower }}">
           <span class="sw"></span>{{ document.get_status_display }}
         </span>
         <div class="adf-status-note">This document has been reviewed and approved.</div>
       </div>
 
-      {% if metadata and metadata.requirement.validation_enabled %}
-        <div class="adf-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
-          <h2>Validation</h2>
-          <div class="adf-row"><span class="dot"></span><div><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div></div>
-          {% for name, field in metadata.validation_result.fields.items %}
-            <div class="adf-row"><span class="dot"></span><div><span class="label">{{ name|title }}</span><span class="value">{% if field.found %}Found{% else %}Not found{% endif %}</span></div></div>
-            {% for candidate in field.candidates %}
-              {% if candidate.reliable %}
-                <div class="adf-status-note">Possible match: {{ candidate.text }} - Confidence: {{ candidate.confidence|floatformat:2 }}</div>
-              {% endif %}
-            {% endfor %}
-          {% endfor %}
-          {% for item in metadata.validation_result.recheck %}
-            <div class="adf-status-note"><strong>Re-check {{ item.field|title }}:</strong> {{ item.reason }}</div>
-          {% endfor %}
-          {% if metadata.validation_error %}<div class="adf-status-note">{{ metadata.validation_error }}</div>{% endif %}
-        </div>
-      {% endif %}
 
-      <div class="adf-card">
+
+      <div class="adf-card file-view-card">
         <h2>Review Information</h2>
         {% if document.reviewed_by %}
-          <div class="adf-review-item">
+          <div class="adf-review-item file-view-review-item">
             <div class="who">Reviewed by {{ document.reviewed_by.get_full_name }}</div>
             <div class="when">{{ document.reviewed_at|display_date:request.user }} {{ document.reviewed_at|display_time:request.user }}</div>
           </div>
         {% endif %}
         {% if document.approved_by %}
-          <div class="adf-review-item">
+          <div class="adf-review-item file-view-review-item">
             <div class="who">Approved by {{ document.approved_by.get_full_name }}</div>
             <div class="when">{{ document.approved_at|display_date:request.user }} {{ document.approved_at|display_time:request.user }}</div>
           </div>
