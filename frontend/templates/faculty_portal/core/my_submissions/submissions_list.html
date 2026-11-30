@@ -458,7 +458,7 @@ Monitor submission progress and document status
                 <div class="filter-group">
                     <label for="submission-status">Status</label>
 
-                    <select id="submission-status" name="status" onchange="this.form.submit()">
+                    <select id="submission-status" name="status">
                         <option value="">All Statuses</option>
 
                         {% for value, label in status_choices %}
@@ -472,19 +472,22 @@ Monitor submission progress and document status
                 <div class="filter-group">
                     <label for="submission-search">Search</label>
 
-                    <input
-                        id="submission-search"
-                        type="search"
-                        name="q"
-                        value="{{ search_query }}"
-                        placeholder="Search documents..."
-                    >
+                    <div class="submission-search-controls">
+                        <input
+                            id="submission-search"
+                            type="search"
+                            name="q"
+                            value="{{ search_query }}"
+                            placeholder="Search documents..."
+                        >
+                        <button type="submit" class="submission-search-button">Search</button>
+                    </div>
                 </div>
 
                 <div class="filter-group">
                     <label for="submission-sort">Sort by</label>
 
-                    <select id="submission-sort" name="sort" onchange="this.form.submit()">
+                    <select id="submission-sort" name="sort">
                         <option value="newest" {% if request.GET.sort == 'newest' or not request.GET.sort %}selected{% endif %}>
                             Newest
                         </option>

@@ -6,6 +6,7 @@
 {% block subtitle %}Manage reusable courses and their classifications across programs.{% endblock %}
 {% block extra_css %}
 <script src="{% static 'js/course-catalogue.js' %}" defer></script>
+<script src="{% static 'js/management-form-dialogs.js' %}" defer></script>
 {% endblock %}
 {% block content %}
 <section class="course-page">
@@ -20,57 +21,71 @@
         <a class="course-back" href="{% url 'programs:program_list' %}">
             <span aria-hidden="true">&larr;</span> Back to Programs
         </a>
-        <span class="course-total">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }}</span>
+        <div class="course-count-actions">
+            <span class="course-total">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }}</span>
+            {% if perms.accounts.manage_programs %}
+                <button type="button" class="course-add-button" data-open-dialog="course-add-dialog">
+                    <span aria-hidden="true">+</span> Add Course
+                </button>
+            {% endif %}
+        </div>
     </div>
 
     {% if perms.accounts.manage_programs %}
-        <section class="course-create-card" aria-labelledby="add-course-heading">
-            <div class="course-section-heading">
+        <dialog class="management-form-dialog course-add-dialog" id="course-add-dialog" aria-labelledby="course-add-dialog-title" aria-describedby="course-add-dialog-description">
+            <header class="management-dialog-header">
                 <div>
-                    <h2 id="add-course-heading">Add a Course</h2>
-                    <p>Enter the course details and choose the classifications that apply.</p>
+                    <span class="management-dialog-eyebrow">COURSE CATALOGUE</span>
+                    <h2 id="course-add-dialog-title">Add a Course</h2>
+                    <p id="course-add-dialog-description">Enter the course details and select the classifications that apply.</p>
                 </div>
+                <button type="button" class="management-dialog-close" data-close-dialog aria-label="Close add course dialog">&times;</button>
+            </header>
+            <div class="management-dialog-body">
+                <form method="post" action="{% url 'programs:add_course' %}" class="course-create-form">
+                    {% csrf_token %}
+                    {{ course_form.non_field_errors }}
+                    <div class="course-fields">
+                        <div class="course-field">
+                            {{ course_form.code.label_tag }}
+                            {{ course_form.code }}
+                            {{ course_form.code.errors }}
+                        </div>
+                        <div class="course-field">
+                            {{ course_form.title.label_tag }}
+                            {{ course_form.title }}
+                            {{ course_form.title.errors }}
+                        </div>
+                    </div>
+                    <fieldset class="course-classifications">
+                        <legend>Course Classification</legend>
+                        <label class="course-option" for="{{ course_form.is_ojt.id_for_label }}">
+                            {{ course_form.is_ojt }}
+                            <span>
+                                <strong>OJT / Practicum Course</strong>
+                                <span>Uses OJT requirements instead of regular exam and teaching material requirements.</span>
+                            </span>
+                        </label>
+                        <label class="course-option" for="{{ course_form.has_lab.id_for_label }}">
+                            {{ course_form.has_lab }}
+                            <span>
+                                <strong>Has Laboratory</strong>
+                                <span>Requires a Laboratory Manual.</span>
+                            </span>
+                        </label>
+                        {{ course_form.is_ojt.errors }}
+                        {{ course_form.has_lab.errors }}
+                    </fieldset>
+                    <div class="course-form-footer">
+                        <p>Leave both classifications unchecked for a regular course.</p>
+                        <div class="management-dialog-actions">
+                            <button type="button" class="management-dialog-secondary" data-close-dialog>Cancel</button>
+                            <button type="submit" class="course-add-button"><span aria-hidden="true">+</span> Add Course</button>
+                        </div>
+                    </div>
+                </form>
             </div>
-            <form method="post" action="{% url 'programs:add_course' %}" class="course-create-form">
-                {% csrf_token %}
-                {{ course_form.non_field_errors }}
-                <div class="course-fields">
-                    <div class="course-field">
-                        {{ course_form.code.label_tag }}
-                        {{ course_form.code }}
-                        {{ course_form.code.errors }}
-                    </div>
-                    <div class="course-field">
-                        {{ course_form.title.label_tag }}
-                        {{ course_form.title }}
-                        {{ course_form.title.errors }}
-                    </div>
-                </div>
-                <fieldset class="course-classifications">
-                    <legend>Course Classification</legend>
-                    <label class="course-option" for="{{ course_form.is_ojt.id_for_label }}">
-                        {{ course_form.is_ojt }}
-                        <span>
-                            <strong>OJT / Practicum Course</strong>
-                            <span>Uses OJT requirements instead of regular exam and teaching material requirements.</span>
-                        </span>
-                    </label>
-                    <label class="course-option" for="{{ course_form.has_lab.id_for_label }}">
-                        {{ course_form.has_lab }}
-                        <span>
-                            <strong>Has Laboratory</strong>
-                            <span>Requires a Laboratory Manual.</span>
-                        </span>
-                    </label>
-                    {{ course_form.is_ojt.errors }}
-                    {{ course_form.has_lab.errors }}
-                </fieldset>
-                <div class="course-form-footer">
-                    <p>Leave both classifications unchecked for a regular course.</p>
-                    <button type="submit" class="course-add-button"><span aria-hidden="true">+</span> Add Course</button>
-                </div>
-            </form>
-        </section>
+        </dialog>
     {% endif %}
 
     <section class="course-directory-card" aria-labelledby="course-directory-heading">
@@ -79,10 +94,13 @@
                 <h2 id="course-directory-heading">Course Directory</h2>
                 <p>Search the catalogue and manage course details and classifications.</p>
             </div>
-            <label class="course-search-field">
+            <div class="course-search-field">
                 <span>Search This Page</span>
-                <input type="search" data-course-search placeholder="Search by code or title..." autocomplete="off">
-            </label>
+                <div class="course-search-controls">
+                    <input type="search" data-course-search aria-label="Search courses by code or title" placeholder="Search by code or title..." autocomplete="off">
+                    <button type="button" class="page-search-button" data-course-search-submit>Search</button>
+                </div>
+            </div>
         </header>
 
         <div class="course-table-wrap" role="region" aria-label="Course catalogue table" tabindex="0">
@@ -163,7 +181,7 @@
                         <tr>
                             <td colspan="{% if perms.accounts.manage_programs %}6{% else %}5{% endif %}" class="course-empty">
                                 <strong>No Courses Found</strong>
-                                <span>{% if perms.accounts.manage_programs %}Add a course using the form above. Courses can then be assigned to programs.{% else %}There are no courses in the catalogue yet.{% endif %}</span>
+                                <span>{% if perms.accounts.manage_programs %}Use Add Course to create a catalogue entry, then assign it to a program.{% else %}There are no courses in the catalogue yet.{% endif %}</span>
                             </td>
                         </tr>
                     {% endfor %}

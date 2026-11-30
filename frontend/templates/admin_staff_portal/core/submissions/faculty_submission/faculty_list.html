@@ -27,7 +27,7 @@
 
             <div class="select-wrap">
                 <label for="faculty-filter-faculty_type">Faculty Type</label>
-                <select id="faculty-filter-faculty_type" name="faculty_type" onchange="this.form.submit()">
+                <select id="faculty-filter-faculty_type" name="faculty_type">
                     <option value="">Types</option>
                     {% for value, label in faculty_type_choices %}
                         <option value="{{ value }}" {% if request.GET.faculty_type == value %}selected{% endif %}>{{ label }}</option>
@@ -37,7 +37,7 @@
 
             <div class="select-wrap">
                 <label for="faculty-filter-completion">Completion</label>
-                <select id="faculty-filter-completion" name="completion" onchange="this.form.submit()">
+                <select id="faculty-filter-completion" name="completion">
                     <option value="">All</option>
                     {% for value, label in completion_choices %}
                         <option value="{{ value }}" {% if request.GET.completion == value %}selected{% endif %}>{{ label }}</option>
@@ -47,7 +47,7 @@
 
             <div class="select-wrap">
                 <label for="faculty-filter-status">Approval Status</label>
-                <select id="faculty-filter-status" name="status" onchange="this.form.submit()">
+                <select id="faculty-filter-status" name="status">
                     <option value="">All</option>
                     {% for value, label in status_choices %}
                         <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
@@ -63,7 +63,8 @@
     </div>
 
     <div class="table-card">
-        <table class="admin-data-table data-table">
+        <div class="faculty-overview-table-scroll" role="region" aria-label="Faculty submission overview" tabindex="0">
+            <table class="admin-data-table data-table">
             <thead>
                 <tr>
                     <th>Faculty Member</th>
@@ -131,7 +132,8 @@
                     </tr>
                 {% endfor %}
             </tbody>
-        </table>
+            </table>
+        </div>
     </div>
 
     {% if is_paginated or page_obj %}

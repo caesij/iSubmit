@@ -11,6 +11,8 @@
     <script src="{% static 'js/global-search.js' %}" defer></script>
     <script src="{% static 'js/portal-responsive.js' %}" defer></script>
     <script src="{% static 'js/portal-messages.js' %}" defer></script>
+    <script src="{% static 'js/user-badge.js' %}" defer></script>
+    <script src="{% static 'js/auto-filter-forms.js' %}" defer></script>
     {% block extra_css %}{% endblock %}
 </head>
 
@@ -258,7 +260,7 @@
                         ></div>
                     </div>
 
-                    <div class="user-badge">
+                    <a class="user-badge" href="{% url 'faculty_portal:profile' %}" aria-label="View your profile" title="View profile">
                         <div class="user-badge-avatar">
                             {% if request.user.profile_picture %}
                                 <img src="{{ request.user.profile_picture.url }}" alt="User profile" class="user-badge-img">
@@ -268,7 +270,7 @@
                         </div>
 
                         <div>
-                            <div class="user-badge-name">
+                            <div class="user-badge-name" data-user-badge-name>
                                 {{ request.user.get_full_name|default:request.user.email }}
                             </div>
 
@@ -276,7 +278,7 @@
                                 {{ request.user.role.group.name }}
                             </span>
                         </div>
-                    </div>
+                    </a>
                 </div>
             </header>
 
@@ -316,15 +318,15 @@
         socket.addEventListener("message", function (event) {
             const message = JSON.parse(event.data);
 
-            if (message.event === "admin-dashboard.update") {
+            if (message.event === "management-dashboard.update") {
                 document.dispatchEvent(
-                    new CustomEvent("admin-dashboard-update")
+                    new CustomEvent("management-dashboard-update")
                 );
             }
 
-            if (message.event === "staff-dashboard.update") {
+            if (message.event === "reviewer-dashboard.update") {
                 document.dispatchEvent(
-                    new CustomEvent("staff-dashboard-update")
+                    new CustomEvent("reviewer-dashboard-update")
                 );
             }
 

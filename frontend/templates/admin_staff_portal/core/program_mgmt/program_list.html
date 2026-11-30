@@ -7,6 +7,7 @@
 {% block subtitle %}Manage academic programs, sections, and curriculum courses.{% endblock %}
 
 {% block extra_css %}
+<script src="{% static 'js/management-form-dialogs.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -24,60 +25,15 @@
             <h2>Academic programs</h2>
             <p>Keep program details, sections, and curriculum assignments organized in one place.</p>
         </div>
-        <span class="program-count-pill">{{ page_obj.paginator.count }} program{{ page_obj.paginator.count|pluralize }}</span>
+        <div class="program-overview-actions">
+            <span class="program-count-pill">{{ page_obj.paginator.count }} program{{ page_obj.paginator.count|pluralize }}</span>
+            {% if perms.accounts.manage_programs %}
+                <button type="button" class="program-add-button" data-open-dialog="program-add-dialog">
+                    <span aria-hidden="true">+</span> Add Program
+                </button>
+            {% endif %}
+        </div>
     </header>
-
-    {% if perms.accounts.manage_programs %}
-    <div class="program-create-card">
-    <div class="program-create-heading"><div><h3>Add a program</h3><p>Enter the program details to get started.</p></div><span class="program-create-note">New programs can be configured after creation.</span></div>
-    <form method="post"
-        action="{% url 'programs:add_program' %}"
-        class="program-add-card">
-
-        {% csrf_token %}
-
-        <div class="program-form-field">
-            <label for="id_program_name">Program name</label>
-            <input
-                id="id_program_name"
-                name="program_name"
-                maxlength="150"
-                placeholder="e.g. Bachelor of Science in Information Technology"
-                required
-            >
-        </div>
-
-        <div class="program-form-field">
-            <label for="id_short_name">Abbreviation/Acronym</label>
-            <input
-                id="id_short_name"
-                name="short_name"
-                maxlength="20"
-                placeholder="e.g. BSIT"
-                required
-            >
-        </div>
-
-        <div class="program-form-field">
-            <label for="id_duration_years">Program duration (years)</label>
-            <input
-                id="id_duration_years"
-                type="number"
-                name="duration_years"
-                min="1"
-                max="10"
-                value="4"
-                required
-            >
-        </div>
-
-        <button type="submit" class="btn program-add-button">
-            <span aria-hidden="true">+</span> Add Program
-        </button>
-
-    </form>
-    </div>
-    {% endif %}
 
     <div class="program-table-card">
         <header class="program-table-toolbar">
@@ -85,10 +41,13 @@
                 <h3>Program directory</h3>
                 <p>Review existing programs or open one to manage its sections and courses.</p>
             </div>
-            <label class="program-search-field">
+            <div class="program-search-field">
                 <span>Search this page</span>
-                <input type="search" data-program-search placeholder="Search program names or acronyms..." autocomplete="off">
-            </label>
+                <div class="program-search-controls">
+                    <input type="search" data-program-search aria-label="Search program names or acronyms" placeholder="Search program names or acronyms..." autocomplete="off">
+                    <button type="button" class="page-search-button" data-program-search-submit>Search</button>
+                </div>
+            </div>
         </header>
         <div class="program-table-wrap" role="region" aria-label="Program directory" tabindex="0">
         <table class="admin-data-table data-table program-table">
@@ -177,6 +136,40 @@
     {% endif %}
 </section>
 
+{% if perms.accounts.manage_programs %}
+<dialog class="management-form-dialog program-add-dialog" id="program-add-dialog" aria-labelledby="program-add-dialog-title" aria-describedby="program-add-dialog-description">
+    <header class="management-dialog-header">
+        <div>
+            <span class="management-dialog-eyebrow">PROGRAM MANAGEMENT</span>
+            <h2 id="program-add-dialog-title">Add a Program</h2>
+            <p id="program-add-dialog-description">Enter the academic program details. You can configure sections and courses after creating it.</p>
+        </div>
+        <button type="button" class="management-dialog-close" data-close-dialog aria-label="Close add program dialog">&times;</button>
+    </header>
+    <div class="management-dialog-body">
+        <form method="post" action="{% url 'programs:add_program' %}" class="program-add-card">
+            {% csrf_token %}
+            <div class="program-form-field">
+                <label for="id_program_name">Program name</label>
+                <input id="id_program_name" name="program_name" maxlength="150" placeholder="e.g. Bachelor of Science in Information Technology" required autofocus>
+            </div>
+            <div class="program-form-field">
+                <label for="id_short_name">Abbreviation / Acronym</label>
+                <input id="id_short_name" name="short_name" maxlength="20" placeholder="e.g. BSIT" required>
+            </div>
+            <div class="program-form-field">
+                <label for="id_duration_years">Program duration (years)</label>
+                <input id="id_duration_years" type="number" name="duration_years" min="1" max="10" value="4" required>
+            </div>
+            <div class="management-dialog-actions">
+                <button type="button" class="management-dialog-secondary" data-close-dialog>Cancel</button>
+                <button type="submit" class="program-add-button"><span aria-hidden="true">+</span> Add Program</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+{% endif %}
+
 <div class="program-confirm-modal" id="delete-confirm-modal" hidden>
     <div class="program-confirm-backdrop" data-confirm-cancel></div>
     <section
@@ -213,18 +206,25 @@
         const programRows = Array.from(document.querySelectorAll("[data-program-row]"));
         const searchEmpty = document.querySelector("[data-program-search-empty]");
 
-        if (programSearch) {
-            programSearch.addEventListener("input", function () {
-                const query = this.value.trim().toLocaleLowerCase();
-                let visibleCount = 0;
-                programRows.forEach(row => {
-                    const matches = row.textContent.toLocaleLowerCase().includes(query);
-                    row.hidden = !matches;
-                    if (matches) visibleCount += 1;
-                });
-                if (searchEmpty) searchEmpty.hidden = visibleCount > 0 || !query;
+        const applyProgramSearch = () => {
+            if (!programSearch) return;
+            const query = programSearch.value.trim().toLocaleLowerCase();
+            let visibleCount = 0;
+            programRows.forEach(row => {
+                const matches = row.textContent.toLocaleLowerCase().includes(query);
+                row.hidden = !matches;
+                if (matches) visibleCount += 1;
             });
-        }
+            if (searchEmpty) searchEmpty.hidden = visibleCount > 0 || !query;
+        };
+        const programSearchButton = document.querySelector('[data-program-search-submit]');
+        programSearchButton?.addEventListener('click', applyProgramSearch);
+        programSearch?.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                applyProgramSearch();
+            }
+        });
 
         const addProgramForm = document.querySelector(".program-add-card");
         if (addProgramForm) addProgramForm.addEventListener("submit", function () {

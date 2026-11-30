@@ -6,21 +6,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmDelete = document.querySelector('[data-course-modal-confirm]');
     let pendingDeleteForm = null;
 
-    if (search) {
-        search.addEventListener('input', () => {
-            const query = search.value.trim().toLocaleLowerCase();
-            let visibleRows = 0;
+    const applyCourseSearch = () => {
+        if (!search) return;
+        const query = search.value.trim().toLocaleLowerCase();
+        let visibleRows = 0;
 
-            rows.forEach(row => {
-                const source = (row.dataset.courseSearchText || row.textContent).toLocaleLowerCase();
-                const matches = source.includes(query);
-                row.hidden = !matches;
-                if (matches) visibleRows += 1;
-            });
-
-            if (emptyState) emptyState.hidden = visibleRows > 0 || !query;
+        rows.forEach(row => {
+            const source = (row.dataset.courseSearchText || row.textContent).toLocaleLowerCase();
+            const matches = source.includes(query);
+            row.hidden = !matches;
+            if (matches) visibleRows += 1;
         });
-    }
+
+        if (emptyState) emptyState.hidden = visibleRows > 0 || !query;
+    };
+    document.querySelector('[data-course-search-submit]')?.addEventListener('click', applyCourseSearch);
+    search?.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            applyCourseSearch();
+        }
+    });
 
     rows.forEach(row => {
         const editButton = row.querySelector('[data-course-edit]');

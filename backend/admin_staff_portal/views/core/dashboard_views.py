@@ -6,8 +6,8 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.models import User
 from accounts.decorators import access_required
-from admin_staff_portal.services.admin_dashboard import get_admin_dashboard_data
-from admin_staff_portal.services.staff_dashboard import get_staff_dashboard_data
+from admin_staff_portal.services.management_dashboard import get_management_dashboard_data
+from admin_staff_portal.services.reviewer_dashboard import get_reviewer_dashboard_data
 from core.date_formatting import format_display_date
 
 
@@ -23,23 +23,23 @@ def _selected_dashboard_redirect(request, dashboard):
         return None
 
     destination = (
-        'admin_staff_portal:staff_dashboard'
+        'admin_staff_portal:reviewer_dashboard'
         if request.user.preferred_dashboard == User.DashboardChoice.REVIEWER
-        else 'admin_staff_portal:admin_dashboard'
+        else 'admin_staff_portal:management_dashboard'
     )
     return redirect(destination)
 
 
 @access_required('access_admin_dashboard')
 @require_http_methods(['GET'])
-def admin_dashboard_data_view(request):
+def management_dashboard_data_view(request):
     if not _has_selected_superuser_dashboard(
         request.user,
         User.DashboardChoice.MANAGEMENT,
     ):
         raise PermissionDenied('This dashboard is not selected for your account.')
 
-    data = get_admin_dashboard_data()
+    data = get_management_dashboard_data()
 
     documents_overview = []
 
@@ -87,7 +87,7 @@ def admin_dashboard_data_view(request):
 
 @access_required('access_admin_dashboard')
 @require_http_methods(['GET'])
-def admin_dashboard_view(request):
+def management_dashboard_view(request):
     response = _selected_dashboard_redirect(
         request,
         User.DashboardChoice.MANAGEMENT,
@@ -95,21 +95,21 @@ def admin_dashboard_view(request):
     if response:
         return response
 
-    context = get_admin_dashboard_data()
+    context = get_management_dashboard_data()
 
-    return render(request, 'admin_staff_portal/core/admin_dashboard.html', context)
+    return render(request, 'admin_staff_portal/core/management_dashboard.html', context)
     
 
 @access_required('access_staff_dashboard')
 @require_http_methods(['GET'])
-def staff_dashboard_data_view(request):
+def reviewer_dashboard_data_view(request):
     if not _has_selected_superuser_dashboard(
         request.user,
         User.DashboardChoice.REVIEWER,
     ):
         raise PermissionDenied('This dashboard is not selected for your account.')
 
-    data = get_staff_dashboard_data()
+    data = get_reviewer_dashboard_data()
 
     documents_overview = []
     
@@ -153,7 +153,7 @@ def staff_dashboard_data_view(request):
 
 @access_required('access_staff_dashboard')
 @require_http_methods(['GET'])
-def staff_dashboard_view(request):
+def reviewer_dashboard_view(request):
     response = _selected_dashboard_redirect(
         request,
         User.DashboardChoice.REVIEWER,
@@ -161,6 +161,6 @@ def staff_dashboard_view(request):
     if response:
         return response
 
-    context = get_staff_dashboard_data()
+    context = get_reviewer_dashboard_data()
 
-    return render(request, 'admin_staff_portal/core/staff_dashboard.html', context)
+    return render(request, 'admin_staff_portal/core/reviewer_dashboard.html', context)

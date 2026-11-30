@@ -46,24 +46,24 @@ def redirect_user_by_role(user):
         )
 
     else:
-        admin_dashboards = (
-            ('accounts.access_admin_dashboard', 'admin_staff_portal:admin_dashboard'),
-            ('accounts.access_staff_dashboard', 'admin_staff_portal:staff_dashboard'),
+        management_dashboards = (
+            ('accounts.access_admin_dashboard', 'admin_staff_portal:management_dashboard'),
+            ('accounts.access_staff_dashboard', 'admin_staff_portal:reviewer_dashboard'),
         )
 
-        staff_dashboards = (
-            ('accounts.access_staff_dashboard', 'admin_staff_portal:staff_dashboard'),
-            ('accounts.access_admin_dashboard', 'admin_staff_portal:admin_dashboard'),
+        reviewer_dashboards = (
+            ('accounts.access_staff_dashboard', 'admin_staff_portal:reviewer_dashboard'),
+            ('accounts.access_admin_dashboard', 'admin_staff_portal:management_dashboard'),
         )
 
         dashboard_orders = {
-            User.DashboardChoice.MANAGEMENT: admin_dashboards,
-            User.DashboardChoice.REVIEWER: staff_dashboards,
+            User.DashboardChoice.MANAGEMENT: management_dashboards,
+            User.DashboardChoice.REVIEWER: reviewer_dashboards,
         }
         role_default_dashboards = {
-            Role.Code.ADMIN: admin_dashboards,
-            Role.Code.STAFF: staff_dashboards,
-        }.get(role_code, admin_dashboards)
+            Role.Code.ADMIN: management_dashboards,
+            Role.Code.STAFF: reviewer_dashboards,
+        }.get(role_code, management_dashboards)
 
         preferred_dashboards = dashboard_orders.get(
             getattr(user, 'preferred_dashboard', None),

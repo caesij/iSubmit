@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.dispatch import receiver
+from django.db.models.signals import post_save
 from django.utils import timezone
 
 from axes.signals import user_locked_out
@@ -51,4 +52,20 @@ def handle_user_lockout(
             f'{locked_user.get_full_name() or locked_user.email} '
             'was locked out after repeated failed sign-in attempts.'
         ),
+    )
+
+
+@receiver(post_save, sender=User, dispatch_uid='accounts.ensure_default_security_notification')
+def ensure_default_security_notification(sender, instance, created=False, raw=False, **kwargs):
+    if not created or raw:
+        return
+
+    NotificationPreference.objects.get_or_create(
+        user=instance,
+        notification_type=NotificationPreference.NotificationType.NEW_LOGIN,
+        defaults={
+            'enabled': True,
+            'email_enabled': True,
+            'system_enabled': True,
+        },
     )

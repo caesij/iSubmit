@@ -1,3 +1,1 @@
-from django.contrib import admin
-
-# Register your models here.
+# No database models are defined in this app.

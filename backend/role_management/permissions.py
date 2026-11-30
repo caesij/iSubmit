@@ -15,7 +15,7 @@ COMMON_DEFAULT_PERMISSION_CODES = (
 
 PERMISSION_PAGES = (
     {
-        'key': 'admin_dashboard',
+        'key': 'management_dashboard',
         'title': 'Management Dashboard',
         'description': 'Access the management dashboard.',
         'access_codename': 'access_admin_dashboard',
@@ -23,7 +23,7 @@ PERMISSION_PAGES = (
         'operations': (),
     },
     {
-        'key': 'staff_dashboard',
+        'key': 'reviewer_dashboard',
         'title': 'Reviewer Dashboard',
         'description': 'Access the reviewer dashboard.',
         'access_codename': 'access_staff_dashboard',
@@ -278,7 +278,7 @@ PERMISSION_DETAILS.update({
 ADMIN_DEFAULT_PERMISSION_CODES = tuple(
     codename
     for page in PERMISSION_PAGES
-    if 'ADMIN' in page['available_to'] and page['key'] != 'staff_dashboard'
+    if 'ADMIN' in page['available_to'] and page['key'] != 'reviewer_dashboard'
     for codename in (
         page['access_codename'],
         *(operation['codename'] for operation in page['operations']),

@@ -1,12 +1,15 @@
+from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from django.http import HttpResponseRedirect
-from django.test import RequestFactory, SimpleTestCase
+from django.test import RequestFactory, SimpleTestCase, TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from accounts.forms import PreferencesForm
-from accounts.models import User
+from accounts.models import SecurityLoginRecord, User
+from accounts.security import DEVICE_COOKIE_NAME, assess_login_security, revoke_current_login
 from accounts.views import login_success_view, redirect_user_by_role
 
 
@@ -64,7 +67,7 @@ class SuperuserDashboardPreferenceTests(SimpleTestCase):
 
         self.assertEqual(
             redirect_user_by_role(user).url,
-            reverse('admin_staff_portal:admin_dashboard'),
+            reverse('admin_staff_portal:management_dashboard'),
         )
 
     def test_superuser_redirects_to_reviewer_dashboard_when_selected(self):
@@ -72,7 +75,7 @@ class SuperuserDashboardPreferenceTests(SimpleTestCase):
 
         self.assertEqual(
             redirect_user_by_role(user).url,
-            reverse('admin_staff_portal:staff_dashboard'),
+            reverse('admin_staff_portal:reviewer_dashboard'),
         )
 
     def test_superuser_can_choose_either_dashboard(self):
@@ -140,10 +143,10 @@ class SuperuserDashboardPreferenceTests(SimpleTestCase):
 
         self.assertEqual(
             redirect_user_by_role(user).url,
-            reverse('admin_staff_portal:staff_dashboard'),
+            reverse('admin_staff_portal:reviewer_dashboard'),
         )
 
-    def test_regular_staff_dashboard_order_remains_role_based(self):
+    def test_regular_reviewer_dashboard_order_remains_role_based(self):
         user = SimpleNamespace(
             is_superuser=False,
             role=SimpleNamespace(code='STAFF', is_faculty_role=False),
@@ -152,5 +155,67 @@ class SuperuserDashboardPreferenceTests(SimpleTestCase):
 
         self.assertEqual(
             redirect_user_by_role(user).url,
-            reverse('admin_staff_portal:staff_dashboard'),
+            reverse('admin_staff_portal:reviewer_dashboard'),
         )
+
+
+class TrustedDeviceRecognitionTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from role_management.models import Role
+        from role_management.services import ensure_default_roles
+
+        ensure_default_roles()
+        cls.role = Role.objects.get(code=Role.Code.ADMIN, is_default=True)
+        cls.user = User.objects.create_user(
+            email='trusted-device@example.com',
+            password='Not-a-real-password-123!',
+            role=cls.role,
+            first_name='Trusted',
+            middle_name='',
+            last_name='Device',
+            employee_ID='TRUST-001',
+        )
+
+    def _request(self, device_token=None):
+        from django.contrib.sessions.backends.db import SessionStore
+
+        request = RequestFactory().post('/auth/login/')
+        request.META['HTTP_USER_AGENT'] = 'Trusted device test browser'
+        request.session = SessionStore()
+        request.session.create()
+        # Each request uses a fresh session key, just as Django does at login.
+        if device_token:
+            request.COOKIES[DEVICE_COOKIE_NAME] = device_token
+        return request
+
+    def test_same_browser_is_trusted_across_new_sessions_and_logout(self):
+        first_request = self._request()
+        first_login = assess_login_security(first_request, self.user)
+        self.assertTrue(first_login['should_alert'])
+
+        # Normal sign-out detaches the session but retains device trust.
+        revoke_current_login(self.user, first_request.session.session_key)
+        self.assertTrue(
+            SecurityLoginRecord.objects.filter(
+                user=self.user,
+                device_token_hash__isnull=False,
+                session_key__isnull=True,
+                expires_at__gt=timezone.now(),
+            ).exists()
+        )
+
+        next_request = self._request(first_login['device_token'])
+        next_login = assess_login_security(next_request, self.user)
+        self.assertFalse(next_login['should_alert'])
+
+    def test_same_browser_alerts_again_after_trust_period_expires(self):
+        first_request = self._request()
+        first_login = assess_login_security(first_request, self.user)
+        SecurityLoginRecord.objects.filter(user=self.user).update(
+            expires_at=timezone.now() - timedelta(seconds=1),
+        )
+
+        next_request = self._request(first_login['device_token'])
+        next_login = assess_login_security(next_request, self.user)
+        self.assertTrue(next_login['should_alert'])

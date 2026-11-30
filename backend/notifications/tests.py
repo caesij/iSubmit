@@ -13,6 +13,7 @@ from notifications.models import (
 )
 from notifications.services import (
     ensure_default_role_notification_settings,
+    ensure_default_user_security_notification_preferences,
     notify_role_subscribers,
     notify_user,
 )
@@ -177,6 +178,44 @@ class NotificationDeliveryTests(TestCase):
         self.assertTrue(Notification.objects.filter(user=monitor).exists())
         mock_send_to_user.assert_called_once()
         mock_send_mass_mail.assert_not_called()
+
+    def test_new_login_security_preference_is_created_for_every_new_user(self):
+        users = (
+            self.create_user('security-admin@example.com', self.admin_role, 'SEC-001'),
+            self.create_user('security-staff@example.com', self.staff_role, 'SEC-002'),
+            self.create_user('security-faculty@example.com', self.faculty_role, 'SEC-003'),
+        )
+
+        for user in users:
+            preference = NotificationPreference.objects.get(
+                user=user,
+                notification_type=NotificationType.NEW_LOGIN,
+            )
+            self.assertTrue(preference.enabled)
+            self.assertTrue(preference.email_enabled)
+            self.assertTrue(preference.system_enabled)
+
+    def test_security_preference_initialization_repairs_existing_users(self):
+        user = self.create_user(
+            'existing-security-user@example.com',
+            self.faculty_role,
+            'SEC-004',
+        )
+        NotificationPreference.objects.filter(
+            user=user,
+            notification_type=NotificationType.NEW_LOGIN,
+        ).delete()
+
+        created = ensure_default_user_security_notification_preferences()
+
+        self.assertEqual(len(created), 1)
+        preference = NotificationPreference.objects.get(
+            user=user,
+            notification_type=NotificationType.NEW_LOGIN,
+        )
+        self.assertTrue(preference.enabled)
+        self.assertTrue(preference.email_enabled)
+        self.assertTrue(preference.system_enabled)
 
     def test_every_notification_event_has_an_audience(self):
         event_values = {value for value, _ in NotificationType.choices}

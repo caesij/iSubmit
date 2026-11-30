@@ -97,7 +97,10 @@ def role_management_view(request):
                         RoleNotificationSetting(
                             role=role,
                             notification_type=notification_type,
-                            enabled=False,
+                            enabled=(
+                                notification_type
+                                == NotificationPreference.NotificationType.NEW_LOGIN
+                            ),
                         )
                         for notification_type, _ in get_notification_types_for_role(role)
                     ],

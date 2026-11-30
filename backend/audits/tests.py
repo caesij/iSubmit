@@ -2,7 +2,9 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.test import RequestFactory, TestCase
 
-from audits.models import AuditEvent
+from audits.models import AuditEvent, FailedLoginAttempt
+from audits.privacy import mask_ip_address
+from audits.signals import record_failed_login_attempt
 from audits.services import record_audit_event
 from role_management.models import Role
 from role_management.services import ensure_default_roles, get_role_content_type
@@ -81,3 +83,39 @@ class AuditEventServiceTests(TestCase):
         self.assertEqual(event.ip_address, '192.0.2.12')
         self.assertEqual(event.user_agent, 'Audit test browser')
         self.assertEqual(event.metadata, {'source': 'test'})
+
+
+class AuditPrivacyTests(TestCase):
+    def test_successful_login_audit_event_does_not_store_ip_address(self):
+        request = RequestFactory().post('/login/')
+        request.META['REMOTE_ADDR'] = '192.0.2.12'
+
+        event = record_audit_event(
+            action=AuditEvent.Action.AUTH_LOGIN,
+            description='A user signed in.',
+            request=request,
+        )
+
+        self.assertIsNone(event.ip_address)
+
+    def test_audit_ip_masking_returns_subnet_not_host_address(self):
+        self.assertEqual(mask_ip_address('192.0.2.12'), '192.0.2.0/24')
+        self.assertEqual(mask_ip_address('2001:db8:abcd:1234::1'), '2001:db8:abcd::/48')
+        self.assertEqual(mask_ip_address('not-an-ip'), '')
+
+    def test_failed_login_signal_records_ip_without_password(self):
+        request = RequestFactory().post('/login/')
+        request.META['REMOTE_ADDR'] = '198.51.100.24'
+        request.META['HTTP_USER_AGENT'] = 'Audit test browser'
+
+        record_failed_login_attempt(
+            sender='tests',
+            credentials={'username': 'person@example.com', 'password': 'never-store-this'},
+            request=request,
+        )
+
+        attempt = FailedLoginAttempt.objects.get()
+        self.assertEqual(attempt.username, 'person@example.com')
+        self.assertEqual(attempt.ip_address, '198.51.100.24')
+        self.assertEqual(attempt.user_agent, 'Audit test browser')
+        self.assertNotIn('never-store-this', str(attempt.__dict__))

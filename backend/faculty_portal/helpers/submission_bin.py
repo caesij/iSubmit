@@ -13,8 +13,8 @@ from django.utils import timezone
 from django.urls import reverse
 
 from admin_staff_portal.realtime import (
-    refresh_admin_dashboard,
-    refresh_staff_dashboard,
+    refresh_management_dashboard,
+    refresh_reviewer_dashboard,
     refresh_submission_pages
 )
 
@@ -618,8 +618,8 @@ def _send_submission_updates(
     was_complete_before,
 ):
     try:
-        refresh_admin_dashboard()
-        refresh_staff_dashboard()
+        refresh_management_dashboard()
+        refresh_reviewer_dashboard()
         refresh_submission_pages()
         refresh_faculty_dashboard(faculty_member)
         refresh_faculty_submission_bin(faculty_member)

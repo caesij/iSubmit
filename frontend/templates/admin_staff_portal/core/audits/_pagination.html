@@ -1,0 +1,20 @@
+{% if page_obj.paginator.num_pages > 1 %}
+    <nav class="pagination-footer audit-pagination" aria-label="Pagination">
+        <span class="pagination-info">
+            Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} records
+        </span>
+        <div class="pagination-controls">
+            {% if page_obj.has_previous %}
+                <a class="page-btn" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous page">&lsaquo;</a>
+            {% else %}
+                <span class="page-btn page-btn-disabled" aria-disabled="true" aria-label="Previous page">&lsaquo;</span>
+            {% endif %}
+            <span class="audit-page-current" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="page-btn" href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next page">&rsaquo;</a>
+            {% else %}
+                <span class="page-btn page-btn-disabled" aria-disabled="true" aria-label="Next page">&rsaquo;</span>
+            {% endif %}
+        </div>
+    </nav>
+{% endif %}

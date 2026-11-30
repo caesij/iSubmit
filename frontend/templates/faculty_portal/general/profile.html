@@ -60,6 +60,7 @@
                         <img src="{% static 'images/Edit Profile Picture.svg' %}" alt="">
                     </button>
                 </div>
+                <span class="profile-upload-status" data-profile-upload-status role="status" aria-live="polite">Uploading profile picture…</span>
 
                 <strong data-profile-display {% if form.errors %}hidden{% endif %}>{{ request.user.get_full_name }}</strong>
                 <div class="profile-name-fields" data-profile-edit-control {% if not form.errors %}hidden{% endif %}>

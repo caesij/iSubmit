@@ -3,7 +3,7 @@
         <form method="get" class="notification-filter-form">
             <div class="notification-filter-group">
                 <label for="notification-type">Type</label>
-                <select id="notification-type" name="type" onchange="this.form.submit()">
+                <select id="notification-type" name="type">
                     <option value="">All Types</option>
                     {% for value, label in notification_type_choices %}
                         <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>
@@ -15,7 +15,7 @@
 
             <div class="notification-filter-group">
                 <label for="notification-read">Status</label>
-                <select id="notification-read" name="read" onchange="this.form.submit()">
+                <select id="notification-read" name="read">
                     <option value="" {% if not selected_read %}selected{% endif %}>All</option>
                     <option value="unread" {% if selected_read == 'unread' %}selected{% endif %}>Unread</option>
                     <option value="read" {% if selected_read == 'read' %}selected{% endif %}>Read</option>
@@ -24,7 +24,7 @@
 
             <div class="notification-filter-group">
                 <label for="notification-sort">Sort</label>
-                <select id="notification-sort" name="sort" onchange="this.form.submit()">
+                <select id="notification-sort" name="sort">
                     <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest</option>
                     <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest</option>
                 </select>
