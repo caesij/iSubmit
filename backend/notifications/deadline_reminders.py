@@ -2,24 +2,49 @@ from datetime import datetime, time, timedelta
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.db.models import Exists, OuterRef
+from django.db.models import Exists, OuterRef, Q
 from django.urls import reverse
 from django.utils import timezone
 
 from notifications.models import DeadlineReminder, NotificationPreference
 from notifications.services import notify_users
 from role_management.models import Role
-from submissions.models import StatusModel, SubmissionPeriod, UploadSlot
+from submissions.models import (
+    DocumentSubmission,
+    StatusModel,
+    SubmissionPeriod,
+    UploadSlot,
+)
 
 User = get_user_model()
 NotificationType = NotificationPreference.NotificationType
 
 
-def get_upcoming_deadline_periods():
-    active_requirements = (
+def _outstanding_required_slots(period=None):
+    # Return active required slots that are missing or need revision.
+
+    """
+    This intentionally mirrors the compliance calculation: a slot is complete
+    once it has a submission whose status is not NEEDS_REVISION.
+    """
+    slots = (
         UploadSlot.objects.active()
         .required()
-        .filter(requirement__period_id=OuterRef('pk'))
+        .filter(
+            Q(submission__isnull=True)
+            | Q(submission__status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION)
+        )
+    )
+
+    if period is not None:
+        slots = slots.filter(requirement__period=period)
+
+    return slots
+
+
+def get_upcoming_deadline_periods():
+    outstanding_slots = _outstanding_required_slots().filter(
+        requirement__period_id=OuterRef('pk'),
     )
 
     return (
@@ -29,9 +54,9 @@ def get_upcoming_deadline_periods():
             deadline__gt=timezone.now(),
         )
         .annotate(
-            has_active_requirements=Exists(active_requirements)
+            has_outstanding_requirements=Exists(outstanding_slots)
         )
-        .filter(has_active_requirements=True)
+        .filter(has_outstanding_requirements=True)
         .order_by('deadline')
     )
 
@@ -84,11 +109,16 @@ def send_period_deadline_reminders(
             .filter(requirement__period=period)
         )
 
-        # Sending is allowed only when active required
-        # requirements exist for this submission period.
         if not active_required_slots.exists():
             return {
                 'status': 'no_active_requirements',
+                'notified_count': 0,
+            }
+
+        recipient_slots = _outstanding_required_slots(period)
+        if not recipient_slots.exists():
+            return {
+                'status': 'no_outstanding_requirements',
                 'notified_count': 0,
             }
 
@@ -105,8 +135,6 @@ def send_period_deadline_reminders(
                 'days_remaining': days_remaining,
                 'notified_count': 0,
             }
-
-        recipient_slots = active_required_slots
 
         # Keep duplicate protection for automatic reminders.
         # Manual reminders can always be sent again.

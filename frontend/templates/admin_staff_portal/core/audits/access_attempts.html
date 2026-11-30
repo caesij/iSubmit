@@ -40,7 +40,7 @@
                 <h3>Access attempts</h3>
                 <p>Groups repeated failures by the configured email, IP address, and client tracking rules.</p>
             </div>
-            <span class="audit-result-count">{{ page_obj.paginator.count }} record{{ page_obj.paginator.count|pluralize }}</span>
+            <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
         </div>
 
         <form method="get" class="audit-filter-form access-filter-form">
@@ -67,7 +67,7 @@
             <p>Clearing an entry resets the account-level lock flag for a matching email address. A future failed sign-in can create a new record.</p>
         </div>
 
-        <div class="audit-table-wrap">
+        <div class="audit-table-wrap" role="region" aria-label="Scrollable access attempt records" tabindex="0">
             <table class="admin-data-table audit-table access-table">
                 <thead>
                     <tr>
@@ -123,23 +123,7 @@
             </table>
         </div>
 
-        {% if page_obj.has_other_pages %}
-            <div class="audit-pagination">
-                <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-                <div class="audit-pagination-actions">
-                    {% if page_obj.has_previous %}
-                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
-                    {% else %}
-                        <span class="is-disabled">Previous</span>
-                    {% endif %}
-                    {% if page_obj.has_next %}
-                        <a href="?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
-                    {% else %}
-                        <span class="is-disabled">Next</span>
-                    {% endif %}
-                </div>
-            </div>
-        {% endif %}
+
     </section>
 </section>
 {% endblock %}

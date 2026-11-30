@@ -5,7 +5,6 @@ from axes.utils import reset as axes_reset
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
-from django.core.paginator import Paginator
 from django.db.models import BooleanField, Case, Count, Q, Sum, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -18,13 +17,6 @@ from audits.services import record_audit_event
 
 User = get_user_model()
 TEMPLATE_DIR = 'admin_staff_portal/core/audits'
-PAGE_SIZE = 25
-
-
-def _page_filters(request):
-    params = request.GET.copy()
-    params.pop('page', None)
-    return params.urlencode()
 
 
 def _local_datetime(value, *, end=False):
@@ -84,18 +76,17 @@ def audit_trail_view(request):
     if end:
         events = events.filter(created_at__lte=end)
 
-    page_obj = Paginator(events, PAGE_SIZE).get_page(request.GET.get('page'))
+    matching_records = events.count()
     statistics = {
-        'matching_records': page_obj.paginator.count,
+        'matching_records': matching_records,
         'events_today': events_today,
         'events_this_week': events_this_week,
     }
 
     return render(request, f'{TEMPLATE_DIR}/audit_trail.html', {
         'page_title': 'Audit Trail',
-        'page_obj': page_obj,
-        'events': page_obj.object_list,
-        'pagination_query': _page_filters(request),
+        'events': events,
+        'matching_records': matching_records,
         'statistics': statistics,
         'search_query': query,
         'selected_action': action,
@@ -152,13 +143,12 @@ def access_attempts_view(request):
         state = ''
 
     attempts = attempts.order_by('-attempt_time', '-pk')
-    page_obj = Paginator(attempts, PAGE_SIZE).get_page(request.GET.get('page'))
+    matching_records = attempts.count()
 
     return render(request, f'{TEMPLATE_DIR}/access_attempts.html', {
         'page_title': 'Access Attempts',
-        'page_obj': page_obj,
-        'attempts': page_obj.object_list,
-        'pagination_query': _page_filters(request),
+        'attempts': attempts,
+        'matching_records': matching_records,
         'statistics': statistics,
         'search_query': query,
         'selected_state': state,
@@ -203,5 +193,5 @@ def reset_access_attempt_view(request, attempt_id):
         metadata={'attempt_username': username, 'attempt_ip_address': ip_address or ''},
     )
 
-    messages.success(request, 'The selected Axes access-attempt record and matching account lockout were cleared.')
+    messages.success(request, 'The selected access-attempt record and matching account lockout were cleared.')
     return redirect('audits:access_attempts')

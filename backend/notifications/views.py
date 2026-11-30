@@ -102,6 +102,13 @@ def send_deadline_reminders_view(request, period_id):
             'No active required requirements are available for this submission period.',
         )
 
+    elif result['status'] == 'no_outstanding_requirements':
+        messages.info(
+            request,
+            'All required documents for this submission period have been submitted. '
+            'No deadline reminders were sent.',
+        )
+
     elif result['status'] == 'expired':
         messages.warning(
             request,
