@@ -28,7 +28,10 @@ def preferences_view(request):
     else:
         form = PreferencesForm(instance=request.user)
 
-    context = {'form': form}
+    context = {
+        'form': form,
+        'show_dashboard_preference': 'preferred_dashboard' in form.fields,
+    }
     
     return render(request, f'{TEMPLATE_DIR}/preferences.html', context)
 

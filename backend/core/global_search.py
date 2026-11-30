@@ -22,8 +22,8 @@ FACULTY_SEARCH_FIELDS = ('faculty__first_name', 'faculty__middle_name', 'faculty
 _NAVIGATION_ITEMS = (
     
     # Administrative dashboards
-    ('Dashboard', 'admin_staff_portal:admin_dashboard', ('dashboard', 'home'), 'access_admin_dashboard', 'admin'),
-    ('Dashboard', 'admin_staff_portal:staff_dashboard', ('dashboard', 'home'), 'access_staff_dashboard', 'admin'),
+    ('Management Dashboard', 'admin_staff_portal:admin_dashboard', ('management dashboard', 'management', 'dashboard', 'home'), 'access_admin_dashboard', 'admin'),
+    ('Reviewer Dashboard', 'admin_staff_portal:staff_dashboard', ('reviewer dashboard', 'reviewer', 'review', 'dashboard', 'home'), 'access_staff_dashboard', 'admin'),
     
     # Document management
     ('Document Repository', 'admin_staff_portal:document_repo', ('documents', 'document repository', 'approved documents'), 'access_document_repository', 'admin'),
@@ -79,10 +79,35 @@ def _is_faculty(user):
 
 
 def dashboard_url_for(user):
+    if user.is_superuser:
+        return (
+            'admin_staff_portal:staff_dashboard'
+            if user.preferred_dashboard == User.DashboardChoice.REVIEWER
+            else 'admin_staff_portal:admin_dashboard'
+        )
+
     if _is_faculty(user):
         if _has_page_access(user, 'access_faculty_dashboard'):
             return 'faculty_portal:dashboard'
         return None
+
+    preferred_dashboard = getattr(user, 'preferred_dashboard', None)
+    preferred_destination = {
+        User.DashboardChoice.MANAGEMENT: (
+            'access_admin_dashboard',
+            'admin_staff_portal:admin_dashboard',
+        ),
+        User.DashboardChoice.REVIEWER: (
+            'access_staff_dashboard',
+            'admin_staff_portal:staff_dashboard',
+        ),
+    }.get(preferred_dashboard)
+
+    if preferred_destination:
+        permission, destination = preferred_destination
+        if _has_page_access(user, permission):
+            return destination
+
     if _has_page_access(user, 'access_admin_dashboard'):
         return 'admin_staff_portal:admin_dashboard'
     if _has_page_access(user, 'access_staff_dashboard'):
@@ -167,7 +192,10 @@ def _navigation_results(user, query):
             continue
 
         # Show only the dashboard assigned to this account
-        if label == 'Dashboard' and route_name != selected_dashboard:
+        if route_name in (
+            'admin_staff_portal:admin_dashboard',
+            'admin_staff_portal:staff_dashboard',
+        ) and route_name != selected_dashboard:
             continue
 
         # Permission validation

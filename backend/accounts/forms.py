@@ -74,9 +74,41 @@ class AdminStaffProfileForm(forms.ModelForm):
         return photo
     
 class PreferencesForm(forms.ModelForm):
+    DASHBOARD_PERMISSION_CHOICES = (
+        (User.DashboardChoice.MANAGEMENT, 'accounts.access_admin_dashboard'),
+        (User.DashboardChoice.REVIEWER, 'accounts.access_staff_dashboard'),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        if self.instance.is_superuser:
+            available_dashboards = [
+                dashboard for dashboard, _ in self.DASHBOARD_PERMISSION_CHOICES
+            ]
+        else:
+            available_dashboards = [
+                dashboard
+                for dashboard, permission in self.DASHBOARD_PERMISSION_CHOICES
+                if self.instance.has_perm(permission)
+            ]
+
+        if not available_dashboards:
+            self.fields.pop('preferred_dashboard', None)
+            return
+
+        dashboard_labels = dict(User.DashboardChoice.choices)
+        self.fields['preferred_dashboard'].choices = [
+            (dashboard, dashboard_labels[dashboard])
+            for dashboard in available_dashboards
+        ]
+
+        if self.instance.preferred_dashboard not in available_dashboards:
+            self.initial['preferred_dashboard'] = available_dashboards[0]
+
     class Meta:
         model = User
-        fields = ['timezone', 'date_format', 'time_format']
+        fields = ['timezone', 'date_format', 'time_format', 'preferred_dashboard']
         widgets = {
             'timezone': forms.Select(choices=[
                 ('Asia/Manila', '(GMT +08:00) Manila, Philippines'),

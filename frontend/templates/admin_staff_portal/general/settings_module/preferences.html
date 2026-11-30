@@ -37,6 +37,20 @@
             <div class="field-note">Choose how time are displayed.</div>
             {{ form.time_format }}
         </div>
+        {% if show_dashboard_preference %}
+            <div class="pref-field">
+                <label for="{{ form.preferred_dashboard.id_for_label }}">Default Dashboard</label>
+                {% if request.user.is_superuser %}
+                    <div class="field-note">Select the only dashboard available to this superuser account.</div>
+                {% else %}
+                    <div class="field-note">Choose which dashboard opens by default. Other dashboards granted to your role remain accessible.</div>
+                {% endif %}
+                {{ form.preferred_dashboard }}
+                {% for error in form.preferred_dashboard.errors %}
+                    <span class="field-error">{{ error }}</span>
+                {% endfor %}
+            </div>
+        {% endif %}
     </div>
 
     <div class="settings-actions">

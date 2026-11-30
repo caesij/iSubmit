@@ -5,6 +5,8 @@ from unittest.mock import Mock, patch
 from django.test import RequestFactory, SimpleTestCase
 
 from role_management import views
+from role_management.permissions import ADMIN_DEFAULT_PERMISSION_CODES, DEFAULT_ROLE_PERMISSIONS
+from role_management.services import get_permission_pages_for_role
 
 
 class CombinedPermissionSaveTests(SimpleTestCase):
@@ -38,3 +40,25 @@ class CombinedPermissionSaveTests(SimpleTestCase):
                     })
                 else:
                     save.assert_not_called()
+
+
+class DashboardPermissionAvailabilityTests(SimpleTestCase):
+    def test_admin_and_staff_roles_can_be_granted_either_dashboard(self):
+        for role_code in ('ADMIN', 'STAFF'):
+            with self.subTest(role_code=role_code):
+                role = SimpleNamespace(is_default=True, code=role_code)
+                available_codes = {
+                    page['access_codename']
+                    for page in get_permission_pages_for_role(role)
+                }
+
+                self.assertIn('access_admin_dashboard', available_codes)
+                self.assertIn('access_staff_dashboard', available_codes)
+
+    def test_admin_default_permissions_do_not_gain_reviewer_dashboard(self):
+        self.assertIn('access_admin_dashboard', ADMIN_DEFAULT_PERMISSION_CODES)
+        self.assertNotIn('access_staff_dashboard', ADMIN_DEFAULT_PERMISSION_CODES)
+
+    def test_staff_default_permissions_do_not_gain_management_dashboard(self):
+        self.assertIn('access_staff_dashboard', DEFAULT_ROLE_PERMISSIONS['STAFF'])
+        self.assertNotIn('access_admin_dashboard', DEFAULT_ROLE_PERMISSIONS['STAFF'])
