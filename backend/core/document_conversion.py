@@ -1,5 +1,6 @@
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 
@@ -17,19 +18,21 @@ def convert_to_pdf(file_path, output_directory):
         raise DocumentConversionError('DOCX/XLSX OCR requires LibreOffice to be installed on the extraction worker.')
 
     try:
-        result = subprocess.run(
-            [
-                renderer,
-                '--headless',
-                '--convert-to', 'pdf',
-                '--outdir', str(output_directory),
-                str(source)
-            ],
-            capture_output=True,
-            text=True,
-            timeout=120,
-            check=False
-        )
+        with tempfile.TemporaryDirectory(prefix='isubmit-office-') as profile:
+            result = subprocess.run(
+                [
+                    renderer,
+                    f"-env:UserInstallation={Path(profile).as_uri()}",
+                    '--headless',
+                    '--convert-to', 'pdf',
+                    '--outdir', str(output_directory),
+                    str(source)
+                ],
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False
+            )
     except (OSError, subprocess.SubprocessError) as exc:
         raise DocumentConversionError('The document could not be converted to PDF for OCR.') from exc
 

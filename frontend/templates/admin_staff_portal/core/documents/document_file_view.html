@@ -38,7 +38,7 @@
       </div>
       <div class="adf-viewer-body">
         <div class="adf-page-area">
-          <embed src="{{ document.document_file.url }}#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" />
+          <iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe>
         </div>
       </div>
     </div>
@@ -106,7 +106,7 @@
       </div>
 
       {% if metadata and metadata.requirement.validation_enabled %}
-        <div class="adf-card">
+        <div class="adf-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
           <h2>Validation</h2>
           <div class="adf-row"><span class="dot"></span><div><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div></div>
           {% for name, field in metadata.validation_result.fields.items %}

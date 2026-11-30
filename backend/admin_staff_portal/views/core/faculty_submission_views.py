@@ -1,3 +1,4 @@
+from core.document_preview import document_preview_response
 from uuid import UUID
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -174,6 +175,9 @@ def review_submission(request, submission_id):
     )
     
     is_superuser = request.user.is_superuser
+
+    if request.GET.get('preview') == '1':
+        return document_preview_response(request, submission.document_file)
 
     context = {
         'submission': submission,

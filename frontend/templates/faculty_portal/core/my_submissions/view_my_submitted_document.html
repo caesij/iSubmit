@@ -16,7 +16,7 @@
   <div class="dfv-grid">
     <div class="dfv-viewer">
       <div class="dfv-viewer-header"><span class="dfv-viewer-name">{{ submitted_document.document_file.name|cut:"submissions/" }}</span><span class="dfv-viewer-date">Submitted {{ submitted_document.submitted_at|display_date:request.user }}</span></div>
-      <div class="dfv-viewer-body"><div class="dfv-page-area"><embed src="{{ submitted_document.document_file.url }}#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf"></div></div>
+      <div class="dfv-viewer-body"><div class="dfv-page-area"><iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe></div></div>
     </div>
     <aside class="dfv-panel">
       <div class="dfv-card">

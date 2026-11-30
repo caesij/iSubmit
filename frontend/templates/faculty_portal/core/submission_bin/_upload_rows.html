@@ -53,10 +53,16 @@
             {% if not row.requirement.is_required %}<span class="status-badge status-no-file">Optional</span>{% endif %}
 
             {% if row.requirement.validation_instructions %}
-                <details class="validation-details">
-                    <summary>Required validation fields</summary>
-                    <div>{{ row.requirement.validation_instructions|linebreaksbr }}</div>
-                </details>
+                <button type="button" class="validation-popup-trigger" data-open-validation aria-haspopup="dialog">Required validation fields</button>
+                <template data-validation-content>
+                    <p class="validation-popup-eyebrow">Required validation fields</p>
+                    <h2 id="validation-popup-title">{{ row.requirement.requirement_title }}</h2>
+                    <dl class="validation-popup-meta">
+                        <div><dt>For</dt><dd>{{ row.slot.label }}</dd></div>
+                        <div><dt>Deadline</dt><dd>{{ row.requirement.deadline|display_date:request.user }} &middot; {{ row.requirement.deadline|display_time:request.user }}</dd></div>
+                    </dl>
+                    <div class="validation-popup-instructions">{{ row.requirement.validation_instructions|linebreaksbr }}</div>
+                </template>
             {% endif %}
         </td>
 

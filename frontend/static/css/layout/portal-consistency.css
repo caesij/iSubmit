@@ -1971,8 +1971,8 @@ html:where([data-portal]) .content-shell .notifications-page .notification-pagin
     background: #f8f9fb;
 }
 
-/* Admin portal tables share the Submission Bin's typography and rose header. */
-html[data-portal="admin-staff"] .content-shell table.admin-data-table {
+/* Portal tables share the Submission Bin's typography and rose header. */
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -1983,7 +1983,7 @@ html[data-portal="admin-staff"] .content-shell table.admin-data-table {
     font-size: 15px;
     line-height: 1.5;
 }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th {
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table thead th {
     padding: 24px 18px;
     border: 0;
     border-bottom: 1px solid #d8d8d8;
@@ -1999,10 +1999,10 @@ html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th {
     vertical-align: middle;
     white-space: normal;
 }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th:first-child { border-top-left-radius: 8px; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table thead th:last-child { border-top-right-radius: 8px; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr { background: #fff; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody td {
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table thead th:first-child { border-top-left-radius: 8px; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table thead th:last-child { border-top-right-radius: 8px; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody tr { background: #fff; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody td {
     box-sizing: border-box;
     height: 86px;
     padding: 24px 18px;
@@ -2015,22 +2015,22 @@ html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody td {
     text-align: left;
     vertical-align: middle;
 }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td { border-bottom: 0; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table tbody tr:is(:hover, :focus-within) { background: #f7eaea; }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.text-sub, small) {
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody tr:last-child td { border-bottom: 0; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody tr:last-child td:first-child { border-bottom-left-radius: 8px; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody tr:last-child td:last-child { border-bottom-right-radius: 8px; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table tbody tr:is(:hover, :focus-within) { background: #f7eaea; }
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table :is(.text-sub, small) {
     font-size: 13px;
     line-height: 1.4;
     color: #666;
 }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.status-badge, .badge) {
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table :is(.status-badge, .badge) {
     font-size: 13px;
     font-weight: 600;
     line-height: 1.3;
     border-radius: 4px;
 }
-html[data-portal="admin-staff"] .content-shell table.admin-data-table :is(.checkbox-cell, .select-column) {
+html:is([data-portal="admin-staff"], [data-portal="faculty"]) .content-shell table.admin-data-table :is(.checkbox-cell, .select-column) {
     width: 34px;
     padding-left: 18px;
     padding-right: 0;
@@ -2475,3 +2475,197 @@ html[data-portal="faculty"] .content-shell .document-view-button:hover { border-
     font-size: 11px;
 }
 
+
+/* My Documents uses the same rose table design as the admin repository. */
+html[data-portal="faculty"][data-css~="all-documents-page"] .content-shell .table-card {
+    border: 0;
+    border-radius: 9px;
+    overflow-x: auto;
+}
+html[data-portal="faculty"][data-css~="all-documents-page"] .content-shell table.admin-data-table { min-width: 1080px; }
+
+/* Faculty requirement validation popup. */
+html[data-portal="faculty"] .content-shell .validation-popup-trigger {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ui-brand);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+html[data-portal="faculty"] .validation-popup {
+    box-sizing: border-box;
+    width: min(560px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    padding: 28px;
+    border: 1px solid #e1e5eb;
+    border-radius: 14px;
+    background: #fff;
+    color: #344054;
+    box-shadow: 0 20px 64px #10182830;
+    font-size: 14px;
+}
+html[data-portal="faculty"] .validation-popup::backdrop { background: #10182880; }
+html[data-portal="faculty"] .validation-popup-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: #f5f6f8;
+    color: #475467;
+    font-size: 24px;
+    cursor: pointer;
+}
+html[data-portal="faculty"] .validation-popup-eyebrow { margin: 0 32px 8px 0; color: #a60700; font-size: 12px; font-weight: 600; }
+html[data-portal="faculty"] .validation-popup h2 { margin: 0 20px 20px 0; font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; }
+html[data-portal="faculty"] .validation-popup-meta { display: grid; gap: 14px; margin: 0 0 20px; padding: 16px; border-radius: 8px; background: #f7f8fa; }
+html[data-portal="faculty"] .validation-popup-meta dt { color: #667085; font-size: 12px; margin-bottom: 4px; }
+html[data-portal="faculty"] .validation-popup-meta dd { margin: 0; overflow-wrap: anywhere; }
+html[data-portal="faculty"] .validation-popup-instructions { border-top: 1px solid #e1e5eb; padding-top: 20px; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* Faculty My Submissions shares the rose table style without row highlighting. */
+html[data-portal="faculty"] .content-shell .my-submissions-container .table-card {
+    border: 0;
+    border-radius: 9px;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table {
+    min-width: 1280px;
+    table-layout: auto;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table tbody tr:is(:hover, :focus-within) {
+    background: #fff;
+    box-shadow: none;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table :is(th, td):first-child {
+    width: 40px;
+    padding: 14px 10px;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table .file-name {
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table :is(.text-sub, .file-size) {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #666;
+}
+
+/* Compact sizing for the ten-column My Submissions table. */
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table thead th {
+    padding: 14px 12px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table tbody td {
+    height: 72px;
+    padding: 14px 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table .file-name {
+    font-size: 14px;
+}
+html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table :is(.text-sub, .file-size) {
+    font-size: 12px;
+}
+
+/* PDF and converted Office files share the same embedded viewer dimensions. */
+:where([data-portal]) .content-shell .document-preview-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    border: 0;
+    background: #fff;
+}
+
+/* Keep long validation results within the file viewer's side panel. */
+html[data-portal] .content-shell .validation-results-card {
+    box-sizing: border-box;
+    max-height: 420px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    overscroll-behavior-y: contain;
+}
+html[data-portal] .content-shell .validation-results-card:focus-visible {
+    outline: 2px solid var(--ui-brand);
+    outline-offset: 2px;
+}
+
+/* Uploaded-document side panels follow the portal's neutral cards and type scale. */
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-card {
+    padding: 18px;
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--ui-shadow);
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-card h2 {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-detail-row {
+    display: block;
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-detail-row:last-child { margin-bottom: 0; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-detail-row .dot { display: none; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-detail-row .label {
+    margin-bottom: 3px;
+    color: #667085;
+    font-size: 12px;
+    font-weight: 400;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-detail-row .value {
+    display: block;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px;
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    background: #f7f8fa;
+    text-align: left;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-field { display: block; color: #667085; font-size: 12px; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-result {
+    display: inline-block;
+    margin: 6px 0;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #eef0f3;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 600;
+}
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-result.is-found { background: #d9f3e5; color: #17663a; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-result.is-missing { background: #fee2e2; color: #9f2020; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-result:is(.is-uncertain, .is-ambiguous) { background: #fff3cd; color: #855d00; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-value { display: block; color: #344054; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+html[data-portal="faculty"] .content-shell .fdv-panel .fdv-validation-confidence { color: #667085; font-size: 11px; }
+html[data-portal="faculty"] .content-shell .fdv-panel .validation-results-card { scrollbar-width: thin; scrollbar-color: #cbd0d8 transparent; }

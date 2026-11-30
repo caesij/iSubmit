@@ -516,4 +516,10 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<dialog id="validation-popup" class="validation-popup" aria-labelledby="validation-popup-title">
+    <button type="button" class="validation-popup-close" data-close-validation aria-label="Close validation fields">&times;</button>
+    <div data-validation-popup-body></div>
+</dialog>
+<script src="{% static 'js/validation-popup.js' %}" defer></script>
+
 {% endblock %}

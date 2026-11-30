@@ -1,3 +1,4 @@
+from core.document_preview import document_preview_response
 import logging
 from datetime import timedelta
 
@@ -218,6 +219,9 @@ def document_file_view(request, document_id):
         pk=document_id,
         status=DocumentSubmission.SubmissionStatus.APPROVED,
     )
+
+    if request.GET.get('preview') == '1':
+        return document_preview_response(request, document.document_file)
 
     back_url_name = (
         'admin_staff_portal:document_archive'
