@@ -17,7 +17,17 @@ REALTIME_GROUP_PERMISSIONS = {
 @database_sync_to_async
 def get_realtime_groups(user):
     if user.is_superuser:
-        return tuple(REALTIME_GROUP_PERMISSIONS.keys())
+        selected_dashboard = (
+            'staff_dashboard'
+            if user.preferred_dashboard == 'REVIEWER'
+            else 'admin_dashboard'
+        )
+        return tuple(
+            group_name
+            for group_name in REALTIME_GROUP_PERMISSIONS
+            if group_name not in ('admin_dashboard', 'staff_dashboard')
+            or group_name == selected_dashboard
+        )
 
     return tuple(
         group_name

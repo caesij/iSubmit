@@ -49,7 +49,7 @@
                         <li class="nav-item">
                             <a
                                 class="nav-link {% if current_url == 'admin_dashboard' or current_url == 'staff_dashboard' %}active{% endif %}"
-                                href="{% if request.user.role.code == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role.code == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
+                                href="{% if request.user.is_superuser and request.user.preferred_dashboard == 'REVIEWER' %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif request.user.is_superuser %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role.code == 'ADMIN' and perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% elif request.user.role.code == 'STAFF' and perms.accounts.access_staff_dashboard %}{% url 'admin_staff_portal:staff_dashboard' %}{% elif perms.accounts.access_admin_dashboard %}{% url 'admin_staff_portal:admin_dashboard' %}{% else %}{% url 'admin_staff_portal:staff_dashboard' %}{% endif %}"
                             >
                                 <span class="icon">
                                     <img src="{% static 'images/dashboard.svg' %}" alt="Dashboard icon">

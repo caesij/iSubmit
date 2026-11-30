@@ -10,6 +10,22 @@
             {{ row.metadata.get_text_extraction_status_display|default:'Processing' }}
         {% endif %}
     </span>
+    {% if row.can_retry_extraction and perms.accounts.retry_document_extraction %}
+        <form
+            action="{% url 'faculty_portal:retry_document_extraction' row.draft.id %}"
+            method="post"
+            class="text-extraction-retry-form"
+        >
+            {% csrf_token %}
+            <button
+                type="submit"
+                class="text-extraction-retry-button"
+                aria-label="Retry text extraction"
+            >
+                Retry
+            </button>
+        </form>
+    {% endif %}
 {% else %}
     <span class="ocr-badge enabled">Enabled</span>
 {% endif %}

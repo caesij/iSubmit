@@ -20,6 +20,10 @@ class User(AbstractBaseUser, PermissionsMixin):
     class TimeFormatChoice(models.TextChoices):
         TWELVE = '12', '12-hour (AM/PM)'
         TWENTY_FOUR = '24', '24-hour'
+
+    class DashboardChoice(models.TextChoices):
+        MANAGEMENT = 'MANAGEMENT', 'Management Dashboard'
+        REVIEWER = 'REVIEWER', 'Reviewer Dashboard'
     
     timezone = models.CharField(max_length=50, default='Asia/Manila')
     
@@ -33,6 +37,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         max_length=2, 
         choices=TimeFormatChoice.choices, 
         default=TimeFormatChoice.TWELVE
+    )
+
+    preferred_dashboard = models.CharField(
+        max_length=12,
+        choices=DashboardChoice.choices,
+        default=DashboardChoice.MANAGEMENT,
     )
     
     # Main User Creation

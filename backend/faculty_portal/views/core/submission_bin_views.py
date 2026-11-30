@@ -13,6 +13,7 @@ from faculty_portal.helpers.submission_bin import (
     delete_file_after_commit,
     dispatch_pending_extractions,
     load_upload_rows,
+    is_extraction_stale,
     process_submission,
     retry_extraction,
     save_draft_form
@@ -135,6 +136,22 @@ def retry_document_extraction(request, document_id):
 
     if not draft.draft_file:
         messages.error(request, 'Upload a file before retrying text extraction.')
+        return redirect(UPLOAD_PAGE)
+
+    metadata = DocumentMetadata.objects.filter(draft=draft).only(
+        'text_extraction_status',
+        'updated_at',
+    ).first()
+    can_retry = bool(
+        draft.requirement.text_extraction_enabled
+        and metadata
+        and (
+            metadata.text_extraction_status == DocumentMetadata.TextExtractionStatus.FAILED
+            or is_extraction_stale(metadata)
+        )
+    )
+    if not can_retry:
+        messages.info(request, 'Text extraction does not currently need a retry.')
         return redirect(UPLOAD_PAGE)
 
     retry_extraction(draft)

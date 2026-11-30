@@ -32,7 +32,7 @@ def redirect_user_by_role(user):
     role = user.role
     role_code = role.code if role else None
 
-    if role and role.is_faculty_role:
+    if role and role.is_faculty_role and not user.is_superuser:
         preferred_dashboards = (('accounts.access_faculty_dashboard', 'faculty_portal:dashboard'),)
 
         fallback_pages = (
@@ -56,10 +56,19 @@ def redirect_user_by_role(user):
             ('accounts.access_admin_dashboard', 'admin_staff_portal:admin_dashboard'),
         )
 
-        preferred_dashboards = {
+        dashboard_orders = {
+            User.DashboardChoice.MANAGEMENT: admin_dashboards,
+            User.DashboardChoice.REVIEWER: staff_dashboards,
+        }
+        role_default_dashboards = {
             Role.Code.ADMIN: admin_dashboards,
-            Role.Code.STAFF: staff_dashboards
+            Role.Code.STAFF: staff_dashboards,
         }.get(role_code, admin_dashboards)
+
+        preferred_dashboards = dashboard_orders.get(
+            getattr(user, 'preferred_dashboard', None),
+            role_default_dashboards,
+        )
 
         fallback_pages = (
             ('accounts.access_user_management', 'user_management:user_list'),
