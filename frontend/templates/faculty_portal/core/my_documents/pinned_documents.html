@@ -26,7 +26,7 @@
         </div>
         <div class="filter-group">
             <label>Academic Term</label>
-            <select name="academic_year" onchange="this.form.submit()">
+            <select name="academic_year">
                 <option value="">All Terms</option>
                 {% for year in academic_years %}
                     <option value="{{ year|cut:'A.Y. ' }}" {% if selected_academic_year == year|cut:'A.Y. ' %}selected{% endif %}>{{ year|cut:"A.Y. " }}</option>
@@ -36,7 +36,7 @@
 
         <div class="filter-group">
             <label>Document Types</label>
-            <select name="document_type" onchange="this.form.submit()">
+            <select name="document_type">
                 <option value="">All Types</option>
                 {% for dtype in document_type_choices %}
                     <option value="{{ dtype }}" {% if selected_document_type == dtype %}selected{% endif %}>{{ dtype }}</option>
@@ -46,7 +46,7 @@
 
         <div class="filter-group">
             <label>Sort by</label>
-            <select name="sort_by" onchange="this.form.submit()">
+            <select name="sort_by">
                 <option value="newest" {% if selected_sort_by == 'newest' %}selected{% endif %}>Newest</option>
                 <option value="oldest" {% if selected_sort_by == 'oldest' %}selected{% endif %}>Oldest</option>
             </select>

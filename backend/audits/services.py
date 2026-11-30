@@ -32,7 +32,8 @@ def record_audit_event(
         target_label = target_label or str(target)
 
     request_meta = getattr(request, 'META', {}) if request is not None else {}
-    ip_address = request_meta.get('REMOTE_ADDR') or None
+    # Successful login events remain in the audit trail, but their client IP is not stored.
+    ip_address = None if action == AuditEvent.Action.AUTH_LOGIN else (request_meta.get('REMOTE_ADDR') or None)
     if ip_address:
         try:
             validate_ipv46_address(ip_address)

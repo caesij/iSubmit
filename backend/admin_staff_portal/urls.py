@@ -10,10 +10,10 @@ urlpatterns = [
     path('search/suggestions/', global_search_suggestions, name='global_search_suggestions'),
     
     # Dashboard URLs
-    path('admin-dashboard/', views.admin_dashboard_view, name='admin_dashboard'),
-    path('admin-dashboard/data/', views.admin_dashboard_data_view, name='admin_dashboard_data'),
-    path('staff-dashboard/', views.staff_dashboard_view, name='staff_dashboard'),
-    path('staff-dashboard/data/', views.staff_dashboard_data_view, name='staff_dashboard_data'),
+    path('management-dashboard/', views.management_dashboard_view, name='management_dashboard'),
+    path('management-dashboard/data/', views.management_dashboard_data_view, name='management_dashboard_data'),
+    path('reviewer-dashboard/', views.reviewer_dashboard_view, name='reviewer_dashboard'),
+    path('reviewer-dashboard/data/', views.reviewer_dashboard_data_view, name='reviewer_dashboard_data'),
     path('compliance-report/', views.compliance_report_view, name='compliance_report'),
     
     # Document Repo URLs

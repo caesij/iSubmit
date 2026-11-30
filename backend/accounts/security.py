@@ -16,18 +16,22 @@ from notifications.services import notify_user
 
 
 DEVICE_COOKIE_NAME = 'isubmit_trusted_devices'
-DEVICE_COOKIE_MAX_AGE = 30 * 24 * 60 * 60
 TRUST_PERIOD = timedelta(days=30)
+DEVICE_COOKIE_MAX_AGE = int(TRUST_PERIOD.total_seconds())
 
-now = timezone.now()
 
 def get_login_activity(user, current_session_key):
+    now = timezone.now()
     active_session_keys = set(
         Session.objects.filter(expire_date__gt=now)
         .values_list('session_key', flat=True)
     )
     
-    SecurityLoginRecord.objects.filter(user=user).exclude(session_key__in=active_session_keys).delete()
+    SecurityLoginRecord.objects.filter(user=user, expires_at__lte=now).delete()
+    SecurityLoginRecord.objects.filter(
+        user=user,
+        session_key__isnull=False,
+    ).exclude(session_key__in=active_session_keys).delete()
     
     records = SecurityLoginRecord.objects.filter(
         user=user,
@@ -63,13 +67,18 @@ def revoke_login_record(user, record_id, current_session_key):
 
 
 def revoke_current_login(user, current_session_key):
-    record_id = SecurityLoginRecord.objects.filter(
+    if not current_session_key:
+        return
+
+    # A normal sign-out ends the session but keeps the browser trusted until
+    # its 30-day device-trust period expires.
+    SecurityLoginRecord.objects.filter(
         user=user,
-        session_key=current_session_key
-    ).values_list('id', flat=True).first()
-    
-    if record_id:
-        revoke_login_record(user, record_id, current_session_key)
+        session_key=current_session_key,
+    ).update(
+        session_key=None,
+        last_seen=timezone.now(),
+    )
 
 
 def revoke_other_logins(user, current_session_key):
@@ -93,6 +102,7 @@ def revoke_other_logins(user, current_session_key):
 
 
 def assess_login_security(request, user):
+    now = timezone.now()
     user_agent = (request.META.get('HTTP_USER_AGENT') or 'Unknown browser/device')[:255]
     session_key = request.session.session_key
     device_token = request.COOKIES.get(DEVICE_COOKIE_NAME)
@@ -105,18 +115,26 @@ def assess_login_security(request, user):
     expires_at = now + TRUST_PERIOD
 
     with transaction.atomic():
-        record, created = SecurityLoginRecord.objects.get_or_create(
+        # Device trust is based on the persistent browser token, not the
+        # session key, because Django creates a new session at every login.
+        is_trusted_device = SecurityLoginRecord.objects.filter(
+            user=user,
+            device_token_hash=device_token_hash,
+            expires_at__gt=now,
+        ).exists()
+
+        record, _created = SecurityLoginRecord.objects.get_or_create(
             user=user,
             device_token_hash=device_token_hash,
             session_key=session_key,
             defaults={
                 'user_agent': user_agent,
                 'last_seen': now,
-                'expires_at': expires_at
-            }
+                'expires_at': expires_at,
+            },
         )
 
-        should_alert = created or record.expires_at <= now
+        should_alert = not is_trusted_device
 
         record.user_agent = user_agent
         record.last_seen = now
@@ -125,7 +143,7 @@ def assess_login_security(request, user):
 
         SecurityLoginRecord.objects.filter(
             user=user,
-            expires_at__lte=now
+            expires_at__lte=now,
         ).exclude(pk=record.pk).delete()
 
     transaction.on_commit(

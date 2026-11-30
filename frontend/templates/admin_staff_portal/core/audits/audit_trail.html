@@ -43,11 +43,14 @@
             <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
         </div>
 
-        <form method="get" class="audit-filter-form">
-            <label class="audit-search-field">
-                <span>Search</span>
-                <input type="search" name="q" value="{{ search_query }}" placeholder="Search audit records...">
-            </label>
+        <form method="get" class="audit-filter-form audit-trail-filter-form">
+            <div class="audit-search-group">
+                <label class="audit-search-field">
+                    <span>Search</span>
+                    <input type="search" name="q" value="{{ search_query }}" placeholder="Search audit records...">
+                </label>
+                <button type="submit" class="audit-button primary audit-search-submit">Search</button>
+            </div>
             <label>
                 <span>Action</span>
                 <select name="action">
@@ -66,7 +69,6 @@
                 <input type="date" name="to" value="{{ date_to }}">
             </label>
             <div class="audit-filter-actions">
-                <button type="submit" class="audit-button primary">Apply filters</button>
                 <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary">Clear</a>
             </div>
         </form>
@@ -96,11 +98,11 @@
                                 {% if event.actor and event.actor.email %}<span class="audit-secondary-text">{{ event.actor.email }}</span>{% endif %}
                             </td>
                             <td>
-                                <strong class="audit-primary-text">{{ event.target_label|default:'—' }}</strong>
+                                <strong class="audit-primary-text">{{ event.display_target_label|default:'—' }}</strong>
                                 {% if event.target_type %}<span class="audit-secondary-text">{{ event.target_type }}</span>{% endif %}
                             </td>
-                            <td class="audit-description-cell">{{ event.description }}</td>
-                            <td>{{ event.ip_address|default:'—' }}</td>
+                            <td class="audit-description-cell">{{ event.display_description }}</td>
+                            <td>{{ event.masked_ip_address|default:'—' }}</td>
                         </tr>
                     {% empty %}
                         <tr>
@@ -117,7 +119,7 @@
             </table>
         </div>
 
-
+        {% include 'admin_staff_portal/core/audits/_pagination.html' %}
     </section>
 </section>
 {% endblock %}

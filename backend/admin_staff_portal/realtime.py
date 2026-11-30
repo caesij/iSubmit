@@ -16,15 +16,15 @@ def refresh_submission_pages(data=None):
     )
 
 
-def refresh_admin_dashboard():
+def refresh_management_dashboard():
     channel_layer = get_channel_layer()
     
     try:
         async_to_sync(channel_layer.group_send)(
-            'admin_dashboard',
+            'management_dashboard',
             {
                 'type': 'realtime_event',
-                'event': 'admin-dashboard.update',
+                'event': 'management-dashboard.update',
                 'data': {},
             },
         )
@@ -32,15 +32,15 @@ def refresh_admin_dashboard():
         print('ADMIN DASHBOARD REALTIME ERROR', repr(e))
 
 
-def refresh_staff_dashboard():
+def refresh_reviewer_dashboard():
     channel_layer = get_channel_layer()
 
     try:
         async_to_sync(channel_layer.group_send)(
-            'staff_dashboard',
+            'reviewer_dashboard',
             {
                 'type': 'realtime_event',
-                'event': 'staff-dashboard.update',
+                'event': 'reviewer-dashboard.update',
                 'data': {},
             },
         )
@@ -53,8 +53,8 @@ def refresh_document_surfaces(faculty_ids):
     data = {'faculty_ids': faculty_ids}
 
     refresh_submission_pages(data)
-    refresh_admin_dashboard()
-    refresh_staff_dashboard()
+    refresh_management_dashboard()
+    refresh_reviewer_dashboard()
 
     for faculty_id in faculty_ids:
         send_to_group(f'user_{faculty_id}', 'documents.update', data)

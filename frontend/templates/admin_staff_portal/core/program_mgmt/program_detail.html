@@ -24,7 +24,7 @@
             <div><h3 id="sections-heading">Program Sections <span class="detail-count">{{ sections|length }}</span></h3><p>Manage the numbered sections available for each academic year.</p></div>
             <form method="get" class="detail-filter">
                 <label for="academic-year-filter">Academic year</label>
-                <select name="academic_year" id="academic-year-filter" onchange="this.form.submit()">{% for year in academic_years %}<option value="{{ year }}" {% if year == selected_academic_year %}selected{% endif %}>A.Y. {{ year }}</option>{% endfor %}</select>
+                <select name="academic_year" id="academic-year-filter">{% for year in academic_years %}<option value="{{ year }}" {% if year == selected_academic_year %}selected{% endif %}>A.Y. {{ year }}</option>{% endfor %}</select>
                 <noscript><button type="submit" class="detail-secondary">Apply</button></noscript>
             </form>
         </header>

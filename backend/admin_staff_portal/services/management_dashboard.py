@@ -11,7 +11,7 @@ from admin_staff_portal.services.department_compliance import get_compliance_by_
 Status = DocumentSubmission.SubmissionStatus
 
 
-def get_admin_dashboard_data():
+def get_management_dashboard_data():
     faculty = get_target_faculty_queryset()
     faculty_count = faculty.count()
 

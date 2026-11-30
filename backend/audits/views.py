@@ -5,6 +5,8 @@ from axes.utils import reset as axes_reset
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
+from django.core.paginator import Paginator
+from django.core.exceptions import PermissionDenied
 from django.db.models import BooleanField, Case, Count, Q, Sum, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -12,7 +14,8 @@ from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_GET, require_POST
 
 from accounts.decorators import access_required
-from audits.models import AuditEvent
+from audits.models import AuditEvent, FailedLoginAttempt
+from audits.privacy import mask_ip_address
 from audits.services import record_audit_event
 
 User = get_user_model()
@@ -76,7 +79,23 @@ def audit_trail_view(request):
     if end:
         events = events.filter(created_at__lte=end)
 
-    matching_records = events.count()
+    events = events.order_by('-created_at', '-pk')
+    paginator = Paginator(events, 15)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    for event in page_obj.object_list:
+        event.masked_ip_address = mask_ip_address(event.ip_address)
+        event.display_target_label = event.target_label or '—'
+        event.display_description = event.description
+        if event.action == AuditEvent.Action.ACCESS_ATTEMPT_RESET:
+            metadata = event.metadata or {}
+            username = metadata.get('attempt_username') or ''
+            if ' · ' in event.display_target_label:
+                event.display_target_label = username or event.display_target_label.split(' · ', 1)[0]
+            if not username and ' for ' in event.display_description:
+                event.display_description = 'Cleared failed sign-in attempts for an unknown account.'
+    matching_records = paginator.count
+    pagination_query = request.GET.copy()
+    pagination_query.pop('page', None)
     statistics = {
         'matching_records': matching_records,
         'events_today': events_today,
@@ -85,7 +104,9 @@ def audit_trail_view(request):
 
     return render(request, f'{TEMPLATE_DIR}/audit_trail.html', {
         'page_title': 'Audit Trail',
-        'events': events,
+        'events': page_obj.object_list,
+        'page_obj': page_obj,
+        'pagination_query': pagination_query.urlencode(),
         'matching_records': matching_records,
         'statistics': statistics,
         'search_query': query,
@@ -116,6 +137,10 @@ def _get_access_attempt_queryset():
 @access_required('access_audit_trail')
 @require_GET
 def access_attempts_view(request):
+    # The full-IP view is intentionally restricted to Admin-role users and superusers.
+    if not request.user.is_admin:
+        raise PermissionDenied('Only authorized administrators may view full IP addresses.')
+
     all_attempts = _get_access_attempt_queryset()
     statistics = all_attempts.aggregate(
         total_records=Count('pk'),
@@ -143,11 +168,35 @@ def access_attempts_view(request):
         state = ''
 
     attempts = attempts.order_by('-attempt_time', '-pk')
-    matching_records = attempts.count()
+    paginator = Paginator(attempts, 10)
+    page_obj = paginator.get_page(request.GET.get('page'))
+    matching_records = paginator.count
+    pagination_query = request.GET.copy()
+    pagination_query.pop('page', None)
+
+    history = FailedLoginAttempt.objects.all()
+    if query:
+        history = history.filter(
+            Q(username__icontains=query)
+            | Q(ip_address__icontains=query)
+            | Q(user_agent__icontains=query)
+            | Q(path_info__icontains=query)
+        )
+    history = history.order_by('-created_at', '-pk')
+    history_paginator = Paginator(history, 10)
+    history_page_obj = history_paginator.get_page(request.GET.get('history_page'))
+    history_pagination_query = request.GET.copy()
+    history_pagination_query.pop('history_page', None)
 
     return render(request, f'{TEMPLATE_DIR}/access_attempts.html', {
         'page_title': 'Access Attempts',
-        'attempts': attempts,
+        'attempts': page_obj.object_list,
+        'page_obj': page_obj,
+        'pagination_query': pagination_query.urlencode(),
+        'history_attempts': history_page_obj.object_list,
+        'history_page_obj': history_page_obj,
+        'history_pagination_query': history_pagination_query.urlencode(),
+        'ip_retention_days': settings.SECURITY_IP_RETENTION_DAYS,
         'matching_records': matching_records,
         'statistics': statistics,
         'search_query': query,
@@ -160,6 +209,9 @@ def access_attempts_view(request):
 @access_required('access_audit_trail')
 @require_POST
 def reset_access_attempt_view(request, attempt_id):
+    if not request.user.is_admin:
+        raise PermissionDenied('Only authorized administrators may clear access attempts.')
+
     attempt = get_object_or_404(AccessAttempt, pk=attempt_id)
     username = (attempt.username or '').strip()
     ip_address = attempt.ip_address
@@ -185,13 +237,13 @@ def reset_access_attempt_view(request, attempt_id):
 
     record_audit_event(
         action=AuditEvent.Action.ACCESS_ATTEMPT_RESET,
-        description=f'Cleared failed sign-in attempts for {username or ip_address or "an unknown client"}.',
+        description=f'Cleared failed sign-in attempts for {username or "an unknown account"}.',
         request=request,
         target_type='axes.accessattempt',
         target_id=attempt_id_value,
-        target_label=f'{username or "Unknown account"} · {ip_address or "No IP recorded"}',
-        metadata={'attempt_username': username, 'attempt_ip_address': ip_address or ''},
+        target_label=username or 'Unknown account',
+        metadata={'attempt_username': username},
     )
 
-    messages.success(request, 'The selected access-attempt record and matching account lockout were cleared.')
+    messages.success(request, 'The Axes lockout record was cleared. Historical failed-login evidence remains available until its retention period expires.')
     return redirect('audits:access_attempts')

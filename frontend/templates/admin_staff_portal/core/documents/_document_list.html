@@ -21,21 +21,21 @@
             </div>
             <div class="select-wrap">
                 <label for="semester">Semester</label>
-                <select id="semester" name="semester" onchange="this.form.submit()">
+                <select id="semester" name="semester">
                     <option value="">All Semesters</option>
                     {% for value, label in semesters %}<option value="{{ value }}" {% if selected_semester == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
                 </select>
             </div>
             <div class="select-wrap">
                 <label for="academic-year">Academic Year</label>
-                <select id="academic-year" name="academic_year" onchange="this.form.submit()">
+                <select id="academic-year" name="academic_year">
                     <option value="">All Years</option>
                     {% for year in academic_years %}<option value="{{ year|cut:'A.Y. ' }}" {% if selected_academic_year == year|cut:'A.Y. ' %}selected{% endif %}>{{ year|cut:'A.Y. ' }}</option>{% endfor %}
                 </select>
             </div>
             <div class="select-wrap">
                 <label for="faculty-type">Faculty Type</label>
-                <select id="faculty-type" name="faculty_type" onchange="this.form.submit()">
+                <select id="faculty-type" name="faculty_type">
                     <option value="">All Types</option>
                     {% for value, label in faculty_type_choices %}<option value="{{ value }}" {% if selected_faculty_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
                 </select>

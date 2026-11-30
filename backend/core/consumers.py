@@ -8,8 +8,8 @@ logger = logging.getLogger(__name__)
 
 REALTIME_GROUP_PERMISSIONS = {
     'faculty_submission_bins': 'accounts.access_faculty_submission_bin',
-    'admin_dashboard': 'accounts.access_admin_dashboard',
-    'staff_dashboard': 'accounts.access_staff_dashboard',
+    'management_dashboard': 'accounts.access_admin_dashboard',
+    'reviewer_dashboard': 'accounts.access_staff_dashboard',
     'admin_staff_submissions': 'accounts.access_faculty_submissions',
 }
 
@@ -18,14 +18,14 @@ REALTIME_GROUP_PERMISSIONS = {
 def get_realtime_groups(user):
     if user.is_superuser:
         selected_dashboard = (
-            'staff_dashboard'
+            'reviewer_dashboard'
             if user.preferred_dashboard == 'REVIEWER'
-            else 'admin_dashboard'
+            else 'management_dashboard'
         )
         return tuple(
             group_name
             for group_name in REALTIME_GROUP_PERMISSIONS
-            if group_name not in ('admin_dashboard', 'staff_dashboard')
+            if group_name not in ('management_dashboard', 'reviewer_dashboard')
             or group_name == selected_dashboard
         )
 

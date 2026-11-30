@@ -27,62 +27,71 @@
                 <div class="faculty-role">{{ faculty_member.get_faculty_type_display }}</div>
             </div>
         </div>
+    </div>
 
-        <div class="filter-card">
-            <form method="GET" action="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="filter-form">
-                <div class="filter-inputs">
-                    <div class="select-wrap">
-                        <label>Status</label>
-                        <select name="status" onchange="this.form.submit()">
-                            <option value="">All Status</option>
-                            {% for value, label in status_choices %}
-                                <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-
-                    <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="btn-clear">
-                        <img src="{% static 'images/Clear Filters.svg' %}" alt="">
-                        Clear Filters
-                    </a>
+    <div class="faculty-submission-toolbar">
+        <form method="GET" action="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="filter-card filter-form">
+            <div class="filter-inputs">
+                <div class="select-wrap">
+                    <label for="faculty-submission-category">Category</label>
+                    <select id="faculty-submission-category" name="applies_to">
+                        <option value="">All Categories</option>
+                        {% for value, label in applies_to_choices %}
+                            <option value="{{ value }}" {% if request.GET.applies_to == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
                 </div>
-            </form>
-        </div>
 
-        {% if can_approve_submissions %}
-            <div class="approve-all-wrap">
+                <div class="select-wrap">
+                    <label for="faculty-submission-status">Status</label>
+                    <select id="faculty-submission-status" name="status">
+                        <option value="">All Status</option>
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="btn-clear">
+                    <img src="{% static 'images/Clear Filters.svg' %}" alt="">
+                    Clear
+                </a>
+            </div>
+        </form>
+
+        <div class="approve-all-wrap">
+            {% if can_approve_submissions %}
                 <form
                     id="approval-form"
                     method="post"
                     action="{% url 'admin_staff_portal:approve_selected_submissions' faculty_member.id %}"
                 >
                     {% csrf_token %}
-
                     <button
                         id="approve-selected-button"
                         type="submit"
                         class="btn-approve-all"
                         disabled
                     >
-                        Approve{% if pending_approval_count %} ({{ pending_approval_count }}){% endif %}
+                        Approve ({{ pending_approval_count }})
                     </button>
                 </form>
-
                 <p class="approve-help">
                     Only reviewed documents marked "Pending Approval" can be approved.
                     Select the documents you want to approve.
                 </p>
-            </div>
-        {% else %}
-            <p class="approve-help" role="status">
-                You do not have permission to approve documents.
-            </p>
-        {% endif %}
+            {% else %}
+                <p class="approve-help" role="status">
+                    You do not have permission to approve documents.
+                </p>
+            {% endif %}
+        </div>
     </div>
 
     <!-- Table -->
     <div class="table-card faculty-submission-table-card">
-        <table class="admin-data-table data-table">
+        <div class="faculty-submission-table-scroll" role="region" aria-label="Faculty submission records" tabindex="0">
+            <table class="admin-data-table data-table">
             <thead>
                 <tr>
                     <th class="select-column">
@@ -179,7 +188,8 @@
                     </tr>
                 {% endfor %}
             </tbody>
-        </table>
+            </table>
+        </div>
     </div>
 
         {% if is_paginated or page_obj %}
@@ -187,13 +197,13 @@
             <span>Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} documents</span>
             <div class="pagination-controls">
                 {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn" aria-label="Previous page">&lsaquo;</a>
+                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.applies_to %}&applies_to={{ request.GET.applies_to }}{% endif %}" class="page-btn" aria-label="Previous page">&lsaquo;</a>
                 {% endif %}
                 {% for page_num in page_obj.paginator.page_range %}
-                    <a href="?page={{ page_num }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn {% if page_obj.number == page_num %}active{% endif %}">{{ page_num }}</a>
+                    <a href="?page={{ page_num }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.applies_to %}&applies_to={{ request.GET.applies_to }}{% endif %}" class="page-btn {% if page_obj.number == page_num %}active{% endif %}">{{ page_num }}</a>
                 {% endfor %}
                 {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn" aria-label="Next page">&rsaquo;</a>
+                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.applies_to %}&applies_to={{ request.GET.applies_to }}{% endif %}" class="page-btn" aria-label="Next page">&rsaquo;</a>
                 {% endif %}
             </div>
         </div>

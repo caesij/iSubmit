@@ -15,7 +15,7 @@ class DashboardSearchSelectionTests(SimpleTestCase):
 
         self.assertEqual(
             dashboard_url_for(user),
-            'admin_staff_portal:staff_dashboard',
+            'admin_staff_portal:reviewer_dashboard',
         )
 
     def test_regular_staff_global_search_keeps_existing_permission_selection(self):
@@ -27,7 +27,7 @@ class DashboardSearchSelectionTests(SimpleTestCase):
 
         self.assertEqual(
             dashboard_url_for(user),
-            'admin_staff_portal:staff_dashboard',
+            'admin_staff_portal:reviewer_dashboard',
         )
 
     def test_regular_admin_global_search_uses_selected_default_when_permitted(self):
@@ -43,5 +43,5 @@ class DashboardSearchSelectionTests(SimpleTestCase):
 
         self.assertEqual(
             dashboard_url_for(user),
-            'admin_staff_portal:staff_dashboard',
+            'admin_staff_portal:reviewer_dashboard',
         )

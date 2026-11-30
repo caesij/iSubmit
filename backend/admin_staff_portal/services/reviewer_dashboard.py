@@ -13,7 +13,7 @@ from admin_staff_portal.services.department_compliance import get_compliance_by_
 User = get_user_model()
 
 
-def get_staff_dashboard_data():
+def get_reviewer_dashboard_data():
     faculty_count = User.objects.filter(
         role__code=Role.Code.FACULTY,
         role__is_default=True,

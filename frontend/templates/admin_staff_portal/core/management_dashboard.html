@@ -1,16 +1,11 @@
 
 {% extends 'admin_staff_portal/base.html' %}
-{% block css_modules %}staff-dashboard-page{% endblock %}
-
+{% block css_modules %}management-dashboard{% endblock %}
 {% load static core_extras %}
 
-{% block title %}Reviewer Dashboard - iSubmit{% endblock %}
-
-{% block heading %}Reviewer Dashboard{% endblock %}
-
-{% block subtitle %}
-Overview of system activities and updates
-{% endblock %}
+{% block title %}Management Dashboard - iSubmit{% endblock %}
+{% block heading %}Management Dashboard{% endblock %}
+{% block subtitle %}Overview of system activities and updates{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -45,16 +40,14 @@ Overview of system activities and updates
 {% endblock %}
 
 {% block content %}
-
 <div class="dashboard-page">
 
     <!-- Welcome card -->
     <div class="welcome-card">
         <div class="welcome-label">Welcome,</div>
-
         <h2>{{ request.user.get_full_name }}</h2>
         <p>{{ request.user.role.group.name }}</p>
-        
+
         {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
             <div class="dashboard-actions">
                 <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
@@ -66,158 +59,112 @@ Overview of system activities and updates
 
     <!-- Stat cards -->
     <div class="stats-grid">
-
         <div class="stat-card faculty-card">
             <div class="stat-icon">
-                <img
-                    src="{% static 'images/Icon - Total Faculty Member.svg' %}"
-                    alt="Total faculty members"
-                >
+                <img src="{% static 'images/Icon - Total Faculty Member.svg' %}" alt="Total faculty members">
             </div>
             <div class="stat-content">
-                <span class="stat-number" id="stat-faculty">
-                    {{ faculty_count }}
-                </span>
-                <span class="stat-label">
-                    Total Faculty Members
-                </span>
+                <span class="stat-number" id="stat-faculty">{{ faculty_count }}</span>
+                <span class="stat-label">Total Faculty Members</span>
             </div>
         </div>
 
-        <div class="stat-card completed-card">
+        <div class="stat-card approved-card">
             <div class="stat-icon">
-                <img
-                    src="{% static 'images/Icon - Approved Documents.svg' %}"
-                    alt="Completed reviews"
-                >
+                <img src="{% static 'images/Icon - Approved Documents.svg' %}" alt="Approved documents">
             </div>
             <div class="stat-content">
-                <span class="stat-number" id="stat-completed-reviews">
-                    {{ completed_reviews_count }}
-                </span>
-                <span class="stat-label">
-                    Completed Reviews
-                </span>
+                <span class="stat-number" id="stat-approved">{{ approved_count }}</span>
+                <span class="stat-label">Approved Documents</span>
             </div>
         </div>
 
         <div class="stat-card submitted-card">
             <div class="stat-icon">
-                <img
-                    src="{% static 'images/Icon Submitted Documents.svg' %}"
-                    alt="Submitted documents"
-                >
+                <img src="{% static 'images/Icon Submitted Documents.svg' %}" alt="Submitted documents">
             </div>
             <div class="stat-content">
-                <span class="stat-number" id="stat-submitted">
-                    {{ submitted_count }}
-                </span>
-                <span class="stat-label">
-                    Submitted Documents
-                </span>
+                <span class="stat-number" id="stat-submitted">{{ submitted_count }}</span>
+                <span class="stat-label">Submitted Documents</span>
             </div>
         </div>
 
-        <div class="stat-card review-card">
+        <div class="stat-card pending-approval-card">
             <div class="stat-icon">
-                <img
-                    src="{% static 'images/Icon - Pending Review.svg' %}"
-                    alt="Under review"
-                >
+                <img src="{% static 'images/Icon - Pending Review.svg' %}" alt="Documents pending approval">
             </div>
             <div class="stat-content">
-                <span class="stat-number" id="stat-under-review">
-                    {{ under_review_count }}
-                </span>
-                <span class="stat-label">
-                    Under Review
-                </span>
+                <span class="stat-number" id="stat-pending-approval">{{ pending_approval_count }}</span>
+                <span class="stat-label">Pending Approval</span>
             </div>
         </div>
 
-        <div class="stat-card returned-card">
+        <div class="stat-card requirements-card">
             <div class="stat-icon">
-                <img
-                    src="{% static 'images/Icon - Pending Review.svg' %}"
-                    alt="Returned for revision"
-                >
+                <img src="{% static 'images/Icon - Pending Review.svg' %}" alt="Active requirements">
             </div>
             <div class="stat-content">
-                <span class="stat-number" id="stat-returned">
-                    {{ returned_count }}
-                </span>
-                <span class="stat-label">
-                    Returned for Revision
-                </span>
+                <span class="stat-number" id="stat-requirements">{{ active_requirement_count }}</span>
+                <span class="stat-label">Active Requirements</span>
             </div>
         </div>
-
     </div>
 
     <!-- Dashboard grid -->
     <div class="dashboard-grid">
 
-        <!-- Review progress -->
+        <!-- Compliance overview -->
         <div class="dashboard-card compliance-card">
-
             <div class="card-header">
-                <h2>Initial Review Progress</h2>
+                <h2>Compliance Overview</h2>
             </div>
 
             <div class="compliance-content">
-
-                <div
-                    class="compliance-circle"
-                    style="
-                        --reviewed: {{ review_progress }}%;
-                        --pending: {{ pending_review_progress }}%;
-                    "
-                >
-                    <span id="compliance-value">
-                        {{ review_progress }}%
-                    </span>
+                <div class="compliance-circle">
+                    <span id="compliance-value">{{ fully_compliant_percentage }}%</span>
                 </div>
 
                 <div class="compliance-legend">
-
-                    <div class="legend-item">
+                    <div>
                         <span class="legend-dot complete"></span>
-
                         <div>
-                            <div>Reviewed</div>
-                            <small id="reviewed-details">
-                                {{ review_progress }}% ({{ completed_reviews_count }})
+                            Fully Compliant
+                            <small id="fully-compliant-details">
+                                {{ fully_compliant_percentage }}% ({{ fully_compliant_count }})
                             </small>
                         </div>
                     </div>
 
-                    <div class="legend-item">
+                    <div>
                         <span class="legend-dot progress"></span>
-
                         <div>
-                            <div>Pending Review</div>
-                            <small id="pending-details">
-                                {{ pending_review_progress }}% ({{ pending_review_count }})
+                            In Progress
+                            <small id="in-progress-details">
+                                {{ in_progress_percentage }}% ({{ in_progress_count }})
                             </small>
                         </div>
                     </div>
 
+                    <div>
+                        <span class="legend-dot pending"></span>
+                        <div>
+                            Not Submitted
+                            <small id="not-submitted-details">
+                                {{ not_submitted_percentage }}% ({{ not_submitted_count }})
+                            </small>
+                        </div>
+                    </div>
                 </div>
-
             </div>
         </div>
 
         <!-- Submission trends -->
         <div class="dashboard-card trends-card">
-
             <div class="card-header">
                 <h2>Submission Trends</h2>
             </div>
 
-            <div
-                class="trend-chart"
-                id="submission-trend-chart"
-            >
+            <div class="trend-chart" id="submission-trend-chart">
                 <div class="chart-grid">
                     <span></span>
                     <span></span>
@@ -225,22 +172,14 @@ Overview of system activities and updates
                     <span></span>
                 </div>
 
-                <svg
-                    id="trend-line"
-                    viewBox="0 0 500 200"
-                    preserveAspectRatio="none"
-                ></svg>
+                <svg id="trend-line" viewBox="0 0 500 200" preserveAspectRatio="none"></svg>
 
-                <div
-                    class="chart-labels"
-                    id="trend-labels"
-                >
+                <div class="chart-labels" id="trend-labels">
                     {% for trend in submission_trends %}
                         <span>{{ trend.month }}</span>
                     {% endfor %}
                 </div>
             </div>
-
         </div>
 
         <!-- Compliance by department -->
@@ -262,7 +201,6 @@ Overview of system activities and updates
 
     <!-- Documents Overview -->
     <div class="dashboard-card pending-card">
-
         <div class="card-header">
             <div>
                 <h2>Documents Overview</h2>
@@ -285,7 +223,6 @@ Overview of system activities and updates
         </div>
 
         <div class="table-container">
-
             <table class="admin-data-table">
                 <thead>
                     <tr>
@@ -298,13 +235,9 @@ Overview of system activities and updates
                 </thead>
 
                 <tbody id="documents-overview-body">
-
                     {% for submission in documents_overview %}
-
                         <tr data-status="{{ submission.status }}">
-                            <td>
-                                {{ submission.faculty.get_full_name }}
-                            </td>
+                            <td>{{ submission.faculty.get_full_name }}</td>
 
                             <td>
                                 <span class="faculty-type-badge">
@@ -312,10 +245,7 @@ Overview of system activities and updates
                                 </span>
                             </td>
 
-                            <td>
-                                {{ submission.requirement.requirement_title }}
-                                {% include 'shared/_late_badge.html' with submission=submission %}
-                            </td>
+                            <td>{{ submission.requirement.requirement_title }} {% include 'shared/_late_badge.html' with submission=submission %}</td>
 
                             <td>
                                 {{ submission.submitted_at|display_date:request.user }}
@@ -331,20 +261,13 @@ Overview of system activities and updates
                                 </a>
                             </td>
                         </tr>
-
                     {% empty %}
-
                         <tr>
-                            <td colspan="5" class="empty-row">
-                                No documents found.
-                            </td>
+                            <td colspan="5" class="empty-row">No documents found.</td>
                         </tr>
-
                     {% endfor %}
-
                 </tbody>
             </table>
-
         </div>
     </div>
 
@@ -371,10 +294,10 @@ Overview of system activities and updates
 
     let selectedDocumentsStatus = "";
 
-    async function refreshStaffDashboard() {
+    async function refreshAdminDashboard() {
         try {
             const response = await fetch(
-                "{% url 'admin_staff_portal:staff_dashboard_data' %}",
+                "{% url 'admin_staff_portal:management_dashboard_data' %}",
                 {
                     method: "GET",
                     credentials: "same-origin",
@@ -384,33 +307,28 @@ Overview of system activities and updates
                 }
             );
 
-            if (!response.ok) {
-                return;
-            }
+            if (!response.ok) return;
 
             const data = await response.json();
 
             updateStats(data);
-            updateReviewProgress(data);
-            updateSubmissionTrends(data);
+            updateCompliance(data);
             updateDocumentsOverview(data);
+            updateSubmissionTrends(data);
             updateDepartmentComplianceChart(data);
 
         } catch (error) {
-            console.error(
-                "Staff dashboard update failed:",
-                error
-            );
+            console.error("Admin dashboard update failed:", error);
         }
     }
 
     function updateStats(data) {
         const stats = {
             "stat-faculty": data.faculty_count,
-            "stat-completed-reviews": data.completed_reviews_count,
+            "stat-approved": data.approved_count,
             "stat-submitted": data.submitted_count,
-            "stat-under-review": data.under_review_count,
-            "stat-returned": data.returned_count
+            "stat-pending-approval": data.pending_approval_count,
+            "stat-requirements": data.active_requirement_count
         };
 
         Object.entries(stats).forEach(([id, value]) => {
@@ -422,70 +340,64 @@ Overview of system activities and updates
         });
     }
 
-    function updateReviewProgress(data) {
+    function updateCompliance(data) {
         const value = document.getElementById("compliance-value");
-
         const circle = document.querySelector(".compliance-circle");
 
-        const reviewedDetails = document.getElementById("reviewed-details");
+        const fullyCompliantDetails = document.getElementById("fully-compliant-details");
+        const inProgressDetails = document.getElementById("in-progress-details");
+        const notSubmittedDetails = document.getElementById("not-submitted-details");
 
-        const pendingDetails = document.getElementById("pending-details");
+        const fullyCompliantPercentage =
+            Math.max(0, Math.min(100, Number(data.fully_compliant_percentage) || 0));
 
-        const reviewedPercentage = Math.max(
-            0,
-            Math.min(
-                100,
-                Number(data.review_progress) || 0
-            )
-        );
+        const inProgressPercentage =
+            Math.max(0, Math.min(100, Number(data.in_progress_percentage) || 0));
 
-        const pendingPercentage = Math.max(
-            0,
-            Math.min(
-                100,
-                Number(data.pending_review_progress) || 0
-            )
-        );
+        const notSubmittedPercentage =
+            Math.max(0, Math.min(100, Number(data.not_submitted_percentage) || 0));
 
-        const completedCount =
-            Number(data.completed_reviews_count) || 0;
-
-        const pendingCount =
-            Number(data.pending_review_count) || 0;
+        const fullyCompliantCount = Number(data.fully_compliant_count) || 0;
+        const inProgressCount = Number(data.in_progress_count) || 0;
+        const notSubmittedCount = Number(data.not_submitted_count) || 0;
 
         if (value) {
-            value.textContent = `${reviewedPercentage}%`;
+            value.textContent = `${fullyCompliantPercentage}%`;
         }
 
         if (circle) {
-            circle.style.setProperty(
-                "--reviewed",
-                `${reviewedPercentage}%`
-            );
+            const firstEnd = fullyCompliantPercentage;
+            const secondEnd = fullyCompliantPercentage + inProgressPercentage;
 
-            circle.style.setProperty(
-                "--pending",
-                `${pendingPercentage}%`
-            );
+            circle.style.background = `
+                conic-gradient(
+                    #991b1b 0% ${firstEnd}%,
+                    #e6e600 ${firstEnd}% ${secondEnd}%,
+                    #bdbdbd ${secondEnd}% 100%
+                )
+            `;
         }
 
-        if (reviewedDetails) {
-            reviewedDetails.textContent =
-                `${reviewedPercentage}% (${completedCount})`;
+        if (fullyCompliantDetails) {
+            fullyCompliantDetails.textContent =
+                `${fullyCompliantPercentage}% (${fullyCompliantCount})`;
         }
 
-        if (pendingDetails) {
-            pendingDetails.textContent =
-                `${pendingPercentage}% (${pendingCount})`;
+        if (inProgressDetails) {
+            inProgressDetails.textContent =
+                `${inProgressPercentage}% (${inProgressCount})`;
+        }
+
+        if (notSubmittedDetails) {
+            notSubmittedDetails.textContent =
+                `${notSubmittedPercentage}% (${notSubmittedCount})`;
         }
     }
 
     function updateDocumentsOverview(data) {
         const body = document.getElementById("documents-overview-body");
 
-        if (!body) {
-            return;
-        }
+        if (!body) return;
 
         body.innerHTML = "";
 
@@ -532,28 +444,10 @@ Overview of system activities and updates
         applyDocumentsOverviewFilter();
     }
 
-    function applyDocumentsOverviewFilter() {
-        document.querySelectorAll(
-            "#documents-overview-body tr[data-status]"
-        ).forEach(row => {
-            const matchesStatus =
-                !selectedDocumentsStatus ||
-                row.dataset.status === selectedDocumentsStatus ||
-                (
-                    selectedDocumentsStatus === "SUBMITTED" &&
-                    row.dataset.status === "RESUBMITTED"
-                );
-
-            row.style.display = matchesStatus ? "" : "none";
-        });
-    }
-
     function updateSubmissionTrends(data) {
         const svg = document.getElementById("trend-line");
 
-        if (!svg || !data.submission_trends) {
-            return;
-        }
+        if (!svg || !data.submission_trends) return;
 
         svg.innerHTML = "";
 
@@ -561,9 +455,7 @@ Overview of system activities and updates
             item => Number(item.count) || 0
         );
 
-        if (!values.length) {
-            return;
-        }
+        if (!values.length) return;
 
         const width = 500;
         const height = 200;
@@ -577,12 +469,7 @@ Overview of system activities and updates
 
         const points = values.map((value, index) => {
             const x = padding + index * step;
-
-            const y =
-                height -
-                padding -
-                (value / max) *
-                (height - padding * 2);
+            const y = height - padding - (value / max) * (height - padding * 2);
 
             return `${x},${y}`;
         }).join(" ");
@@ -593,17 +480,11 @@ Overview of system activities and updates
         );
 
         polyline.setAttribute("points", points);
-
         svg.appendChild(polyline);
 
         values.forEach((value, index) => {
             const x = padding + index * step;
-
-            const y =
-                height -
-                padding -
-                (value / max) *
-                (height - padding * 2);
+            const y = height - padding - (value / max) * (height - padding * 2);
 
             const circle = document.createElementNS(
                 "http://www.w3.org/2000/svg",
@@ -618,24 +499,45 @@ Overview of system activities and updates
         });
     }
 
-    document.addEventListener(
-        "staff-dashboard-update",
-        refreshStaffDashboard
-    );
+    function applyDocumentsOverviewFilter() {
+        const rows = document.querySelectorAll(
+            "#documents-overview-body tr[data-status]"
+        );
+
+        rows.forEach(row => {
+            const status = row.dataset.status;
+
+            const matchesStatus =
+                !selectedDocumentsStatus ||
+                status === selectedDocumentsStatus ||
+                (
+                    selectedDocumentsStatus === "SUBMITTED" &&
+                    status === "RESUBMITTED"
+                );
+
+            row.style.display = matchesStatus ? "" : "none";
+        });
+    }
 
     document.querySelectorAll(".document-tab").forEach(tab => {
         tab.addEventListener("click", function () {
             selectedDocumentsStatus = this.dataset.status;
 
             document.querySelectorAll(".document-tab").forEach(item => {
-                item.classList.toggle("active", item === this);
+                item.classList.remove("active");
             });
+
+            this.classList.add("active");
 
             applyDocumentsOverviewFilter();
         });
     });
 
-    refreshStaffDashboard();
-</script>
+    document.addEventListener(
+        "management-dashboard-update",
+        refreshAdminDashboard
+    );
 
+    refreshAdminDashboard();
+</script>
 {% endblock %}

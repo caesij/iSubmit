@@ -4,8 +4,8 @@ from django.urls import reverse
 from core.date_formatting import format_display_date
 
 from admin_staff_portal.realtime import (
-    refresh_admin_dashboard,
-    refresh_staff_dashboard,
+    refresh_management_dashboard,
+    refresh_reviewer_dashboard,
     refresh_submission_pages,
 )
 from faculty_portal.realtime import (
@@ -63,8 +63,8 @@ def save_requirements(period, rows):
 
 def publish_updates(period=None, notice=None):
     try:
-        refresh_admin_dashboard()
-        refresh_staff_dashboard()
+        refresh_management_dashboard()
+        refresh_reviewer_dashboard()
         refresh_submission_pages()
         refresh_all_faculty_submission_bins()
     except Exception:

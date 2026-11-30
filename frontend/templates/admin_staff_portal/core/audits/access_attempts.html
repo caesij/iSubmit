@@ -57,7 +57,7 @@
                 </select>
             </label>
             <div class="audit-filter-actions">
-                <button type="submit" class="audit-button primary">Apply filters</button>
+                <button type="submit" class="audit-button primary audit-search-submit">Search</button>
                 <a href="{% url 'audits:access_attempts' %}" class="audit-button secondary">Clear</a>
             </div>
         </form>
@@ -123,7 +123,65 @@
             </table>
         </div>
 
+        {% include 'admin_staff_portal/core/audits/_pagination.html' %}
 
+        <div class="audit-card-heading failed-login-history-heading">
+            <div>
+                <h3>Failed login history</h3>
+                <p>Individual failed sign-in events retained for {{ ip_retention_days }} days for security investigation. Full IP addresses are visible only to authorized administrators.</p>
+            </div>
+            <span class="audit-result-count">{{ history_page_obj.paginator.count }} record{{ history_page_obj.paginator.count|pluralize }}</span>
+        </div>
+
+        <div class="audit-table-wrap" role="region" aria-label="Failed login history" tabindex="0">
+            <table class="admin-data-table audit-table access-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Date &amp; Time</th>
+                        <th scope="col">Email / Username</th>
+                        <th scope="col">IP Address</th>
+                        <th scope="col">Client Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for failed_attempt in history_attempts %}
+                        <tr>
+                            <td class="audit-date-cell">
+                                <strong>{{ failed_attempt.created_at|date:'d M Y' }}</strong>
+                                <span>{{ failed_attempt.created_at|date:'g:i:s A' }}</span>
+                            </td>
+                            <td><strong class="audit-primary-text">{{ failed_attempt.username|default:'Unknown email' }}</strong></td>
+                            <td>{{ failed_attempt.ip_address|default:'—' }}</td>
+                            <td class="audit-client-cell">
+                                <span>{{ failed_attempt.path_info|default:'Login endpoint' }}</span>
+                                <small title="{{ failed_attempt.user_agent }}">{{ failed_attempt.user_agent|default:'Browser details unavailable'|truncatechars:64 }}</small>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="4"><div class="audit-empty-state"><strong>No failed login history found</strong><p>New failed sign-in events will appear here.</p></div></td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if history_page_obj.paginator.num_pages > 1 %}
+            <nav class="pagination-footer audit-pagination" aria-label="Failed login history pagination">
+                <span class="pagination-info">Showing {{ history_page_obj.start_index }}–{{ history_page_obj.end_index }} of {{ history_page_obj.paginator.count }} records</span>
+                <div class="pagination-controls">
+                    {% if history_page_obj.has_previous %}
+                        <a class="page-btn" href="?{% if history_pagination_query %}{{ history_pagination_query }}&amp;{% endif %}history_page={{ history_page_obj.previous_page_number }}" aria-label="Previous history page">&lsaquo;</a>
+                    {% else %}
+                        <span class="page-btn page-btn-disabled" aria-disabled="true" aria-label="Previous history page">&lsaquo;</span>
+                    {% endif %}
+                    <span class="audit-page-current" aria-current="page">Page {{ history_page_obj.number }} of {{ history_page_obj.paginator.num_pages }}</span>
+                    {% if history_page_obj.has_next %}
+                        <a class="page-btn" href="?{% if history_pagination_query %}{{ history_pagination_query }}&amp;{% endif %}history_page={{ history_page_obj.next_page_number }}" aria-label="Next history page">&rsaquo;</a>
+                    {% else %}
+                        <span class="page-btn page-btn-disabled" aria-disabled="true" aria-label="Next history page">&rsaquo;</span>
+                    {% endif %}
+                </div>
+            </nav>
+        {% endif %}
     </section>
 </section>
 {% endblock %}

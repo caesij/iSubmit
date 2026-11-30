@@ -77,6 +77,50 @@ def get_allowed_notification_types(user):
     )
 
 
+def ensure_default_user_security_notification_preferences():
+    """Create the default unfamiliar-login preference for all existing users."""
+    existing_user_ids = NotificationPreference.objects.filter(
+        notification_type=NotificationType.NEW_LOGIN,
+    ).values('user_id')
+
+    return NotificationPreference.objects.bulk_create(
+        [
+            NotificationPreference(
+                user_id=user_id,
+                notification_type=NotificationType.NEW_LOGIN,
+                enabled=True,
+                email_enabled=True,
+                system_enabled=True,
+            )
+            for user_id in User.objects.exclude(pk__in=existing_user_ids)
+            .values_list('pk', flat=True)
+        ],
+        ignore_conflicts=True,
+    )
+
+
+def ensure_default_user_security_notification_preferences():
+    """Create the default unfamiliar-login preference for all existing users."""
+    existing_user_ids = NotificationPreference.objects.filter(
+        notification_type=NotificationType.NEW_LOGIN,
+    ).values('user_id')
+
+    return NotificationPreference.objects.bulk_create(
+        [
+            NotificationPreference(
+                user_id=user_id,
+                notification_type=NotificationType.NEW_LOGIN,
+                enabled=True,
+                email_enabled=True,
+                system_enabled=True,
+            )
+            for user_id in User.objects.exclude(pk__in=existing_user_ids)
+            .values_list('pk', flat=True)
+        ],
+        ignore_conflicts=True,
+    )
+
+
 def ensure_default_role_notification_settings():
     from role_management.models import Role
 

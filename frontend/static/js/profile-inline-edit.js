@@ -107,11 +107,14 @@
             picturePreview.src = previewUrl;
 
             const submitControls = Array.from(form.querySelectorAll('button'));
+            const uploadStatus = form.querySelector('[data-profile-upload-status]');
+            const payload = new FormData(form);
             submitControls.forEach((button) => { button.disabled = true; });
+            pictureInput.disabled = true;
             form.setAttribute('aria-busy', 'true');
+            if (uploadStatus) uploadStatus.textContent = 'Uploading profile picture…';
 
             try {
-                const payload = new FormData(form);
                 // Save only the selected photo. Unsaved name/email edits stay as drafts.
                 Object.entries(getInitialValues(form)).forEach(([name, value]) => payload.set(name, value));
 
@@ -154,7 +157,9 @@
                 picturePreview.src = previousSource;
                 pictureInput.value = '';
                 form.removeAttribute('aria-busy');
+                pictureInput.disabled = false;
                 submitControls.forEach((button) => { button.disabled = false; });
+                if (uploadStatus) uploadStatus.textContent = '';
                 window.showPortalMessage?.(
                     'Your profile picture could not be saved. Please try again.',
                     'error'

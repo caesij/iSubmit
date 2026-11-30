@@ -170,8 +170,11 @@ AXES_LOCKOUT_PARAMETERS = [['username', 'ip_address']]
 AXES_USERNAME_FORM_FIELD = 'username'
 AXES_LOCKOUT_CALLABLE = 'accounts.axes_handlers.lockout_response'
 AXES_RESET_ON_SUCCESS = True
-AXES_DISABLE_ACCESS_LOG = False
+AXES_DISABLE_ACCESS_LOG = True
 AXES_RESET_COOL_OFF_ON_FAILURE_DURING_LOCKOUT = False
+
+# IP addresses are retained only as long as they are useful for security investigations.
+SECURITY_IP_RETENTION_DAYS = max(1, int(os.getenv('SECURITY_IP_RETENTION_DAYS', '90')))
 
 
 # Email Transactional Provider
@@ -230,6 +233,11 @@ CELERY_BEAT_SCHEDULE = {
     'send-two-day-deadline-reminders-daily': {
         'task': 'notifications.send_two_day_deadline_reminders',
         'schedule': crontab(hour=8, minute=0),
+    },
+
+    'purge-expired-security-ip-data-daily': {
+        'task': 'audits.purge_expired_security_ip_data',
+        'schedule': crontab(hour=3, minute=30),
     },
 }
 

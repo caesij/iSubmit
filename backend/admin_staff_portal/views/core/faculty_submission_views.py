@@ -14,12 +14,12 @@ from django.urls import reverse
 from accounts.decorators import access_required
 from audits.models import AuditEvent
 from audits.services import record_audit_event
-from admin_staff_portal.realtime import refresh_admin_dashboard
-from admin_staff_portal.realtime import refresh_staff_dashboard
+from admin_staff_portal.realtime import refresh_management_dashboard
+from admin_staff_portal.realtime import refresh_reviewer_dashboard
 from admin_staff_portal.realtime import refresh_submission_pages
 from notifications.services import build_approval_email, notify_user
 from notifications.models import NotificationPreference
-from submissions.models import DocumentSubmission, DocumentRevision, active_q
+from submissions.models import DocumentSubmission, DocumentRevision, Requirement, active_q
 from role_management.models import Role
 from accounts.models import FacultyProfile
 from admin_staff_portal.helpers.submissions import get_active_submissions
@@ -137,10 +137,18 @@ def faculty_submission_bins_view(request, faculty_id):
         'slot__section'
     )
 
-    submission_status = request.GET.get('status')
+    submission_status = request.GET.get('status', '').strip()
+    applies_to = request.GET.get('applies_to', '').strip()
 
     if submission_status in DocumentSubmission.SubmissionStatus.values:
         submissions = submissions.filter(status=submission_status)
+    else:
+        submission_status = ''
+
+    if applies_to in Requirement.AppliesTo.values:
+        submissions = submissions.filter(requirement__applies_to=applies_to)
+    else:
+        applies_to = ''
 
     page_obj = Paginator(submissions, 7).get_page(request.GET.get('page'))
 
@@ -159,6 +167,7 @@ def faculty_submission_bins_view(request, faculty_id):
         'page_obj': page_obj,
         'is_paginated': page_obj.has_other_pages(),
         'status_choices': status.choices,
+        'applies_to_choices': Requirement.AppliesTo.choices,
         'can_approve_submissions': can_approve_submissions,
         'pending_approval_count': pending_approval_count,
     }
@@ -231,8 +240,8 @@ def mark_under_review_view(request, submission_id):
 
         transaction.on_commit(
             lambda: (
-                refresh_admin_dashboard(),
-                refresh_staff_dashboard(),
+                refresh_management_dashboard(),
+                refresh_reviewer_dashboard(),
                 refresh_submission_pages({'submission_id': str(submission.id)}),
                 refresh_faculty_dashboard(submission.faculty),
                 refresh_faculty_my_submissions(submission.faculty),
@@ -280,8 +289,8 @@ def mark_reviewed_view(request, submission_id):
 
         transaction.on_commit(
             lambda: (
-                refresh_admin_dashboard(),
-                refresh_staff_dashboard(),
+                refresh_management_dashboard(),
+                refresh_reviewer_dashboard(),
                 refresh_submission_pages({'submission_id': str(submission.id)}),
                 refresh_faculty_dashboard(submission.faculty),
                 refresh_faculty_my_submissions(submission.faculty),
@@ -349,8 +358,8 @@ def mark_needs_revision_view(request, submission_id):
 
         transaction.on_commit(
             lambda: (
-                refresh_admin_dashboard(),
-                refresh_staff_dashboard(),
+                refresh_management_dashboard(),
+                refresh_reviewer_dashboard(),
                 refresh_submission_pages({'submission_id': str(submission.id)}),
                 refresh_faculty_dashboard(submission.faculty),
                 refresh_faculty_submission_bin(submission.faculty),
@@ -451,8 +460,8 @@ def approve_selected_submissions_view(request, faculty_id):
             )
 
             def publish_approval_updates():
-                refresh_admin_dashboard()
-                refresh_staff_dashboard()
+                refresh_management_dashboard()
+                refresh_reviewer_dashboard()
                 refresh_submission_pages({'faculty_id': str(faculty_member.id)})
                 refresh_faculty_dashboard(faculty_member)
                 refresh_faculty_submission_bin(faculty_member)
