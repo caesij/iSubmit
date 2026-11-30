@@ -10,121 +10,48 @@
 {% block content %}
 
 
-<div class="fdv-wrap">
-  <a href="{% url 'faculty_portal:upload_files' %}" class="fdv-back">
+<div class="fdv-wrap file-view-page">
+  <a href="{% url 'faculty_portal:upload_files' %}" class="fdv-back file-view-back">
     <img src="{% static 'images/Back Arrow Left.svg' %}" alt="">
     Back
   </a>
 
-  <div class="fdv-crumbs">
+  <div class="fdv-crumbs file-view-crumbs">
     <span>Documents</span>
     <span class="sep">›</span>
     <span class="current">{{ uploaded_document.requirement.requirement_title }}</span>
   </div>
 
-  <div class="fdv-title-row">
+  <div class="fdv-title-row file-view-title">
     <h1>{{ uploaded_document.requirement.requirement_title }}</h1>
     <div class="uploaded-by">Uploaded by {{ uploaded_document.faculty.get_full_name }}</div>
   </div>
 
   {% if uploaded_document.draft_file %}
-    <div class="fdv-grid">
-      <div class="fdv-viewer">
-        <div class="fdv-viewer-header">
-          <span class="fdv-viewer-name">{{ uploaded_document.draft_file.name|file_basename }}</span>
-          <span class="fdv-viewer-date">
+    <div class="fdv-grid file-view-grid">
+      <div class="fdv-viewer file-view-viewer">
+        <div class="fdv-viewer-header file-view-toolbar">
+          <span class="fdv-viewer-name file-view-filename">{{ uploaded_document.draft_file.name|file_basename }}</span>
+          <span class="fdv-viewer-date file-view-date">
             Uploaded on {{ uploaded_document.draft_updated_at|display_date:request.user }}; {{ uploaded_document.draft_updated_at|display_time:request.user }}
           </span>
         </div>
-        <div class="fdv-viewer-body">
-          <div class="fdv-page-area"><iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe></div>
+        <div class="fdv-viewer-body file-view-body">
+          <div class="fdv-page-area file-view-preview"><iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe></div>
         </div>
       </div>
 
-      <aside class="fdv-panel">
-        <div class="fdv-card">
+      <aside class="fdv-panel file-view-panel">
+        <div class="fdv-card file-view-card">
           <h2>Document Details</h2>
-          <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">File Name</span><span class="value">{{ uploaded_document.draft_file.name|file_basename }}</span></div></div>
-          <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">Requirement</span><span class="value">{{ uploaded_document.requirement.requirement_title }}</span></div></div>
-          <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">For</span><span class="value">{{ uploaded_document.slot.label }}</span></div></div>
-          <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">File Size</span><span class="value">{{ uploaded_document.draft_file.size|filesizeformat }}</span></div></div>
-          <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">Uploaded on</span><span class="value">{{ uploaded_document.draft_updated_at|display_date:request.user }} {{ uploaded_document.draft_updated_at|display_time:request.user }}</span></div></div>
+          <div class="fdv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">File Name</span><span class="value">{{ uploaded_document.draft_file.name|file_basename }}</span></div></div>
+          <div class="fdv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Requirement</span><span class="value">{{ uploaded_document.requirement.requirement_title }}</span></div></div>
+          <div class="fdv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">For</span><span class="value">{{ uploaded_document.slot.label }}</span></div></div>
+          <div class="fdv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">File Size</span><span class="value">{{ uploaded_document.draft_file.size|filesizeformat }}</span></div></div>
+          <div class="fdv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Uploaded on</span><span class="value">{{ uploaded_document.draft_updated_at|display_date:request.user }} {{ uploaded_document.draft_updated_at|display_time:request.user }}</span></div></div>
         </div>
-        {% if metadata and metadata.requirement.validation_enabled %}
-          <div class="fdv-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
-            <h2>Validation</h2>
-            <div class="fdv-detail-row"><span class="dot"></span><div><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div></div>
-            {% for name, field in metadata.validation_result.fields.items %}
-              {% with state=field.state %}
-                  <div class="fdv-validation-row">
-                      <div>
-                          <span class="fdv-validation-field">
-                              {{ name|title }}
-                          </span>
 
-                          <span class="fdv-validation-result
-                              {% if state == 'found' %}
-                                  is-found
-                              {% elif state == 'uncertain' %}
-                                  is-uncertain
-                              {% elif state == 'ambiguous' %}
-                                  is-ambiguous
-                              {% elif field.required %}
-                                  is-missing
-                              {% else %}
-                                  is-optional
-                              {% endif %}">
-
-                              {% if state == 'found' %}
-                                  Found
-                              {% elif state == 'uncertain' %}
-                                  Needs Review
-                              {% elif state == 'ambiguous' %}
-                                  Ambiguous
-                              {% elif field.required %}
-                                  Missing
-                              {% else %}
-                                  Not provided (optional)
-                              {% endif %}
-                          </span>
-
-                          {% if field.best %}
-                              <span class="fdv-validation-value">
-                                  {{ field.best.text }}
-                              </span>
-                          {% endif %}
-                      </div>
-
-                      {% if field.best %}
-                          <span class="fdv-validation-confidence">
-                              Confidence {{ field.confidence|floatformat:2 }}
-                          </span>
-                      {% else %}
-                          <span class="fdv-validation-confidence">
-                              Confidence —
-                          </span>
-                      {% endif %}
-                  </div>
-
-                  {% if state == 'ambiguous' and field.candidates|length > 1 %}
-                      <div class="fdv-validation-candidates">
-                          <span>Possible values:</span>
-
-                          {% for candidate in field.candidates %}
-                              <span>
-                                  {{ candidate.text }}
-                                  ({{ candidate.confidence|floatformat:2 }})
-                              </span>
-                          {% endfor %}
-                      </div>
-                  {% endif %}
-              {% endwith %}
-          {% endfor %}
-            {% if metadata.validation_error %}
-              <div class="fdv-validation-message">{{ metadata.validation_error }}</div>
-            {% endif %}
-          </div>
-        {% endif %}
+        {% include 'shared/document_validation.html' %}
       </aside>
     </div>
   {% else %}

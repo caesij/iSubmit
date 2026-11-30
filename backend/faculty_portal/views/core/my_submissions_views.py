@@ -9,7 +9,7 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
 from admin_staff_portal.helpers.doc_repo_search import order_by_submitted_at, search_documents
-from submissions.models import DocumentSubmission
+from submissions.models import DocumentMetadata, DocumentSubmission
 from submissions.querysets import active_document_queryset
 
 TEMPLATE_DIR = 'faculty_portal/core/my_submissions'
@@ -108,6 +108,9 @@ def view_my_submitted_document(request, document_id):
     if request.GET.get('preview') == '1':
         return document_preview_response(request, submitted_document.document_file)
 
-    context = {'submitted_document': submitted_document}
+    context = {
+        'submitted_document': submitted_document,
+        'metadata': DocumentMetadata.objects.filter(submission=submitted_document).order_by('-version_number').first(),
+    }
     
     return render(request, f'{TEMPLATE_DIR}/view_my_submitted_document.html', context)

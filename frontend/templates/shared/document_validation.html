@@ -1,0 +1,26 @@
+{% load core_extras %}
+{% if metadata and metadata.requirement.validation_enabled %}
+<section class="file-view-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
+    <h2>Validation</h2>
+    <div class="file-view-detail"><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div>
+    {% for name, field in metadata.validation_result.fields.items %}
+        <div class="file-validation-row">
+            <span class="file-validation-label">{{ name|title }}</span>
+            <span class="file-validation-status {% if field.state == 'found' or field.found %}is-found{% elif field.state == 'uncertain' or field.state == 'ambiguous' %}is-review{% elif field.required %}is-missing{% endif %}">
+                {% if field.state == 'found' or field.found %}Found{% elif field.state == 'uncertain' %}Needs Review{% elif field.state == 'ambiguous' %}Ambiguous{% elif field.required %}Missing{% else %}Not provided (optional){% endif %}
+            </span>
+            {% if field.best %}
+                <span class="file-validation-value">{{ field.best.text }}</span>
+                <span class="file-validation-confidence">Confidence {{ field.confidence|floatformat:2 }}</span>
+            {% else %}
+                {% for candidate in field.candidates %}{% if candidate.reliable %}<span class="file-validation-value">{{ candidate.text }}</span><span class="file-validation-confidence">Confidence {{ candidate.confidence|floatformat:2 }}</span>{% endif %}{% endfor %}
+            {% endif %}
+            {% if field.state == 'ambiguous' and field.candidates|length > 1 %}
+                <div class="file-validation-candidates"><strong>Possible values</strong>{% for candidate in field.candidates %}<span>{{ candidate.text }} ({{ candidate.confidence|floatformat:2 }})</span>{% endfor %}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    {% for item in metadata.validation_result.recheck %}<p class="file-validation-message"><strong>Re-check {{ item.field|title }}:</strong> {{ item.reason }}</p>{% endfor %}
+    {% if metadata.validation_error %}<p class="file-validation-message">{{ metadata.validation_error }}</p>{% endif %}
+</section>
+{% endif %}

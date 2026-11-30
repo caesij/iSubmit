@@ -9,13 +9,13 @@
 {% block content %}
 
 
-<div class="dfv-wrap">
-  <a href="{% url back_url_name %}" class="dfv-back">
+<div class="dfv-wrap file-view-page">
+  <a href="{% url back_url_name %}" class="dfv-back file-view-back">
     <img src="{% static 'images/Back Arrow Left.svg' %}" alt="">
     Back
   </a>
 
-  <div class="dfv-crumbs">
+  <div class="dfv-crumbs file-view-crumbs">
     <a href="{% url 'faculty_portal:my_documents' %}">My Documents</a>
     <span class="sep">›</span>
     <a href="{% url back_url_name %}">{{ breadcrumb_label }}</a>
@@ -23,43 +23,45 @@
     <span class="current">{{ document.requirement.requirement_title }}</span>
   </div>
 
-  <div class="dfv-title-row">
+  <div class="dfv-title-row file-view-title">
     <div><h1>{{ document.requirement.requirement_title }}</h1>{% include 'shared/_late_badge.html' with submission=document %}</div>
     <div class="uploaded-by">Uploaded by {{ document.faculty.get_full_name }}</div>
   </div>
 
-  <div class="dfv-grid">
-    <div class="dfv-viewer">
-      <div class="dfv-viewer-header">
-        <span class="dfv-viewer-name">{{ document.document_file.name|cut:"submissions/" }}</span>
-        <span class="dfv-viewer-date">
+  <div class="dfv-grid file-view-grid">
+    <div class="dfv-viewer file-view-viewer">
+      <div class="dfv-viewer-header file-view-toolbar">
+        <span class="dfv-viewer-name file-view-filename">{{ document.document_file.name|file_basename }}</span>
+        <span class="dfv-viewer-date file-view-date">
           Approved on {{ document.approved_at|display_date:request.user }}; {{ document.approved_at|display_time:request.user }}
         </span>
       </div>
-      <div class="dfv-viewer-body">
-        <div class="dfv-page-area">
+      <div class="dfv-viewer-body file-view-body">
+        <div class="dfv-page-area file-view-preview">
           <iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Document preview"></iframe>
         </div>
       </div>
     </div>
 
-    <aside class="dfv-panel">
-      <div class="dfv-card">
+    <aside class="dfv-panel file-view-panel">
+      <div class="dfv-card file-view-card">
         <h2>Document Details</h2>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Name</span><span class="value">{{ document.document_file.name|cut:"submissions/" }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Type</span><span class="value">{{ document.document_file.name|slice:"-3:"|upper }} Document</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">File Size</span><span class="value">{{ document.document_file.size|filesizeformat }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Program</span><span class="value">{{ document.assigned_program_name|default:'—' }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
-        <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">File Name</span><span class="value">{{ document.document_file.name|file_basename }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">File Type</span><span class="value">{{ document.document_file.name|file_extension|upper }} Document</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">File Size</span><span class="value">{{ document.document_file.size|filesizeformat }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Program</span><span class="value">{{ document.assigned_program_name|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ document.assigned_section|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ document.requirement.period.get_semester_display }} · A.Y. {{ document.requirement.period.academic_year }}</span></div></div>
       </div>
 
-      <div class="dfv-card">
+      {% include 'shared/document_validation.html' %}
+
+      <div class="dfv-card file-view-card">
         <h2>Document Status</h2>
         <div class="dfv-status-box">
           <span class="dfv-status-check">✓</span>
           <div>
-            <div class="dfv-status-value">{{ document.get_status_display }}</div>
+            <div class="dfv-status-value file-view-status st-approved">{{ document.get_status_display }}</div>
             <div class="dfv-status-note">
               {% if document.status == 'APPROVED' %}
                 This document has been reviewed and approved by the admin.
@@ -70,49 +72,32 @@
               {% endif %}
             </div>
 
-            {% if metadata and metadata.requirement.validation_enabled %}
-              <div class="dfv-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
-                <h2>Validation</h2>
-                <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div></div>
-                {% for name, field in metadata.validation_result.fields.items %}
-                  <div class="dfv-detail-row"><span class="dot"></span><div><span class="label">{{ name|title }}</span><span class="value">{% if field.found %}Found{% else %}Not found{% endif %}</span></div></div>
-                  {% for candidate in field.candidates %}
-                    {% if candidate.reliable %}
-                      <div class="dfv-status-note">Possible match: {{ candidate.text }} - Confidence: {{ candidate.confidence|floatformat:2 }}</div>
-                    {% endif %}
-                  {% endfor %}
-                {% endfor %}
-                {% for item in metadata.validation_result.recheck %}
-                  <div class="dfv-status-note"><strong>Re-check {{ item.field|title }}:</strong> {{ item.reason }}</div>
-                {% endfor %}
-                {% if metadata.validation_error %}<div class="dfv-status-note">{{ metadata.validation_error }}</div>{% endif %}
-              </div>
-            {% endif %}
+
           </div>
         </div>
       </div>
 
-      <div class="dfv-card">
+      <div class="dfv-card file-view-card">
         <h2>Review Information</h2>
         {% if document.reviewed_by %}
-          <div class="dfv-review-item">
+          <div class="dfv-review-item file-view-review-item">
             <span class="label">Reviewed by</span>
             <span class="value">{{ document.reviewed_by.get_full_name }}</span>
           </div>
           {% if document.reviewed_at %}
-            <div class="dfv-review-item">
+            <div class="dfv-review-item file-view-review-item">
               <span class="label">Reviewed on</span>
               <span class="value">{{ document.reviewed_at|display_date:request.user }} {{ document.reviewed_at|display_time:request.user }}</span>
             </div>
           {% endif %}
         {% endif %}
         {% if document.approved_by %}
-          <div class="dfv-review-item">
+          <div class="dfv-review-item file-view-review-item">
             <span class="label">Approved by</span>
             <span class="value">{{ document.approved_by.get_full_name }}</span>
           </div>
           {% if document.approved_at %}
-            <div class="dfv-review-item">
+            <div class="dfv-review-item file-view-review-item">
               <span class="label">Approved on</span>
               <span class="value">{{ document.approved_at|display_date:request.user }} {{ document.approved_at|display_time:request.user }}</span>
             </div>

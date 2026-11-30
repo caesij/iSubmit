@@ -22,3 +22,9 @@ def display_time(value, user=None):
 def file_basename(value):
     """Display the filename without its storage directory."""
     return str(value or '').replace(chr(92), '/').rsplit('/', 1)[-1]
+
+
+@register.filter
+def file_extension(value):
+    filename = file_basename(value)
+    return filename.rsplit('.', 1)[-1] if '.' in filename else ''

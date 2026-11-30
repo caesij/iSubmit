@@ -32,12 +32,12 @@
 
     <td class="action-cell">
         <div class="requirement-actions">
+            <a class="requirement-edit" data-edit-requirement="{% url 'admin_staff_portal:edit_requirement' req.id %}" href="{% url 'admin_staff_portal:edit_period' period.id %}#requirement-{{ req.id }}" aria-label="Edit {{ req.requirement_title }}"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</a>
             <form action="{% url 'admin_staff_portal:toggle_requirement_status' req.id %}" method="POST">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="requirement-toggle">{% if req.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+                <button type="submit" class="requirement-toggle">{% if req.is_active %}<img src="{% static 'images/deactivate.svg' %}" alt="">{% endif %}{% if req.is_active %}Deactivate{% else %}Activate{% endif %}</button>
             </form>
-            <a class="requirement-edit" data-edit-requirement="{% url 'admin_staff_portal:edit_requirement' req.id %}" href="{% url 'admin_staff_portal:edit_period' period.id %}#requirement-{{ req.id }}" aria-label="Edit {{ req.requirement_title }}"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</a>
         </div>
     </td>
 </tr>

@@ -2976,3 +2976,229 @@ html[data-portal="admin-staff"] .sidebar {
     :where([data-portal]) .content-shell .audit-pagination .pagination-controls { justify-content: center; }
     :where([data-portal]) .content-shell :is(.program-search-controls, .course-search-controls, .submission-search-controls) { flex-wrap: wrap; }
 }
+
+/* Submission requirement actions: Edit and Deactivate with a vertical divider. */
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions form {
+    display: flex;
+    margin: 0;
+    padding-left: 16px;
+    border-left: 1px solid #d0d0d0;
+}
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions :is(.requirement-edit, .requirement-toggle) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #a60700;
+    box-shadow: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions :is(.requirement-edit, .requirement-toggle):hover {
+    background: transparent;
+    color: #870600;
+    box-shadow: none;
+    text-decoration: underline;
+}
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+html[data-portal="admin-staff"] .content-shell .period-detail-page table.admin-data-table thead th:last-child { text-align: center; width: 240px; }
+
+/* Faculty submission records: compact identity, filters, approval, and direct View actions. */
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-header { margin: 4px 0 16px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-avatar {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-avatar img { width: 100%; height: 100%; object-fit: cover; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-name { font-size: 18px; line-height: 1.4; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-role { font-size: 12px; margin-top: 2px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .filter-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .select-wrap { flex: 0 0 180px; min-width: 0; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar label { font-size: 12px; margin-bottom: 6px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar select {
+    height: 38px;
+    min-height: 38px;
+    padding: 7px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .btn-clear { height: 38px; min-height: 38px; padding: 7px 14px; font-size: 13px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .approve-all-wrap { flex: 0 0 250px; align-items: flex-start; text-align: left; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .btn-approve-all {
+    min-height: 36px;
+    padding: 8px 16px;
+    border: 1px solid #07883f;
+    border-radius: 6px;
+    background: #07883f;
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.3;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .btn-approve-all:disabled { background: #07883f; opacity: .55; cursor: not-allowed; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .btn-approve-all:hover:not(:disabled) { background: #066c32; border-color: #066c32; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .approve-help { max-width: 250px; margin: 6px 0 0; font-size: 11px; line-height: 1.4; text-align: left; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-table-card { border: 0; border-radius: 9px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table { min-width: 1400px; table-layout: fixed; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table thead th { padding: 18px 12px; font-size: 14px; line-height: 1.4; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table tbody td { height: 80px; padding: 16px 12px; font-size: 13px; line-height: 1.5; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table .text-sub { font-size: 11px; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td).select-column { width: 36px; padding: 12px; text-align: center; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):last-child { text-align: center; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-bin-view {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    color: #a60700;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-bin-view img { width: 20px; height: 20px; object-fit: contain; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-bin-view:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar { flex-direction: column; align-items: stretch; gap: 16px; }
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .approve-all-wrap { flex-basis: auto; width: 100%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .select-wrap { flex: 1 1 160px; }
+}
+
+/* Explicit column allocation prevents reviewer and action columns collapsing. */
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td) {
+    box-sizing: border-box;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table thead th {
+    overflow-wrap: normal;
+    white-space: normal;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(1) { width: 3%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(2) { width: 16%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(3) { width: 7%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(4) { width: 6%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(5) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(6) { width: 11%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(7) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(8) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(9) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(10) { width: 10%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(11) { width: 7%; }
+html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table thead th:last-child { white-space: nowrap; }
+
+/* Shared file viewer: faculty Submission Bin is the reference layout. */
+html[data-portal] .content-shell .file-view-page { width: 100%; min-width: 0; color: #344054; }
+html[data-portal] .content-shell .file-view-page .file-view-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; margin: 0 0 14px; padding: 7px 22px;
+    border: 1px solid #a60700; border-radius: 5px;
+    background: #a60700; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+}
+html[data-portal] .content-shell .file-view-page .file-view-back img { width: 16px; height: 16px; }
+html[data-portal] .content-shell .file-view-page .file-view-back:hover { background: #870600; border-color: #870600; }
+html[data-portal] .content-shell .file-view-page .file-view-crumbs {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    margin: 0 0 14px; color: #667085; font-size: 13px; line-height: 1.5;
+}
+html[data-portal] .content-shell .file-view-page .file-view-crumbs a { color: #667085; text-decoration: none; }
+html[data-portal] .content-shell .file-view-page .file-view-crumbs .current { color: #20242a; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-view-crumbs .sep { color: #98a2b3; }
+html[data-portal] .content-shell .file-view-page .file-view-title { display: block; margin: 0 0 16px; padding: 0; border: 0; background: transparent; }
+html[data-portal] .content-shell .file-view-page .file-view-title h1 { margin: 0; color: #20242a; font-size: 22px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-view-title .uploaded-by { display: block; margin-top: 4px; color: #98a2b3; font-size: 12px; line-height: 1.5; }
+html[data-portal] .content-shell .file-view-page .file-view-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+html[data-portal] .content-shell .file-view-page .file-view-grid > * { min-width: 0; }
+html[data-portal] .content-shell .file-view-page .file-view-viewer { overflow: hidden; border: 1px solid #e1e5eb; border-radius: 10px; background: #fff; }
+html[data-portal] .content-shell .file-view-page .file-view-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+    padding: 15px 18px; border-bottom: 1px solid #e1e5eb; background: #fff;
+    color: #667085; font-size: 12px; line-height: 1.5;
+}
+html[data-portal] .content-shell .file-view-page .file-view-toolbar > :first-child { min-width: 0; color: #667085; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-view-toolbar > :last-child { color: #98a2b3; font-size: 12px; white-space: normal; }
+html[data-portal] .content-shell .file-view-page .file-view-body { display: block; height: 640px; min-height: 0; background: #fff; }
+html[data-portal] .content-shell .file-view-page .file-view-preview { display: block; height: 100%; min-height: 0; overflow: hidden; }
+html[data-portal] .content-shell .file-view-page .document-preview-frame { display: block; width: 100%; height: 100%; min-height: 0; border: 0; }
+html[data-portal] .content-shell .file-view-page .file-view-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+html[data-portal] .content-shell .file-view-page .file-view-card {
+    box-sizing: border-box; margin: 0; padding: 18px;
+    border: 1px solid #e1e5eb; border-radius: 12px; background: #fff; box-shadow: var(--ui-shadow);
+    color: #344054; font-size: 14px; line-height: 1.5;
+}
+html[data-portal] .content-shell .file-view-page .file-view-card h2 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid #e1e5eb; color: #20242a; font-size: 16px; font-weight: 600; line-height: 1.4; letter-spacing: normal; text-transform: none; }
+html[data-portal] .content-shell .file-view-page .file-view-detail { display: block; margin: 0 0 14px; padding: 0; border: 0; font-size: 14px; line-height: 1.5; }
+html[data-portal] .content-shell .file-view-page .file-view-detail:last-child { margin-bottom: 0; }
+html[data-portal] .content-shell .file-view-page .file-view-detail .dot { display: none; }
+html[data-portal] .content-shell .file-view-page .file-view-detail > div { min-width: 0; }
+html[data-portal] .content-shell .file-view-page .file-view-card .label { display: block; margin-bottom: 3px; color: #667085; font-size: 12px; font-weight: 400; line-height: 1.5; }
+html[data-portal] .content-shell .file-view-page .file-view-card .value { display: block; color: #344054; font-size: 14px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-view-review-item { margin-bottom: 14px; padding: 0; font-size: 14px; line-height: 1.5; }
+html[data-portal] .content-shell .file-view-page .file-view-review-item .when { color: #667085; font-size: 12px; }
+html[data-portal] .content-shell .file-view-page .dfv-status-box { display: block; padding: 0; background: transparent; }
+html[data-portal] .content-shell .file-view-page .dfv-status-check { display: none; }
+html[data-portal] .content-shell .file-view-page .validation-results-card { max-height: 420px; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: #cbd0d8 transparent; }
+html[data-portal] .content-shell .file-view-page .file-validation-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 10px; padding: 14px; border: 1px solid #e1e5eb; border-radius: 8px; background: #f7f8fa; }
+html[data-portal] .content-shell .file-view-page .file-validation-label { color: #667085; font-size: 12px; }
+html[data-portal] .content-shell .file-view-page .file-validation-status { padding: 3px 8px; border-radius: 4px; background: #eef0f3; color: #475467; font-size: 12px; font-weight: 600; }
+html[data-portal] .content-shell .file-view-page .file-validation-status.is-found { background: #d9f3e5; color: #17663a; }
+html[data-portal] .content-shell .file-view-page .file-validation-status.is-missing { background: #fee2e2; color: #9f2020; }
+html[data-portal] .content-shell .file-view-page .file-validation-status.is-review { background: #fff3cd; color: #855d00; }
+html[data-portal] .content-shell .file-view-page .file-validation-value { color: #344054; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-validation-confidence { color: #667085; font-size: 11px; }
+html[data-portal] .content-shell .file-view-page .file-validation-candidates { display: grid; gap: 4px; font-size: 12px; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-validation-message { margin: 12px 0 0; color: #9f2020; font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+    html[data-portal] .content-shell .file-view-page .file-view-grid { grid-template-columns: minmax(0, 1fr); }
+    html[data-portal] .content-shell .file-view-page .file-view-body { height: min(640px, 70vh); }
+}
+
+html[data-portal] .content-shell .file-view-page { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+html[data-portal] .content-shell .file-view-page .dfv-status-box { border: 0; border-radius: 0; box-shadow: none; }
+html[data-portal] .content-shell .file-view-page .file-view-status {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0;
+    padding: 5px 10px; border: 0; border-radius: 5px;
+    background: #eef0f3; color: #475467; font-size: 12px; font-weight: 600; line-height: 1.4;
+}
+html[data-portal] .content-shell .file-view-page .file-view-status .sw { display: none; }
+html[data-portal] .content-shell .file-view-page .file-view-status.st-approved { background: #d9f3e5; color: #17663a; }
+html[data-portal] .content-shell .file-view-page .file-view-status.st-needs_revision { background: #fee2e2; color: #9f2020; }
+html[data-portal] .content-shell .file-view-page .file-view-status.st-under_review { background: #e8efff; color: #2454a6; }
+html[data-portal] .content-shell .file-view-page .file-view-status.st-pending_approval { background: #fff3cd; color: #855d00; }
+html[data-portal] .content-shell .file-view-page :is(.dfv-status-note, .adf-status-note, .rs-status-note) { margin-top: 8px; color: #667085; font-size: 12px; line-height: 1.5; }
