@@ -23,7 +23,7 @@
         data-start-editing="{% if form.errors %}true{% else %}false{% endif %}"
     >
         {% csrf_token %}
-        <div class="profile-picture-upload" hidden>{{ form.profile_picture }}</div>
+        <div class="profile-picture-upload" hidden>{{ form.profile_picture }}{{ form.remove_profile_picture }}</div>
 
         <div class="profile-section-heading">
             <div>
@@ -48,9 +48,9 @@
             <div class="profile-identity">
                 <div class="profile-avatar">
                     {% if request.user.profile_picture %}
-                        <img src="{{ request.user.profile_picture.url }}" alt="Profile photo" data-profile-photo-preview>
+                        <img src="{{ request.user.profile_picture.url }}" alt="Profile photo" data-profile-photo-preview data-default-src="{% static 'images/default profile.jpg' %}">
                     {% else %}
-                        <img src="{% static 'images/default profile.jpg' %}" alt="Default profile photo" data-profile-photo-preview>
+                        <img src="{% static 'images/default profile.jpg' %}" alt="Default profile photo" data-profile-photo-preview data-default-src="{% static 'images/default profile.jpg' %}">
                     {% endif %}
                     <button
                         type="button"
@@ -61,6 +61,19 @@
                     >
                         <img src="{% static 'images/Edit Profile Picture.svg' %}" alt="">
                     </button>
+                    {% if request.user.profile_picture %}
+                        <button
+                            type="button"
+                            class="profile-picture-remove"
+                            data-profile-picture-remove
+                            aria-label="Remove profile picture"
+                            title="Remove profile picture"
+                        >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5" />
+                            </svg>
+                        </button>
+                    {% endif %}
                 </div>
                 <span class="profile-upload-status" data-profile-upload-status role="status" aria-live="polite">Uploading profile picture…</span>
 

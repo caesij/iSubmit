@@ -4,6 +4,7 @@ from accounts.views import redirect_user_by_role
 from django.shortcuts import redirect
 from django.conf import settings
 from django.conf.urls.static import static
+from config.health import health_check
 
 def root_redirect(request):
     if request.user.is_authenticated:
@@ -11,6 +12,7 @@ def root_redirect(request):
     return redirect('accounts:login')
 
 urlpatterns = [
+    path('health/', health_check, name='health'),
     path('django-admin/', admin.site.urls),
 
     # Root Routing

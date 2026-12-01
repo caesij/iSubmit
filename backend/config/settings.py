@@ -27,6 +27,16 @@ def get_env_list(name):
 ALLOWED_HOSTS = get_env_list('ALLOWED_HOSTS')
 CSRF_TRUSTED_ORIGINS = get_env_list('CSRF_TRUSTED_ORIGINS')
 
+RAILWAY_PUBLIC_DOMAIN = os.getenv('RAILWAY_PUBLIC_DOMAIN', '').strip().strip('/')
+
+if RAILWAY_PUBLIC_DOMAIN:
+    if RAILWAY_PUBLIC_DOMAIN not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
+
+    railway_origin = f'https://{RAILWAY_PUBLIC_DOMAIN}'
+    if railway_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(railway_origin)
+
 
 # Applications
 INSTALLED_APPS = [
@@ -91,19 +101,22 @@ TEMPLATES = [
 
 
 # Database
-DATABASE_URL = os.getenv('DB_URL')
+DATABASE_URL = os.getenv('DATABASE_URL') or os.getenv('DB_URL')
 
 if not DATABASE_URL:
     raise ImproperlyConfigured('Database connection URL is not configured.')
 
+DATABASE_CONFIG = dj_database_url.parse(
+    DATABASE_URL,
+    conn_max_age=0,
+    ssl_require=os.getenv('DB_SSL_REQUIRE', 'True').lower() in {'true', '1', 'yes'},
+)
 
-DATABASES = {
-    'default': dj_database_url.parse(
-        DATABASE_URL,
-        conn_max_age=0,
-        ssl_require=os.getenv('DB_SSL_REQUIRE', 'True').lower() in {'true', '1', 'yes'}
-    )
-}
+DATABASE_CONFIG.setdefault('OPTIONS', {})
+DATABASE_CONFIG['OPTIONS']['options'] = '-c search_path=public,extensions'
+
+DATABASES = {'default': DATABASE_CONFIG,}
+
 
 # File storage (Supabase S3-compatible)
 STORAGES = {
@@ -190,14 +203,13 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_HSTS_SECONDS = int(os.getenv('SECURE_HSTS_SECONDS', '0'))
 
-# Redis Settings
-REDIS_URL = os.getenv('REDIS_URL', 'redis://redis:6379/0')
+if os.getenv('RAILWAY_ENVIRONMENT'):
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    if 'healthcheck.railway.app' not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append('healthcheck.railway.app')
 
-if not REDIS_URL:
-    REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
-    REDIS_PORT = int(os.getenv('REDIS_PORT', '6379'))
-
-    REDIS_URL = f"redis://{REDIS_HOST}:{REDIS_PORT}/0"
+REDIS_URL = os.getenv('REDIS_URL') or 'redis://redis:6379/0'
+CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL') or REDIS_URL
 
 
 CHANNEL_LAYERS = {
@@ -211,7 +223,6 @@ CHANNEL_LAYERS = {
 
 
 # Celery Settings
-CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL', REDIS_URL)
 CELERY_TASK_IGNORE_RESULT = True
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_ACCEPT_CONTENT = ['json']

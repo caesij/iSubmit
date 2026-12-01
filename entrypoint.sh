@@ -1,15 +1,14 @@
 #!/bin/sh
 set -e
 
-echo "Initializing database..."
-python manage.py bootstrap_database
+if [ "$#" -gt 0 ]; then
+    exec "$@"
+fi
 
 echo "Collecting static files..."
 python manage.py collectstatic --noinput
 
-echo "Starting server..."
+echo "Starting ASGI server..."
 exec uvicorn config.asgi:application \
     --host 0.0.0.0 \
-    --port 8000 \
-    --reload \
-    --reload-dir /app/backend
+    --port "${PORT:-8000}"

@@ -7,7 +7,7 @@ from submissions.slots import sync_upload_slots
 
 
 class Command(BaseCommand):
-    help = "Automatically initializes and synchronizes the application database."
+    help = "Applies database migrations and synchronizes upload slots."
 
     def handle(self, *args, **options):
         if connection.vendor != "postgresql":
@@ -15,21 +15,7 @@ class Command(BaseCommand):
 
         verbosity = options["verbosity"]
 
-        # 1. Ensure the required PostgreSQL extension exists
-        self.stdout.write("Checking PostgreSQL extensions...")
-
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "CREATE SCHEMA IF NOT EXISTS extensions;"
-            )
-            cursor.execute(
-                """
-                CREATE EXTENSION IF NOT EXISTS pg_trgm
-                WITH SCHEMA extensions;
-                """
-            )
-
-        # 2. Apply all database migrations
+        # 1. Apply database migrations
         self.stdout.write("Applying database migrations...")
 
         call_command(
@@ -38,7 +24,7 @@ class Command(BaseCommand):
             verbosity=verbosity,
         )
 
-        # 3. Synchronize existing active submission periods
+        # 2. Synchronize existing active submission periods
         self.stdout.write("Synchronizing upload slots...")
 
         periods = SubmissionPeriod.objects.filter(status=SubmissionPeriod.ReqStatus.ACTIVE)

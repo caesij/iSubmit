@@ -30,10 +30,15 @@
         const editActions = form.querySelector('[data-profile-edit-actions]');
         const cancelButton = form.querySelector('[data-profile-cancel]');
         const pictureButton = form.querySelector('[data-profile-picture-trigger]');
+        const removePictureButton = form.querySelector('[data-profile-picture-remove]');
         const pictureInput = form.querySelector('input[name="profile_picture"]');
+        const removePictureInput = form.querySelector('input[name="remove_profile_picture"]');
         const picturePreview = form.querySelector('[data-profile-photo-preview]');
         let previewUrl = null;
 
+        if (picturePreview && !picturePreview.dataset.originalSrc) {
+            picturePreview.dataset.originalSrc = picturePreview.src;
+        }
         if (pictureInput) pictureInput.accept = pictureInput.accept || 'image/*';
 
         const setEditing = (editing) => {
@@ -68,9 +73,7 @@
             const serverForm = parsed.querySelector('[data-profile-form]');
             if (!serverForm) return null;
 
-            if (preserveDraft) {
-                applyValues(serverForm, preserveDraft);
-            }
+            if (preserveDraft) applyValues(serverForm, preserveDraft);
 
             const hasServerErrors = Boolean(serverForm.querySelector('.profile-error, .errorlist'));
             serverForm.dataset.startEditing = String(hasServerErrors || wasEditing);
@@ -79,45 +82,38 @@
             return serverForm;
         };
 
-        editButton?.addEventListener('click', () => {
-            setEditing(true);
-            form.querySelector('.profile-name-fields input')?.focus();
-        });
-
-        cancelButton?.addEventListener('click', () => {
-            form.reset();
-            clearPreviewUrl();
-            const originalSource = picturePreview?.dataset.originalSrc;
-            if (picturePreview && originalSource) picturePreview.src = originalSource;
-            setEditing(false);
-        });
-
-        pictureButton?.addEventListener('click', () => pictureInput?.click());
-
-        pictureInput?.addEventListener('change', async () => {
-            const selectedFile = pictureInput.files?.[0];
-            if (!selectedFile || !picturePreview) return;
+        const submitPictureChange = async ({ remove = false, selectedFile = null } = {}) => {
+            if (!picturePreview || (!remove && !selectedFile)) return;
 
             const wasEditing = form.classList.contains('is-editing');
             const draftValues = wasEditing ? readValues(form) : null;
             const previousSource = picturePreview.src;
-            const nextPreviewUrl = URL.createObjectURL(selectedFile);
+
             clearPreviewUrl();
-            previewUrl = nextPreviewUrl;
-            picturePreview.src = previewUrl;
+            if (remove) {
+                picturePreview.src = picturePreview.dataset.defaultSrc || previousSource;
+                if (pictureInput) pictureInput.value = '';
+                if (removePictureInput) removePictureInput.value = 'true';
+            } else {
+                previewUrl = URL.createObjectURL(selectedFile);
+                picturePreview.src = previewUrl;
+                if (removePictureInput) removePictureInput.value = 'false';
+            }
+
+            const payload = new FormData(form);
+            // Save only the photo change; unsaved name/email edits remain as drafts.
+            Object.entries(getInitialValues(form)).forEach(([name, value]) => payload.set(name, value));
 
             const submitControls = Array.from(form.querySelectorAll('button'));
             const uploadStatus = form.querySelector('[data-profile-upload-status]');
-            const payload = new FormData(form);
             submitControls.forEach((button) => { button.disabled = true; });
-            pictureInput.disabled = true;
+            if (pictureInput) pictureInput.disabled = true;
             form.setAttribute('aria-busy', 'true');
-            if (uploadStatus) uploadStatus.textContent = 'Uploading profile picture…';
+            if (uploadStatus) {
+                uploadStatus.textContent = remove ? 'Removing profile picture…' : 'Uploading profile picture…';
+            }
 
             try {
-                // Save only the selected photo. Unsaved name/email edits stay as drafts.
-                Object.entries(getInitialValues(form)).forEach(([name, value]) => payload.set(name, value));
-
                 const response = await fetch(form.action || window.location.href, {
                     method: 'POST',
                     body: payload,
@@ -136,7 +132,10 @@
                     });
                     if (!updatedForm) throw new Error('The profile response could not be read.');
                     clearPreviewUrl();
-                    window.showPortalMessage?.('Profile picture updated successfully.', 'success');
+                    window.showPortalMessage?.(
+                        remove ? 'Profile picture removed successfully.' : 'Profile picture updated successfully.',
+                        'success'
+                    );
                     return;
                 }
 
@@ -149,22 +148,53 @@
                 if (!failedForm) throw new Error('The profile response could not be read.');
                 clearPreviewUrl();
                 window.showPortalMessage?.(
-                    errorMessage || 'Your profile picture could not be saved. Please check the selected image and try again.',
+                    errorMessage || (remove
+                        ? 'Your profile picture could not be removed. Please try again.'
+                        : 'Your profile picture could not be saved. Please check the selected image and try again.'),
                     'error'
                 );
             } catch (error) {
                 clearPreviewUrl();
                 picturePreview.src = previousSource;
-                pictureInput.value = '';
+                if (pictureInput) {
+                    pictureInput.value = '';
+                    pictureInput.disabled = false;
+                }
+                if (removePictureInput) removePictureInput.value = 'false';
                 form.removeAttribute('aria-busy');
-                pictureInput.disabled = false;
                 submitControls.forEach((button) => { button.disabled = false; });
                 if (uploadStatus) uploadStatus.textContent = '';
                 window.showPortalMessage?.(
-                    'Your profile picture could not be saved. Please try again.',
+                    remove
+                        ? 'Your profile picture could not be removed. Please try again.'
+                        : 'Your profile picture could not be saved. Please try again.',
                     'error'
                 );
             }
+        };
+
+        editButton?.addEventListener('click', () => {
+            setEditing(true);
+            form.querySelector('.profile-name-fields input')?.focus();
+        });
+
+        cancelButton?.addEventListener('click', () => {
+            form.reset();
+            clearPreviewUrl();
+            const originalSource = picturePreview?.dataset.originalSrc;
+            if (picturePreview && originalSource) picturePreview.src = originalSource;
+            setEditing(false);
+        });
+
+        pictureButton?.addEventListener('click', () => pictureInput?.click());
+        removePictureButton?.addEventListener('click', () => {
+            if (!window.confirm('Remove your current profile picture?')) return;
+            void submitPictureChange({ remove: true });
+        });
+
+        pictureInput?.addEventListener('change', () => {
+            const selectedFile = pictureInput.files?.[0];
+            if (selectedFile) void submitPictureChange({ selectedFile });
         });
 
         setEditing(form.dataset.startEditing === 'true');

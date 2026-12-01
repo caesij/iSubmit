@@ -32,6 +32,8 @@ class CustomLoginForm(AuthenticationForm):
             )
             
 class FacultyProfileForm(forms.ModelForm):
+    remove_profile_picture = forms.BooleanField(required=False, widget=forms.HiddenInput)
+
     class Meta:
         model = User
         fields = ['first_name', 'middle_name', 'last_name', 'email', 'profile_picture']
@@ -53,6 +55,8 @@ class FacultyProfileForm(forms.ModelForm):
         return photo
 
 class AdminStaffProfileForm(forms.ModelForm):
+    remove_profile_picture = forms.BooleanField(required=False, widget=forms.HiddenInput)
+
     class Meta:
         model = User
         fields = ['first_name', 'middle_name', 'last_name', 'email', 'profile_picture']
