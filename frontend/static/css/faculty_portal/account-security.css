@@ -1,5 +1,28 @@
 /* faculty_portal/general/settings_module/account_security.html */
 
+html[data-portal="faculty"] .content-shell .activity-table-scroll {
+    position: relative;
+    max-height: 360px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin: 14px 56px 0;
+    min-width: 0;
+}
+html[data-portal="faculty"] .content-shell .activity-table-scroll table.activity-table {
+    width: 100%;
+    min-width: 640px;
+    margin: 0;
+}
+html[data-portal="faculty"] .content-shell .activity-table-scroll th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #fff;
+}
+@media (max-width: 760px) {
+    html[data-portal="faculty"] .content-shell .activity-table-scroll { margin-inline: 0; }
+}
+
 :where([data-css~="account-security-page"]) .security-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
 :where([data-css~="account-security-page"]) .security-container { padding: 20px; }
 :where([data-css~="account-security-page"]) .security-card h2 { font-size: 16px; margin: 0 0 4px; }

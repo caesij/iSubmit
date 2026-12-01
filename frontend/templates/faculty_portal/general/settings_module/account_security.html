@@ -40,6 +40,7 @@
     </div>
     {% if login_activity %}
         <form id="session-selection-form" method="POST" action="{% url 'accounts:revoke_selected_sessions' %}">{% csrf_token %}</form>
+        <div class="activity-table-scroll" data-table-scroll role="region" aria-label="Login activity" tabindex="0">
         <table class="activity-table">
             <thead><tr><th></th><th>Device / Browser</th><th>First Seen</th><th>Last Active</th><th>Session</th><th></th></tr></thead>
             <tbody>
@@ -55,6 +56,7 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
         <div class="activity-selection">
             <span>Log out selected sessions</span>
             <div class="activity-actions">

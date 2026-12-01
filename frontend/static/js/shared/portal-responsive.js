@@ -36,7 +36,7 @@
     function adaptTables() {
         if (mobile.matches) {
             document.querySelectorAll('.content-shell table').forEach(table => {
-                if (table.parentElement.classList.contains('responsive-table-scroll')) return;
+                if (table.parentElement.classList.contains('responsive-table-scroll') || table.closest('[data-table-scroll]')) return;
                 const region = document.createElement('div');
                 region.className = 'responsive-table-scroll';
                 region.tabIndex = 0;
