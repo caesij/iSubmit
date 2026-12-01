@@ -9,6 +9,7 @@ import submissions.models
 import uuid
 from django.conf import settings
 from django.db import migrations, models
+from django.contrib.postgres.operations import TrigramExtension
 
 
 class Migration(migrations.Migration):
@@ -21,6 +22,8 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        # Required by GIN indexes using the gin_trgm_ops operator class.
+        TrigramExtension(),
         migrations.CreateModel(
             name='Course',
             fields=[

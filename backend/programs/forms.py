@@ -103,8 +103,6 @@ class ProgramSectionForm(forms.ModelForm):
 
         self.program = program or getattr(self.instance, 'program', None)
 
-        current_year = current_academic_year()
-
         self.fields['academic_year'] = forms.ChoiceField(
             choices=academic_year_choices(self.program),
             label='Academic Year'

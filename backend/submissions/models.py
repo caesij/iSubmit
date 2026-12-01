@@ -3,7 +3,7 @@ import uuid
 from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector
-from django.core.validators import RegexValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.db import models, transaction
 from django.db.models import Count, Q
 from django.db.models.functions import Lower
@@ -282,7 +282,7 @@ class ClassAssignment(models.Model):
     course = models.ForeignKey(Course, on_delete=models.PROTECT, related_name='class_assignments')
     program = models.ForeignKey('programs.Program', on_delete=models.PROTECT, related_name='class_assignments')
 
-    year_level = models.PositiveSmallIntegerField()
+    year_level = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     section = models.CharField(max_length=10, help_text='The part after the year level. For section 1-4 enter 4.')
 
     class Meta:
