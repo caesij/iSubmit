@@ -63,8 +63,7 @@
                     {% if perms.accounts.manage_document_archive %}<th class="checkbox-cell"><input type="checkbox" data-select-all aria-label="Select all visible documents"></th>{% endif %}
                     <th>File Name</th>
                     <th>Faculty</th>
-                    <th>Program</th>
-                    <th>Section</th>
+                    <th>For</th>
                     <th>Academic Term</th>
                     <th>Approval Date</th>
                 </tr>
@@ -78,8 +77,7 @@
                             {% include 'shared/_late_badge.html' with submission=sub %}
                         </td>
                         <td>{{ sub.faculty.get_full_name }}</td>
-                        <td>{{ sub.assigned_program_name|default:'—' }}</td>
-                        <td>{{ sub.assigned_section|default:'—' }}</td>
+                        <td>{{ sub.slot.label|default:'—' }}</td>
                         <td>
                             <div>{{ sub.requirement.period.get_semester_display }}</div>
                             <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
@@ -98,7 +96,7 @@
                         </td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="{% if perms.accounts.manage_document_archive %}7{% else %}6{% endif %}" class="table-empty-state">No {% if is_archive %}archived{% else %}approved{% endif %} documents to show.</td></tr>
+                    <tr><td colspan="{% if perms.accounts.manage_document_archive %}6{% else %}5{% endif %}" class="table-empty-state">No {% if is_archive %}archived{% else %}approved{% endif %} documents to show.</td></tr>
                 {% endfor %}
             </tbody>
         </table>

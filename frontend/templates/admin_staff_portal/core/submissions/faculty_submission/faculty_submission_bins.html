@@ -98,8 +98,7 @@
                         <input id="select-all-submissions" type="checkbox" aria-label="Select all submissions">
                     </th>
                     <th>Bin Title</th>
-                    <th>Program</th>
-                    <th>Section</th>
+                    <th>For</th>
                     <th>Academic Term</th>
                     <th>Date Uploaded</th>
                     <th>Deadline</th>
@@ -130,8 +129,7 @@
                             {% endif %}
                         </td>
                         <td class="font-bold">{{ sub.requirement.requirement_title }} {% include 'shared/_late_badge.html' with submission=sub %}</td>
-                        <td>{{ sub.assigned_program_name|default:'—' }}</td>
-                        <td>{{ sub.assigned_section|default:'—' }}</td>
+                        <td>{{ sub.slot.label|default:'—' }}</td>
                         <td>
                             <div>{{ sub.requirement.period.get_semester_display }}</div>
                             <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
@@ -173,7 +171,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="11" class="table-empty-state">No submissions from this faculty member yet.</td>
+                        <td colspan="10" class="table-empty-state">No submissions from this faculty member yet.</td>
                     </tr>
                 {% endfor %}
             </tbody>

@@ -12,8 +12,7 @@
                 </div>
             </a>
         </td>
-        <td>{{ doc.assigned_program_name|default:'—' }}</td>
-        <td>{{ doc.assigned_section|default:'—' }}</td>
+        <td>{{ doc.slot.label|default:'—' }}</td>
         <td>
             <div>{{ doc.requirement.period.get_semester_display }}</div>
             <div class="text-sub">A.Y. {{ doc.requirement.period.academic_year }}</div>
@@ -45,5 +44,5 @@
         </td>
     </tr>
 {% empty %}
-    <tr><td colspan="10" class="text-center py-4">No submissions found.</td></tr>
+    <tr><td colspan="9" class="text-center py-4">No submissions found.</td></tr>
 {% endfor %}

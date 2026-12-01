@@ -1,0 +1,25 @@
+{% load core_extras %}
+{% if submission.review_remarks or return_remarks %}
+<div class="file-view-card document-remarks-card">
+    <h2>Review &amp; Return Remarks</h2>
+    {% if submission.review_remarks %}
+        <section class="document-remark-section">
+            <div class="document-remark-heading">
+                <span class="document-remark-label">Review Remarks</span>
+                {% if submission.reviewed_at %}<span class="document-remark-date">{{ submission.reviewed_at|display_date:request.user }} · {{ submission.reviewed_at|display_time:request.user }}</span>{% endif %}
+            </div>
+            <div class="document-remark-text">{{ submission.review_remarks|linebreaksbr }}</div>
+        </section>
+    {% endif %}
+    {% for item in return_remarks %}
+        <section class="document-remark-section is-return">
+            <div class="document-remark-heading">
+                <span class="document-remark-label">Return Remarks · Revision {{ item.revision.version_number }}</span>
+                <span class="document-remark-date">{{ item.review.reviewed_at|display_date:request.user }} · {{ item.review.reviewed_at|display_time:request.user }}</span>
+            </div>
+            <div class="document-remark-text">{{ item.review.remarks|linebreaksbr }}</div>
+            {% if item.review.reviewed_by %}<div class="document-remark-author">Returned by {{ item.review.reviewed_by.get_full_name }}</div>{% endif %}
+        </section>
+    {% endfor %}
+</div>
+{% endif %}

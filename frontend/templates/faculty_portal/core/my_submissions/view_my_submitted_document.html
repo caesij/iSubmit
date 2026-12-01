@@ -24,8 +24,7 @@
         <h2>Document Details</h2>
         <div class="file-view-detail"><span class="label">File Name</span><span class="value">{{ submitted_document.document_file.name|file_basename }}</span></div>
         <div class="file-view-detail"><span class="label">File Size</span><span class="value">{{ submitted_document.document_file.size|filesizeformat }}</span></div>
-        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Program</span><span class="value">{{ submitted_document.assigned_program_name|default:'—' }}</span></div></div>
-        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Section</span><span class="value">{{ submitted_document.assigned_section|default:'—' }}</span></div></div>
+        <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">For</span><span class="value">{{ submitted_document.slot.label|default:'—' }}</span></div></div>
         <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Academic Term</span><span class="value">{{ submitted_document.requirement.period.get_semester_display }} · A.Y. {{ submitted_document.requirement.period.academic_year }}</span></div></div>
         <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Submitted</span><span class="value">{{ submitted_document.submitted_at|display_date:request.user }} {{ submitted_document.submitted_at|display_time:request.user }}</span></div></div>
         <div class="dfv-detail-row file-view-detail"><span class="dot"></span><div><span class="label">Deadline</span><span class="value">{{ submitted_document.requirement.deadline|display_date:request.user }} {{ submitted_document.requirement.deadline|display_time:request.user }}</span></div></div>
@@ -33,9 +32,10 @@
       </div>
       {% include 'shared/document_validation.html' %}
 
+      {% include 'shared/document_remarks.html' with submission=submitted_document return_remarks=return_remarks %}
+
       <div class="dfv-card file-view-card">
         <h2>Submission Status</h2><div class="dfv-status-value file-view-status st-{{ submitted_document.status|lower }}">{{ submitted_document.get_status_display }}</div>
-        {% if submitted_document.review_remarks %}<p class="dfv-status-note">{{ submitted_document.review_remarks }}</p>{% endif %}
       </div>
       <div class="dfv-card file-view-card">
         <h2>Review Information</h2>

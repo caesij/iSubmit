@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from audits.models import AuditEvent, FailedLoginAttempt
+from audits.models import AuditEvent
 from audits.privacy import mask_ip_address
 
 
@@ -48,26 +48,6 @@ class AuditEventAdmin(admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
-
-    def has_delete_permission(self, request, obj=None):
-        return False
-
-
-# Failed login attempts
-@admin.register(FailedLoginAttempt)
-class FailedLoginAttemptAdmin(admin.ModelAdmin):
-    list_display = ('created_at', 'username', 'ip_address', 'path_info', 'user_agent')
-    list_filter = ('created_at',)
-    search_fields = ('username', 'ip_address', 'path_info', 'user_agent')
-    ordering = ('-created_at', '-pk')
-    readonly_fields = ('username', 'ip_address', 'user_agent', 'path_info', 'created_at')
-    date_hierarchy = 'created_at'
-
-    def has_add_permission(self, request):
-        return False
-
-    def has_change_permission(self, request, obj=None):
-        return True
 
     def has_delete_permission(self, request, obj=None):
         return False

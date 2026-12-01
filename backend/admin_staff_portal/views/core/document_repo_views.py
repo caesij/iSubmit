@@ -14,6 +14,7 @@ from accounts.decorators import access_required, access_any_required
 from audits.models import AuditEvent
 from audits.services import record_audit_event
 from submissions.models import DocumentMetadata, DocumentSubmission
+from submissions.helpers import get_submission_return_remarks
 from admin_staff_portal.realtime import refresh_document_surfaces
 from faculty_portal.realtime import refresh_faculty_submission_bin
 
@@ -215,7 +216,7 @@ def document_file_view(request, document_id):
             'slot__course',
             'reviewed_by',
             'approved_by',
-        ).filter(visibility),
+        ).filter(visibility).prefetch_related('revisions__reviews__reviewed_by'),
         pk=document_id,
         status=DocumentSubmission.SubmissionStatus.APPROVED,
     )
@@ -234,6 +235,7 @@ def document_file_view(request, document_id):
             submission=document
         ).order_by('-version_number').first(),
         'back_url_name': back_url_name,
+        'return_remarks': get_submission_return_remarks(document),
     }
 
     return render(request, f'{TEMPLATE_DIR}/document_file_view.html', context)

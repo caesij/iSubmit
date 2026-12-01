@@ -41,6 +41,7 @@ class AuditEvent(models.Model):
         DOCUMENT_RESTORE = 'document.restore', 'Document restored'
         DOCUMENT_DELETE = 'document.delete', 'Document permanently deleted'
         ACCESS_ATTEMPT_RESET = 'access_attempt.reset', 'Access attempts cleared'
+        AUDIT_PURGE = 'audit.purge', 'Oldest audit records deleted'
 
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -70,24 +71,3 @@ class AuditEvent(models.Model):
 
     def __str__(self):
         return f'{self.get_action_display()} · {self.created_at:%Y-%m-%d %H:%M}'
-
-
-class FailedLoginAttempt(models.Model):
-    """Security history for failed authentication attempts, retained independently of Axes lockout counters."""
-
-    username = models.CharField(max_length=255, blank=True)
-    ip_address = models.GenericIPAddressField(null=True, blank=True)
-    user_agent = models.CharField(max_length=512, blank=True)
-    path_info = models.CharField(max_length=512, blank=True)
-    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
-
-    class Meta:
-        ordering = ('-created_at', '-pk')
-        indexes = [
-            models.Index(fields=('username', '-created_at'), name='audits_fail_user_time_idx'),
-        ]
-        verbose_name = 'Failed login attempt'
-        verbose_name_plural = 'Failed login attempts'
-
-    def __str__(self):
-        return f'{self.username or "Unknown account"} · {self.created_at:%Y-%m-%d %H:%M}'

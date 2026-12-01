@@ -1,10 +1,10 @@
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
 from django.test import RequestFactory, TestCase
+from django.urls import reverse
 
-from audits.models import AuditEvent, FailedLoginAttempt
+from audits.models import AuditEvent
 from audits.privacy import mask_ip_address
-from audits.signals import record_failed_login_attempt
 from audits.services import record_audit_event
 from role_management.models import Role
 from role_management.services import ensure_default_roles, get_role_content_type
@@ -103,19 +103,36 @@ class AuditPrivacyTests(TestCase):
         self.assertEqual(mask_ip_address('2001:db8:abcd:1234::1'), '2001:db8:abcd::/48')
         self.assertEqual(mask_ip_address('not-an-ip'), '')
 
-    def test_failed_login_signal_records_ip_without_password(self):
-        request = RequestFactory().post('/login/')
-        request.META['REMOTE_ADDR'] = '198.51.100.24'
-        request.META['HTTP_USER_AGENT'] = 'Audit test browser'
 
-        record_failed_login_attempt(
-            sender='tests',
-            credentials={'username': 'person@example.com', 'password': 'never-store-this'},
-            request=request,
+class AuditTrailPurgeTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        ensure_default_roles()
+        cls.admin = User.objects.create_superuser(
+            email='audit-purge-admin@example.com',
+            password='Not-a-real-password-123!',
+            first_name='Audit',
+            middle_name='',
+            last_name='Administrator',
+            employee_ID='AUDIT-PURGE-001',
         )
 
-        attempt = FailedLoginAttempt.objects.get()
-        self.assertEqual(attempt.username, 'person@example.com')
-        self.assertEqual(attempt.ip_address, '198.51.100.24')
-        self.assertEqual(attempt.user_agent, 'Audit test browser')
-        self.assertNotIn('never-store-this', str(attempt.__dict__))
+    def test_purge_deletes_only_the_oldest_thirty_and_records_the_action(self):
+        events = [
+            AuditEvent.objects.create(
+                actor_name=f'Admin {index}',
+                action=AuditEvent.Action.USER_CREATE,
+                description=f'Test audit event {index}.',
+            )
+            for index in range(31)
+        ]
+        oldest_ids = [event.pk for event in events[:30]]
+        newest_id = events[-1].pk
+
+        self.client.force_login(self.admin)
+        response = self.client.post(reverse('audits:delete_oldest_audit_events'))
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(AuditEvent.objects.filter(pk__in=oldest_ids).exists())
+        self.assertTrue(AuditEvent.objects.filter(pk=newest_id).exists())
+        self.assertTrue(AuditEvent.objects.filter(action=AuditEvent.Action.AUDIT_PURGE).exists())
