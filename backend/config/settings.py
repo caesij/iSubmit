@@ -118,7 +118,7 @@ DATABASE_CONFIG['OPTIONS']['options'] = '-c search_path=public,extensions'
 DATABASES = {'default': DATABASE_CONFIG,}
 
 
-# File storage (Supabase S3-compatible)
+# File storage 
 STORAGES = {
     'default': {
         'BACKEND': 'storages.backends.s3.S3Storage',
@@ -128,19 +128,26 @@ STORAGES = {
     },
 }
 
-AWS_ACCESS_KEY_ID = os.getenv('SUPABASE_S3_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.getenv('SUPABASE_S3_SECRET_KEY')
-AWS_STORAGE_BUCKET_NAME = os.getenv('BUCKET_NAME')
-AWS_S3_ENDPOINT_URL = os.getenv('S3_ENDPOINT_URL')
-AWS_S3_REGION_NAME = os.getenv('S3_REGION_NAME')
+R2_ACCOUNT_ID = os.getenv('R2_ACCOUNT_ID')
 
-# Supabase-Specific S3 Compatibility
+if not R2_ACCOUNT_ID:
+    raise ImproperlyConfigured('R2_ACCOUNT_ID must be configured.')
+
+AWS_ACCESS_KEY_ID = os.getenv('R2_ACCESS_KEY_ID')
+AWS_SECRET_ACCESS_KEY = os.getenv('R2_SECRET_ACCESS_KEY')
+AWS_STORAGE_BUCKET_NAME = os.getenv('R2_BUCKET_NAME')
+
+AWS_S3_ENDPOINT_URL = (
+    f'https://{R2_ACCOUNT_ID}.r2.cloudflarestorage.com/'
+)
+
+AWS_S3_REGION_NAME = 'auto'
 AWS_S3_ADDRESSING_STYLE = 'path'
-AWS_DEFAULT_ACL = None
 AWS_S3_SIGNATURE_VERSION = 's3v4'
+
+AWS_DEFAULT_ACL = None
 AWS_QUERYSTRING_AUTH = True
 AWS_S3_FILE_OVERWRITE = False
-
 
 # Password Validation
 AUTH_PASSWORD_VALIDATORS = [
