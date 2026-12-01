@@ -1,0 +1,81 @@
+/* admin_staff_portal/core/submissions/faculty_submission/faculty_submission_bins.html */
+
+:where([data-css~="faculty-submission-bins-page"]) .submissions-container { padding: 0; }
+
+:where([data-css~="faculty-submission-bins-page"]) .faculty-header { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 12px 18px; margin-bottom: 16px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px rgba(28, 28, 28, 0.06); }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-header-left { display: flex; align-items: center; gap: 12px; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-avatar { width: 40px; height: 40px; border-radius: 50%; background: #7f1d1d; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-name { font-size: 16px; font-weight: 700; color: #1a1a1a; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-role { font-size: 12px; color: #6b7280; }
+:where([data-css~="faculty-submission-bins-page"]) .back-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; margin-bottom: 16px; border-radius: 6px; background: #b40000; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
+
+:where([data-css~="faculty-submission-bins-page"]) .approve-all-wrap { margin-left: auto; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-approve-all { padding: 8px 16px; background: #07883f; color: #fff; border: none; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-approve-all:disabled { background: #d1d5db; color: #6b7280; cursor: not-allowed; }
+:where([data-css~="faculty-submission-bins-page"]) .approve-help { max-width: 220px; margin: 5px 0 0; color: #6b7280; font-size: 11px; line-height: 1.4; }
+:where([data-css~="faculty-submission-bins-page"]) .submission-message { margin: 0 0 14px; padding: 11px 14px; border: 1px solid; border-radius: 6px; font-size: 13px; }
+:where([data-css~="faculty-submission-bins-page"]) .submission-message-success { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
+:where([data-css~="faculty-submission-bins-page"]) .submission-message-error { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+:where([data-css~="faculty-submission-bins-page"]) .submission-message-warning { color: #92400e; background: #fffbeb; border-color: #fde68a; }
+:where([data-css~="faculty-submission-bins-page"]) .submission-message-info { color: #1e40af; background: #eff6ff; border-color: #bfdbfe; }
+
+:where([data-css~="faculty-submission-bins-page"]) .filter-card { display: flex; align-items: center; flex: 0 0 auto; margin: 0 auto; }
+:where([data-css~="faculty-submission-bins-page"]) .filter-form { display: flex; }
+:where([data-css~="faculty-submission-bins-page"]) .filter-inputs { display: flex; gap: 12px; align-items: flex-end; flex-wrap: nowrap; }
+:where([data-css~="faculty-submission-bins-page"]) .select-wrap label { display: block; font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+:where([data-css~="faculty-submission-bins-page"]) .select-wrap select { width: 134px; padding: 7px 10px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-clear { display: inline-flex; align-items: center; justify-content: center; width: 108px; height: 34px; font-size: 12px; color: #6b7280; text-decoration: none; white-space: nowrap; align-self: flex-end; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-clear img { width: 14px; height: 14px; margin-right: 4px; }
+
+:where([data-css~="faculty-submission-bins-page"]) .table-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-submission-table-card { overflow: visible; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-submission-table-card .dropdown-menu { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 4px; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-submission-table-card .dropdown-menu form { margin: 0; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table thead tr { background: #fbe4e4; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table { table-layout: fixed; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th { text-align: left; padding: 14px 16px; font-weight: 700; color: #374151; font-size: 12px; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table td { padding: 18px 16px; border-top: 1px solid #f0f0f0; vertical-align: middle; color: #374151; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(1),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(1) { width: 3%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(2),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(2) { width: 18%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(3),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(3) { width: 14%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(4),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(4) { width: 12%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(5),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(5) { width: 12%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(6),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(6) { width: 12%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(7),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(7) { width: 10%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(8),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(8) { width: 12%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(9),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(9) { width: 7%; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table th:nth-child(9),
+:where([data-css~="faculty-submission-bins-page"]) .data-table td:nth-child(9) { text-align: center; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table .font-bold { font-weight: 700; color: #1a1a1a; }
+:where([data-css~="faculty-submission-bins-page"]) .data-table .text-sub { font-size: 11px; color: #9ca3af; }
+
+:where([data-css~="faculty-submission-bins-page"]) .pill { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+:where([data-css~="faculty-submission-bins-page"]) .pill-approved { background: #dcfce7; color: #15803d; }
+:where([data-css~="faculty-submission-bins-page"]) .pill-pending { background: #fef3c7; color: #b45309; }
+:where([data-css~="faculty-submission-bins-page"]) .pill-needs-revision { background: #fee2e2; color: #b91c1c; }
+:where([data-css~="faculty-submission-bins-page"]) .pill-under-review { background: #dbeafe; color: #1d4ed8; }
+:where([data-css~="faculty-submission-bins-page"]) .pill-pending-approval { background: #ede9fe; color: #6d28d9; }
+
+:where([data-css~="faculty-submission-bins-page"]) .action-cell { text-align: center; white-space: nowrap; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-icon { border: none; background: none; cursor: pointer; font-size: 16px; color: #6b7280; text-decoration: none; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-start-review { padding: 6px 12px; background: #7f1d1d; color: #fff; border: none; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; }
+:where([data-css~="faculty-submission-bins-page"]) .btn-view-doc { padding: 6px 12px; background: #fff; color: #7f1d1d; border: 1px solid #7f1d1d; border-radius: 6px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-block; }
+
+:where([data-css~="faculty-submission-bins-page"]) .faculty-breadcrumb { margin: 0 0 12px; color: #777; font-size: 12px; }
+:where([data-css~="faculty-submission-bins-page"]) .faculty-breadcrumb span { margin: 0 6px; color: #aaa; }
+
+:where([data-css~="faculty-submission-bins-page"]) .pagination-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 16px; padding: 12px 2px; font-size: 12px; color: #6b7280; }
+:where([data-css~="faculty-submission-bins-page"]) .pagination-controls { display: flex; grid-column: 2; gap: 8px; align-items: center; }
+:where([data-css~="faculty-submission-bins-page"]) .page-btn { display: flex; width: 28px; height: 28px; align-items: center; justify-content: center; border: none; border-radius: 4px; text-decoration: none; color: #6b7280; font-size: 18px; }
+:where([data-css~="faculty-submission-bins-page"]) .page-btn.active { background: #8f1010; color: #fff; font-size: 14px; font-weight: 700; }
+

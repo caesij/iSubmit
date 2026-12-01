@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' settings preferences-page shared-header-styles ' only %}{% endblock %}
+
 {% block css_modules %}settings preferences-page{% endblock %}
 {% load static %}
 

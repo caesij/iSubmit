@@ -1,4 +1,4 @@
-{% if page_obj.paginator.num_pages > 1 %}
+{% if page_obj.paginator.num_pages > 1 or show_single_page %}
     <nav class="pagination-footer audit-pagination" aria-label="Pagination">
         <span class="pagination-info">
             Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} records

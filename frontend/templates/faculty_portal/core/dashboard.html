@@ -1,4 +1,6 @@
 {% extends 'faculty_portal/base.html' %}
+{% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' dashboard-page shared-header-styles ' only %}{% endblock %}
+
 {% block css_modules %}dashboard-page{% endblock %}
 {% load static core_extras %}
 
@@ -86,27 +88,27 @@
                 <div
                     class="progress-seg-approved"
                     id="seg-approved"
-                    style="width: {{ approved_pct }}%;"
+                    data-style-width="{{ approved_pct }}%"
                 ></div>
                 <div
                     class="progress-seg-submitted"
                     id="seg-submitted"
-                    style="width: {{ submitted_pct }}%;"
+                    data-style-width="{{ submitted_pct }}%"
                 ></div>
                 <div
                     class="progress-seg-under-review"
                     id="seg-under-review"
-                    style="width: {{ under_review_pct }}%;"
+                    data-style-width="{{ under_review_pct }}%"
                 ></div>
                 <div
                     class="progress-seg-pending-approval"
                     id="seg-pending-approval"
-                    style="width: {{ pending_approval_pct }}%;"
+                    data-style-width="{{ pending_approval_pct }}%"
                 ></div>
                 <div
                     class="progress-seg-returned"
                     id="seg-returned"
-                    style="width: {{ returned_pct }}%;"
+                    data-style-width="{{ returned_pct }}%"
                 ></div>
             </div>
 
@@ -173,7 +175,7 @@
         </div>
 
             <!-- Submission list -->
-            <div id="submission-overview-list">
+            <div id="submission-overview-list" role="region" aria-label="Submission overview" tabindex="0">
                 {% for sub in overview_submissions %}
                     <div class="overview-row">
                         <div class="overview-file">
@@ -215,7 +217,7 @@
 
 
     <!-- Upcoming deadlines -->
-    <div class="panel-card">
+    <div class="panel-card dashboard-deadlines">
         <h2>Upcoming Deadlines</h2>
 
         <div id="upcoming-deadlines" role="region" aria-label="Upcoming deadlines" tabindex="0">
@@ -252,226 +254,5 @@
 
 <!-- Real-time dashboard updates -->
 
-<script>
-    let selectedOverviewTab = "{{ selected_tab|escapejs }}";
-
-    async function refreshFacultyDashboard(overviewOnly = false) {
-        try {
-            const dataUrl = new URL(
-                "{% url 'faculty_portal:dashboard_data' %}",
-                window.location.origin
-            );
-
-            dataUrl.searchParams.set("tab", selectedOverviewTab);
-
-            if (overviewOnly) {
-                dataUrl.searchParams.set("overview_only", "1");
-            }
-
-            const response = await fetch(dataUrl.toString(), {
-                method: "GET",
-                credentials: "same-origin",
-                headers: {
-                    "X-Requested-With": "XMLHttpRequest"
-                }
-            });
-
-            if (!response.ok) {
-                console.error("Failed to fetch dashboard data.");
-                return;
-            }
-
-            const data = await response.json();
-
-            /* ---------- Submission overview ---------- */
-            const overviewContainer = document.getElementById(
-                "submission-overview-list"
-            );
-
-            if (overviewContainer) {
-                overviewContainer.innerHTML = "";
-
-                if (
-                    !data.overview_submissions ||
-                    data.overview_submissions.length === 0
-                ) {
-                    overviewContainer.innerHTML = `
-                        <div style="text-align:center; padding:20px; color:#9ca3af; font-size:13px;">
-                            No submissions yet.
-                        </div>
-                    `;
-                } else {
-                    data.overview_submissions.forEach(function (sub) {
-                        const row = document.createElement("div");
-                        row.className = "overview-row";
-
-                        let statusHtml = "";
-
-                        if (sub.status === "APPROVED") {
-                            statusHtml =
-                                `<span class="pill pill-approved">Approved</span>`;
-                        } else if (
-                            sub.status === "SUBMITTED" ||
-                            sub.status === "RESUBMITTED"
-                        ) {
-                            statusHtml =
-                                `<span class="pill pill-submitted">Submitted</span>`;
-                        } else if (sub.status === "UNDER_REVIEW") {
-                            statusHtml =
-                                `<span class="pill pill-under-review">Under Review</span>`;
-                        } else if (sub.status === "PENDING_APPROVAL") {
-                            statusHtml =
-                                `<span class="pill pill-pending-approval">Pending Approval</span>`;
-                        } else if (sub.status === "NEEDS_REVISION") {
-                            statusHtml =
-                                `<span class="pill pill-returned">Returned</span>`;
-                        }
-
-                        row.innerHTML = `
-                            <div class="overview-file">
-                                <img
-                                    src="{% static 'images/Submission Overview Documents.svg' %}"
-                                    alt=""
-                                    class="overview-icon"
-                                >
-                                <div>
-                                    <div class="overview-name">${sub.title} ${sub.is_late ? '<span class="document-late-badge">Late</span>' : ''}</div>
-                                    <div class="overview-when">${sub.date} • ${sub.time}</div>
-                                </div>
-                            </div>
-                            ${statusHtml}
-                        `;
-
-                        overviewContainer.appendChild(row);
-                    });
-                }
-            }
-
-            if (overviewOnly) return;
-
-            /* ---------- Statistics ---------- */
-            function setStat(id, value) {
-                const element = document.getElementById(id);
-
-                if (!element) return;
-
-                if (element.textContent !== String(value)) {
-                    element.textContent = value;
-
-                    const card = element.parentElement;
-                    card.classList.remove("stat-flash");
-                    void card.offsetWidth;
-                    card.classList.add("stat-flash");
-                }
-            }
-
-            setStat("stat-total", data.total_requirements);
-            setStat("stat-approved", data.approved_count);
-            setStat("stat-submitted", data.total_submitted_count);
-            setStat("stat-under-review", data.under_review_count);
-            setStat("stat-pending-approval", data.pending_approval_count);
-            setStat("stat-returned", data.returned_count);
-
-            /* ---------- Progress bar ---------- */
-            const segments = {
-                "seg-approved": data.approved_pct,
-                "seg-submitted": data.submitted_pct,
-                "seg-under-review": data.under_review_pct,
-                "seg-pending-approval": data.pending_approval_pct,
-                "seg-returned": data.returned_pct
-            };
-
-            Object.entries(segments).forEach(function ([id, percentage]) {
-                const element = document.getElementById(id);
-
-                if (!element) {
-                    console.warn(`Progress bar segment not found: ${id}`);
-                    return;
-                }
-
-                element.style.width = `${Number(percentage) || 0}%`;
-            });
-
-
-            /* ---------- Upcoming deadlines ---------- */
-            const deadlineContainer = document.getElementById(
-                "upcoming-deadlines"
-            );
-
-            if (deadlineContainer) {
-                deadlineContainer.innerHTML = "";
-
-                if (
-                    !data.upcoming_deadlines ||
-                    data.upcoming_deadlines.length === 0
-                ) {
-                    deadlineContainer.innerHTML = `
-                        <div
-                            class="no-upcoming-deadlines"
-                            style="text-align:center; padding:16px; color:#9ca3af; font-size:13px;"
-                        >
-                            No upcoming deadlines.
-                        </div>
-                    `;
-                } else {
-                    data.upcoming_deadlines.forEach(function (req) {
-                        const row = document.createElement("div");
-                        row.className = "deadline-row";
-
-                        const icon = document.createElement("img");
-                        icon.className = "deadline-icon";
-                        icon.src =
-                            "{% static 'images/Upcoming Deadline Documents.svg' %}";
-                        icon.alt = "";
-
-                        const title = document.createElement("div");
-                        title.className = "deadline-title";
-                        title.textContent = `${req.requirement_title} (${req.left})`;
-
-                        const date = document.createElement("div");
-                        date.className = "deadline-date";
-                        date.textContent = req.deadline;
-
-                        row.appendChild(icon);
-                        row.appendChild(title);
-                        row.appendChild(date);
-
-                        deadlineContainer.appendChild(row);
-                    });
-                }
-            }
-        } catch (error) {
-            console.error(
-                "Dashboard realtime update failed:",
-                error
-            );
-        }
-    }
-
-    /* ---------- Tab filtering without page reload ---------- */
-    document.querySelectorAll(".overview-tab").forEach(function (tab) {
-        tab.addEventListener("click", function (event) {
-            event.preventDefault();
-
-            selectedOverviewTab = this.dataset.tab || "all";
-
-            document.querySelectorAll(".overview-tab").forEach(function (item) {
-                item.classList.remove("active");
-            });
-
-            this.classList.add("active");
-
-            const currentUrl = new URL(window.location.href);
-            currentUrl.searchParams.set("tab", selectedOverviewTab);
-            window.history.replaceState({}, "", currentUrl);
-
-            refreshFacultyDashboard(true);
-        });
-    });
-
-    /* ---------- Realtime dashboard updates ---------- */
-    document.addEventListener("dashboard-update", () => {
-        refreshFacultyDashboard(false);
-    });
-</script>
+<script src="{% static 'js/faculty_portal/dashboard.js' %}" data-selected-tab="{{ selected_tab }}" data-dashboard-data-url="{% url 'faculty_portal:dashboard_data' %}" data-submission-overview-documents-icon="{% static 'images/Submission Overview Documents.svg' %}" data-upcoming-deadline-documents-icon="{% static 'images/Upcoming Deadline Documents.svg' %}"></script>
 {% endblock %}

@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' program-management program-detail-styles shared-header-styles ' only %}{% endblock %}
+
 {% load static %}
 {% block css_modules %}program-management program-detail-styles{% endblock %}
 {% block title %}{{ program.short_name }} - Program Management{% endblock %}

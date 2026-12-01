@@ -119,7 +119,7 @@
                             accept=".pdf,.docx,.xlsx"
                             hidden
                             required
-                            onchange="this.form.requestSubmit()"
+                            data-auto-upload
                         >
                         <label for="resubmit-upload-{{ row.submission.id }}" class="btn-outline-danger">
                             <img src="{% static 'images/upload.svg' %}" alt="" class="upload-button-icon">
@@ -148,7 +148,7 @@
                             accept=".pdf,.docx,.xlsx"
                             hidden
                             required
-                            onchange="this.form.requestSubmit()"
+                            data-auto-upload
                         >
                         <label for="resubmit-{{ row.submission.id }}" class="submission-replace-button">
                             Replace
@@ -192,7 +192,7 @@
                         accept=".pdf,.docx,.xlsx"
                         hidden
                         required
-                        onchange="this.form.requestSubmit()"
+                        data-auto-upload
                     >
                     <label for="replace-{{ row.draft.id }}" class="submission-replace-button">
                         Replace
@@ -221,7 +221,7 @@
                         accept=".pdf,.docx,.xlsx"
                         hidden
                         required
-                        onchange="this.form.requestSubmit()"
+                        data-auto-upload
                     >
                     <label
                         for="upload-file-{{ row.slot.id }}"

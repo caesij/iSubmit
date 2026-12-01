@@ -1,0 +1,106 @@
+/* admin_staff_portal/notifications/create_notification.html */
+
+:where([data-css~="create-notification-page"]) .notification-form-page {
+    max-width: 760px;
+    margin: 24px auto;
+    padding: 24px 32px;
+    color: #1a1a1a;
+    font-family: "Poppins", sans-serif;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-card {
+    padding: 24px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-description {
+    margin: 0 0 24px;
+    color: #6b7280;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-field {
+    margin-bottom: 18px;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-field input,
+:where([data-css~="create-notification-page"]) .notification-form-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    color: #1a1a1a;
+    font: inherit;
+    font-size: 14px;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-field textarea {
+    resize: vertical;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-field input:focus,
+:where([data-css~="create-notification-page"]) .notification-form-field textarea:focus {
+    border-color: #7f1d1d;
+    outline: 2px solid rgb(127 29 29 / 15%);
+}
+
+:where([data-css~="create-notification-page"]) .notification-field-errors {
+    margin: 6px 0 0;
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-actions a,
+:where([data-css~="create-notification-page"]) .notification-form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 1px solid #7f1d1d;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-actions a {
+    background: #fff;
+    color: #7f1d1d;
+}
+
+:where([data-css~="create-notification-page"]) .notification-form-actions button {
+    background: #7f1d1d;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    :where([data-css~="create-notification-page"]) .notification-form-page {
+        padding: 16px;
+    }
+}
+

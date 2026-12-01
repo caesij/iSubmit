@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' submissions shared-header-styles ' only %}{% endblock %}
+
 {% load static core_extras %}
 
 {% block title %}Submissions - iSubmit{% endblock %}
@@ -140,15 +142,5 @@
 </div>
 
 
-<script>
-    // Clicking anywhere on a row (except its links and buttons) opens the period.
-    document.addEventListener("click", function (event) {
-        const row = event.target.closest("tr[data-href]");
-
-        if (row && !event.target.closest("a, button, form, .dropdown")) {
-            window.location.href = row.dataset.href;
-        }
-    });
-
-</script>
+<script src="{% static 'js/admin_staff_portal/requirements.js' %}"></script>
 {% endblock %}

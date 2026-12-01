@@ -1,0 +1,68 @@
+/* Consolidated module: css/pages/management_portal.css; enabled by management-tools-styles. */
+/* Keep management tools aligned with the portal directory pages. */
+:where([data-css~="management-tools-styles"]) .role-picker { position: relative; margin-top: 20px; max-width: 640px; }
+:where([data-css~="management-tools-styles"]) .role-picker summary { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fff; cursor: pointer; list-style: none; }
+:where([data-css~="management-tools-styles"]) .role-picker summary::-webkit-details-marker { display: none; }
+:where([data-css~="management-tools-styles"]) .role-picker summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid #777; border-bottom: 1.5px solid #777; transform: rotate(45deg); margin: -4px 3px 0 0; flex-shrink: 0; }
+:where([data-css~="management-tools-styles"]) .role-picker[open] summary { border-color: #a60700; }
+:where([data-css~="management-tools-styles"]) .role-picker-selection { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where([data-css~="management-tools-styles"]) .role-picker-selection strong { font-size: 14px; font-weight: 600; }
+:where([data-css~="management-tools-styles"]) .role-picker-caption,
+:where([data-css~="management-tools-styles"]) .role-picker-total { font-size: 12px; color: #666; }
+:where([data-css~="management-tools-styles"]) .role-picker-total { white-space: nowrap; }
+:where([data-css~="management-tools-styles"]) .role-picker-panel { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; background: #fff; border: 1px solid #e5d7d7; border-radius: 8px; box-shadow: 0 6px 20px #4500001a; overflow: hidden; }
+:where([data-css~="management-tools-styles"]) .role-picker-search { padding: 14px; border-bottom: 1px solid #eee; }
+:where([data-css~="management-tools-styles"]) .role-picker-search label { display: block; margin-bottom: 7px; }
+:where([data-css~="management-tools-styles"]) .role-picker-types { display: flex; gap: 6px; margin-top: 12px; }
+:where([data-css~="management-tools-styles"]) .role-picker-types button { min-height: 36px; padding: 6px 14px; background: #fff; border: 1px solid #ddd; border-radius: 5px; color: #555; font: inherit; font-size: 14px; cursor: pointer; }
+:where([data-css~="management-tools-styles"]) .role-picker-types button[aria-pressed="true"] { background: #f7eaea; color: #a60700; border-color: #dba4a2; font-weight: 600; }
+:where([data-css~="management-tools-styles"]) .role-picker-types button:hover { background: #fcf4f4; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .role-picker .role-list { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 4px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 8px; margin: 0; border: 0; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .role-picker .settings-tab { width: 100%; border: 0; padding: 10px 12px; min-height: 44px; }
+:where([data-css~="management-tools-styles"]) .role-picker .settings-tab > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+:where([data-css~="management-tools-styles"]) .role-picker [hidden] { display: none !important; }
+:where([data-css~="management-tools-styles"]) .role-picker-no-results { padding: 16px; color: #666; font-size: 14px; margin: 0; }
+:where([data-css~="management-tools-styles"]) .role-picker summary:focus-visible { outline: 2px solid #a60700; outline-offset: 3px; }
+:where([data-css~="management-tools-styles"]) .user-management-access-panel { padding: 20px; border-top: 1px solid #e7dddd; }
+:where([data-css~="management-tools-styles"]) .role-management-page .user-management-access-panel .permissions-header { margin-bottom: 18px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .user-management-access-panel .table-wrap { overflow-x: auto; }
+:where([data-css~="management-tools-styles"]) .user-management-access-panel .data-table { min-width: 680px; }
+:where([data-css~="management-tools-styles"]) .management-page-nav.panel-header { margin: 0 0 24px; padding: 0; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings { width: 100%; max-width: none; margin: 0; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .settings-card { padding: 22px; border: 1px solid #d8d8d8; border-radius: 9px; box-shadow: none; margin-bottom: 24px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .settings-card h2 { font-size: 18px; margin-bottom: 6px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .settings-card h2 .role-section-icon { display: none; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .card-sub { margin-bottom: 16px; color: #626262; line-height: 1.6; }
+:where([data-css~="management-tools-styles"]) .role-management-page .role-create-form .settings-actions { max-width: none; margin-top: 16px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .role-create-form .role-name-field { flex: 0 1 640px; }
+:where([data-css~="management-tools-styles"]) .role-management-page :is(.btn-save, .btn-cancel, .btn-danger) { min-height: 44px; border-radius: 5px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .btn-save { background: #b40000; border-color: #b40000; }
+:where([data-css~="management-tools-styles"]) .role-management-page input:not([type="hidden"]):not([type="checkbox"]),
+:where([data-css~="management-tools-styles"]) .role-management-page select { min-height: 44px; border-color: #d1d1d1; border-radius: 5px; box-shadow: none; }
+:where([data-css~="management-tools-styles"]) .role-management-page .role-filter-form .settings-actions { grid-template-columns: minmax(170px, 240px) minmax(200px, 1fr) auto auto; margin-top: 16px; gap: 16px; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .settings-tabs.role-list { margin-top: 20px; padding-top: 20px; gap: 12px; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .role-list .settings-tab { border-color: #d8d8d8; border-radius: 5px; min-height: 44px; padding: 10px 14px; color: #333; }
+:where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .role-list .settings-tab.active { background: #f7eaea; color: #a60700; border-color: #a60700; }
+:where([data-css~="management-tools-styles"]) .role-management-page .role-list small { background: #f3eeee; color: #666; }
+:where([data-css~="management-tools-styles"]) .role-management-page .role-empty-state { padding: 32px 24px !important; }
+:where([data-css~="management-tools-styles"]) .role-management-page .permission-page-card { border-color: #d8d8d8; border-radius: 7px; }
+:where([data-css~="management-tools-styles"]) .role-management-page .permission-page-header { background: #fcf8f8; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-create-card { padding: 22px; border-color: #d8d8d8; border-radius: 9px; box-shadow: none; margin-bottom: 24px; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-create-heading h3 { font-size: 18px; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-add-card { gap: 16px; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-add-card input { min-height: 44px; border-color: #d1d1d1; border-radius: 5px; box-shadow: none; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-add-button { min-height: 44px; background: #b40000; border-radius: 5px; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-table thead th { background: #f3e7e7; padding: 20px 18px; font-size: 16px; font-weight: 600; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-table th:nth-child(1) { width: 31%; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-table th:nth-child(2) { width: 17%; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-table th:nth-child(6) { width: 26%; }
+:where([data-css~="management-tools-styles"]) .program-list-page .program-table tbody td { padding: 22px 18px; color: #333; }
+@media (max-width: 768px) {
+    :where([data-css~="management-tools-styles"]) .role-management-page.faculty-settings .settings-card,
+:where([data-css~="management-tools-styles"]) .program-list-page .program-create-card { padding: 20px 16px; }
+    :where([data-css~="management-tools-styles"]) .role-management-page .role-filter-form .settings-actions { grid-template-columns: 1fr 1fr; }
+    :where([data-css~="management-tools-styles"]) .role-management-page .role-create-form .role-name-field { flex: auto; width: 100%; }
+    :where([data-css~="management-tools-styles"]) .role-management-page .role-filter-field { grid-column: 1 / -1; }
+}
+
+

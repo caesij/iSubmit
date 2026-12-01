@@ -1,0 +1,56 @@
+/* faculty_portal/general/settings_module/account_security.html */
+
+:where([data-css~="account-security-page"]) .security-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+:where([data-css~="account-security-page"]) .security-container { padding: 20px; }
+:where([data-css~="account-security-page"]) .security-card h2 { font-size: 16px; margin: 0 0 4px; }
+:where([data-css~="account-security-page"]) .security-card p { color: #6b7280; font-size: 12px; }
+:where([data-css~="account-security-page"]) .security-intro { padding: 0 0 18px; border: 0; border-bottom: 1px solid #d1d5db; border-radius: 0; margin: 0; }
+:where([data-css~="account-security-page"]) .security-section { margin: 18px 14px 0; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; box-shadow: 0 1px 4px rgba(28, 28, 28, .04); }
+:where([data-css~="account-security-page"]) .security-section-heading { display: flex; align-items: flex-start; gap: 13px; }
+:where([data-css~="account-security-page"]) .security-icon { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 4px; background: #fce7e7; }
+:where([data-css~="account-security-page"]) .security-icon.login-icon { background: #e7efff; }
+:where([data-css~="account-security-page"]) .security-icon img { width: 26px; height: 26px; }
+:where([data-css~="account-security-page"]) .security-section-heading h2 { margin-top: 1px; }
+:where([data-css~="account-security-page"]) .security-section-heading p { margin: 2px 0 0; }
+:where([data-css~="account-security-page"]) .security-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+:where([data-css~="account-security-page"]) .security-field { min-width: 0; }
+:where([data-css~="account-security-page"]) .security-field label { display: block; color: #232323; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+:where([data-css~="account-security-page"]) .password-input { position: relative; }
+:where([data-css~="account-security-page"]) .password-input input { width: 100%; height: 32px; box-sizing: border-box; padding: 7px 34px 7px 10px; border: 1px solid #d1d5db; border-radius: 5px; font-size: 12px; }
+:where([data-css~="account-security-page"]) .password-toggle { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; transform: translateY(-50%); background: transparent; cursor: pointer; }
+:where([data-css~="account-security-page"]) .password-toggle img { width: 15px; height: 15px; }
+:where([data-css~="account-security-page"]) .password-help { margin: 3px 0 0; color: #9ca3af !important; font-size: 10px !important; }
+:where([data-css~="account-security-page"]) .security-actions { text-align: right; margin-top: 14px; }
+:where([data-css~="account-security-page"]) .security-actions button,
+:where([data-css~="account-security-page"]) .logout-all { border: 0; border-radius: 5px; padding: 7px 14px; background: #a90000; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+:where([data-css~="account-security-page"]) .activity-table { width: 100%; margin: 14px 0 0; border-collapse: collapse; font-size: 11px; }
+:where([data-css~="account-security-page"]) .activity-table th,
+:where([data-css~="account-security-page"]) .activity-table td { text-align: left; padding: 8px 7px; border-bottom: 1px solid #e5e7eb; }
+:where([data-css~="account-security-page"]) .activity-table th { font-size: 11px; }
+:where([data-css~="account-security-page"]) .activity-table th:last-child,
+:where([data-css~="account-security-page"]) .activity-table td:last-child { display: none; }
+:where([data-css~="account-security-page"]) .activity-device { font-weight: 700; }
+:where([data-css~="account-security-page"]) .current { color: #15803d; font-size: 10px; margin-left: 5px; }
+:where([data-css~="account-security-page"]) .activity-action { border: 0; background: none; color: #b91c1c; font-weight: 700; cursor: pointer; }
+:where([data-css~="account-security-page"]) .activity-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+:where([data-css~="account-security-page"]) .activity-heading .security-section-heading { width: 100%; flex-direction: row; align-items: flex-start; }
+:where([data-css~="account-security-page"]) .activity-heading .security-section-heading > div { min-width: 0; }
+:where([data-css~="account-security-page"]) .activity-heading .security-section-heading h2,
+:where([data-css~="account-security-page"]) .activity-heading .security-section-heading p { display: block; }
+:where([data-css~="account-security-page"]) .activity-table { width: calc(100% - 112px); margin-left: 56px; margin-right: 56px; }
+:where([data-css~="account-security-page"]) .activity-selection { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+:where([data-css~="account-security-page"]) .activity-selection { margin-left: 56px; margin-right: 56px; }
+:where([data-css~="account-security-page"]) .activity-actions { display: flex; align-items: center; gap: 18px; }
+:where([data-css~="account-security-page"]) .activity-actions #logout-selected { display: none; }
+:where([data-css~="account-security-page"]) .activity-selection button { border: 0; background: none; color: #b91c1c; cursor: pointer; font-size: 11px; font-weight: 700; }
+:where([data-css~="account-security-page"]) .activity-actions .logout-all { background: #a90000; color: #fff; }
+:where([data-css~="account-security-page"]) .activity-selection button:disabled { color: #9ca3af; cursor: not-allowed; }
+@media (max-width: 760px) {
+    :where([data-css~="account-security-page"]) .security-fields { grid-template-columns: 1fr; }
+    :where([data-css~="account-security-page"]) .security-section { margin-left: 0; margin-right: 0; }
+    :where([data-css~="account-security-page"]) .activity-table { width: 100%; margin-left: 0; margin-right: 0; overflow-x: auto; }
+    :where([data-css~="account-security-page"]) .activity-selection { margin-left: 0; }
+    :where([data-css~="account-security-page"]) .activity-selection,
+:where([data-css~="account-security-page"]) .activity-actions { align-items: flex-start; flex-direction: column; }
+}
+

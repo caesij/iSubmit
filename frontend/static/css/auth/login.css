@@ -399,3 +399,10 @@ html:where([data-css~="auth-base-styles"]),
   :where([data-css~="auth-lockout-styles"]) main { overflow-wrap: anywhere; }
   :where([data-css~="auth-lockout-styles"]) a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Larger link targets on the existing stacked authentication layout. */
+@media (max-width: 900px) {
+  :where([data-css~="auth-base-styles"]) .login-password-group { margin-bottom: 42px; }
+  :where([data-css~="auth-base-styles"]) .forgot-password { bottom: -48px; min-height: 44px; }
+  :where([data-css~="auth-base-styles"]) .back-to-login { box-sizing: border-box; min-height: 44px; padding-block: 12px; }
+}

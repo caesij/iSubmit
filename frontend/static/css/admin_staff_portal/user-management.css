@@ -1,0 +1,46 @@
+/* Consolidated module: css/pages/user_management.css; enabled by user-directory-styles. */
+/* Shared spacing for the directory and account editor. */
+:where([data-css~="user-directory-styles"]) .user-management-page *,
+:where([data-css~="user-directory-styles"]) .user-management-nav * { box-sizing: border-box; }
+:where([data-css~="user-directory-styles"]) .user-management-page .panel-header,
+:where([data-css~="user-directory-styles"]) .user-management-nav { margin: 0 0 18px; padding: 0; }
+:where([data-css~="user-directory-styles"]) .user-list-actions { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .user-add-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; white-space: nowrap; }
+:where([data-css~="user-directory-styles"]) .user-add-button svg { width: 18px; height: 18px; flex-shrink: 0; }
+:where([data-css~="user-directory-styles"]) .user-management-page .table-toolbar { display: block; margin-bottom: 20px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .table-toolbar .filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; width: 100%; padding: 18px; margin: 0; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters .search-field { display: block; flex: 2 1 260px; width: auto; max-width: none; min-width: 200px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters .status-filter { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: 1 1 175px; min-width: 175px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters .status-label { display: block; margin: 0 0 6px; text-align: left; font-size: 14px; line-height: 20px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .status-filter .status-label { margin: 0; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters :is(input, select) { box-sizing: border-box; width: 100%; min-width: 0; height: 44px; font: inherit; font-size: 14px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters select { max-width: none; padding-left: 12px; padding-right: 32px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters .search-field input { padding-left: 12px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .filters :is(.action-button, .clear-button) { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; min-width: 0; height: 44px; min-height: 44px; margin: 0; padding: 10px 16px; white-space: nowrap; font-size: 14px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .table-wrap { max-width: 100%; overflow-x: auto; border-radius: 10px 10px 0 0; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table { width: 100%; min-width: 1280px; table-layout: fixed; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td) { padding: 18px 16px; vertical-align: middle; overflow-wrap: anywhere; white-space: normal; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(1) { width: 14%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(2) { width: 10%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(3) { width: 12%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(4) { width: 10%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(5) { width: 20%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(6) { width: 10%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(7) { width: 10%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(8) { width: 10%; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table :is(th, td):nth-child(9) { width: 4%; text-align: center; padding-left: 8px; padding-right: 8px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table th:last-child { font-size: 13px; }
+:where([data-css~="user-directory-styles"]) .user-management-page .data-table .account-status { white-space: nowrap; }
+:where([data-css~="user-directory-styles"]) .user-management-nav + .user-editor { max-width: none; margin: 0; }
+:where([data-css~="user-directory-styles"]) .user-management-nav + .user-editor .user-form-card { border-color: #d8d8d8; border-radius: 10px; box-shadow: none; padding: 24px; }
+:where([data-css~="user-directory-styles"]) .user-management-nav + .user-editor .user-editor-header { margin-bottom: 20px; }
+:where([data-css~="user-directory-styles"]) .user-management-nav + .user-editor :is(input:not([type="hidden"]):not([type="checkbox"]), select) { border-color: #d1d1d1; border-radius: 5px; }
+@media (max-width: 650px) {
+    :where([data-css~="user-directory-styles"]) .user-management-page .filters .search-field,
+:where([data-css~="user-directory-styles"]) .user-management-page .filters .status-filter { flex: 1 1 100%; min-width: 0; }
+    :where([data-css~="user-directory-styles"]) .user-management-page .table-toolbar .filters { padding: 16px; gap: 14px; }
+    :where([data-css~="user-directory-styles"]) .user-management-page .filters :is(input, select) { font-size: 16px; }
+    :where([data-css~="user-directory-styles"]) .user-management-nav + .user-editor .user-form-card { padding: 20px 16px; }
+}
+
+

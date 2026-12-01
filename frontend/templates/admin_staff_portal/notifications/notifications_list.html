@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' notification-content-page shared-header-styles ' only %}{% endblock %}
+
 {% load static %}
 {% block css_modules %}notification-content-page{% endblock %}
 
@@ -13,6 +15,6 @@ View and manage your notifications.
 {% block content %}
 
 {% include 'admin_staff_portal/notifications/_notification_content.html' %}
-<script src="{% static 'js/deadline-update-button.js' %}" defer></script>
+<script src="{% static 'js/admin_staff_portal/deadline-update-button.js' %}" defer></script>
 
 {% endblock %}

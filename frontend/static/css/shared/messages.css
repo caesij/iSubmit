@@ -1,0 +1,89 @@
+/* Message component used by authentication pages. */
+.portal-toast-stack {
+    position: fixed;
+    z-index: 1200;
+    right: 20px;
+    bottom: 22px;
+    left: 50%;
+    display: grid;
+    width: min(540px, calc(100vw - 32px));
+    gap: 10px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+.portal-toast {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 13px 14px 13px 16px;
+    border: 1px solid #D8DEE6;
+    border-left: 5px solid #64748B;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #344054;
+    box-shadow: 0 12px 34px rgba(16, 24, 40, 0.18);
+    font-size: 13px;
+    line-height: 1.5;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+.portal-toast-message {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.portal-toast-success {
+    border-color: #B7E8C8;
+    border-left-color: #16C45B;
+    background: #F0FFF5;
+    color: #14532D;
+}
+.portal-toast-error {
+    border-color: #E7B8B5;
+    border-left-color: #A60700;
+    background: #FFF7F6;
+    color: #A60700;
+}
+.portal-toast-warning {
+    border-color: #F0D7A5;
+    border-left-color: #D69E22;
+    background: #FFFBEB;
+    color: #78350F;
+}
+.portal-toast-info {
+    border-color: #C9D8F0;
+    border-left-color: #3972C6;
+    background: #F6FAFF;
+    color: #1E3A5F;
+}
+.portal-toast-dismiss {
+    display: inline-grid;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: currentColor;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.portal-toast-dismiss:hover {
+    background: rgba(16, 24, 40, 0.07);
+}
+.portal-toast.is-dismissing {
+    opacity: 0;
+    transform: translateY(8px);
+}
+@media (max-width: 700px) {.portal-toast-stack {
+        right: 12px;
+        bottom: 14px;
+        width: calc(100vw - 24px);
+    }}

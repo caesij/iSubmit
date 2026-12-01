@@ -1,0 +1,146 @@
+/* One selection-menu theme for both portals. Native selects retain their
+   values, validation, keyboard behavior, and change events. Listboxes stay intact. */
+@supports (appearance: base-select) {
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]),
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"])::picker(select) {
+        appearance: base-select;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background-image: none;
+        cursor: pointer;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"])::picker-icon {
+        color: #777;
+        transition: rotate 150ms ease;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]):open {
+        border-color: #a60700;
+        box-shadow: 0 0 0 3px #a6070012;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]):open::picker-icon {
+        rotate: 180deg;
+        color: #a60700;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"])::picker(select) {
+        box-sizing: border-box;
+        margin-top: 6px;
+        padding: 6px;
+        border: 1px solid #e5d7d7;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 6px 20px #4500001a;
+        max-height: 280px;
+        max-width: calc(100vw - 24px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 5px;
+        background: #fff;
+        color: #444;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option:where(:not(:disabled)):is(:hover, :focus) {
+        background: #f7eaea;
+        color: #a60700;
+        outline: none;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option:checked {
+        background: #f3dede;
+        color: #a60700;
+        font-weight: 600;
+    }
+
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option::checkmark { color: #a60700; }
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]):disabled,
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option:disabled { cursor: not-allowed; }
+    html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"]) option:disabled { color: #98a2b3; }
+
+    /* Explicitly retain hidden controls/options after opting into flex layout. */
+    html[data-portal] body select[hidden],
+    html[data-portal] body select option[hidden] { display: none; }
+
+    /* Native pickers no longer size themselves from the longest option.
+       Retain the existing document-filter columns and adjacent search width. */
+    html[data-css~="document-list-page"] .docs-container select[name="semester"] { width: 143px; }
+    html[data-css~="document-list-page"] .docs-container select[name="academic_year"] { width: 121px; }
+    html[data-css~="document-list-page"] .docs-container select[name="faculty_type"] { width: 170px; }
+
+    html[data-css~="program-detail-styles"] body .detail-filter select { width: 129px; gap: 0; padding-right: 4px; white-space: nowrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+        html[data-portal] body select:not([multiple]):where(:not([size]), [size="0"], [size="1"])::picker-icon { transition: none; }
+    }
+}
+
+/* The existing program multi-select keeps its checkbox behavior. */
+html[data-portal] .program-multiselect-options {
+    padding: 6px;
+    border: 1px solid #e5d7d7;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 6px 20px #4500001a;
+    overscroll-behavior: contain;
+}
+
+html[data-portal] .program-multiselect-options label {
+    gap: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: #fff;
+    color: #444;
+}
+
+html[data-portal] .program-multiselect-options label:is(:hover, :focus-within) {
+    background: #f7eaea;
+    color: #a60700;
+}
+
+html[data-portal] .program-multiselect-options label:has(:checked) {
+    background: #f3dede;
+    color: #a60700;
+    font-weight: 600;
+}
+
+html[data-portal] .program-multiselect-toggle[aria-expanded="true"] {
+    border-color: #a60700;
+    box-shadow: 0 0 0 3px #a6070012;
+}
+
+html[data-portal] .program-multiselect-toggle::after {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 6px;
+    margin: 0;
+    border: 0;
+    background: #777;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: none;
+}
+
+html[data-portal] .program-multiselect-toggle[aria-expanded="true"]::after {
+    background: #a60700;
+    transform: rotate(180deg);
+}

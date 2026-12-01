@@ -1,0 +1,161 @@
+/* faculty_portal/core/submission_bin/upload_files.html */
+
+        :where([data-css~="upload-files-page"]) .ocr-state { margin-top: 0.35rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+        :where([data-css~="upload-files-page"]) .text-extraction-status[data-status="PENDING"],
+:where([data-css~="upload-files-page"]) .text-extraction-status[data-status="PROCESSING"] { background: #fff4d6; color: #805b00; }
+        :where([data-css~="upload-files-page"]) .text-extraction-status[data-status="COMPLETED"] { background: #e0f5e8; color: #17663a; }
+        :where([data-css~="upload-files-page"]) .text-extraction-status[data-status="FAILED"] { background: #fde7e7; color: #9f2020; }
+        :where([data-css~="upload-files-page"]) .text-extraction-error { max-width: 20rem; color: #9f2020; white-space: normal; }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .action-cell .text-extraction-retry-form { margin: 5px 0 0; }
+        :where([data-css~="upload-files-page"]) .text-extraction-retry-button {
+            min-height: 25px;
+            padding: 3px 10px;
+            border: 1px solid #A60700;
+            border-radius: 5px;
+            background: #fff;
+            color: #A60700;
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.3;
+            cursor: pointer;
+        }
+        :where([data-css~="upload-files-page"]) .text-extraction-retry-button:hover {
+            background: #fff4f3;
+        }
+        :where([data-css~="upload-files-page"]) .btn-continue:disabled { opacity: 0.55; cursor: not-allowed; }
+        :where([data-css~="upload-files-page"]) .submission-readiness {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .step-card { display: none; }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .section-desc {
+            margin-bottom: 14px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .tab-nav {
+            justify-content: flex-start;
+            align-items: stretch;
+            margin-bottom: 16px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .tab-link,
+:where([data-css~="upload-files-page"]) .submission-bin-container .tab-link.active {
+            flex: 0 0 165px;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 8px 7px;
+            font-size: 16px;
+            line-height: 1.2;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .section-title {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .section-desc {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table {
+            table-layout: fixed;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th,
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table td {
+            padding: 11px 12px;
+            font-size: 13px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th {
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(1) {
+            width: 38px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(2) {
+            width: 18%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(3) {
+            width: 17%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(4) {
+            width: 14%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(5) {
+            width: 14%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(6) {
+            width: 11%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(7) {
+            width: 12%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(8) {
+            width: 15%;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table td {
+            height: 56px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .font-bold {
+            white-space: normal;
+            overflow: visible;
+            text-overflow: clip;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .status-badge,
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table .ocr-badge,
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table .file-view-button {
+            min-height: 28px;
+            height: 28px;
+            padding: 4px 9px;
+            font-size: 12px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .file-view-button {
+            width: 78px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .btn-outline,
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table .btn-outline-danger,
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table .btn-remove {
+            min-width: 76px;
+            height: 28px;
+            padding: 4px 9px;
+            font-size: 12px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table details {
+            margin-top: 3px;
+            font-weight: 400;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table details summary {
+            cursor: pointer;
+            font-weight: 700;
+            list-style-position: outside;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table details div {
+            padding: 2px 0 0 14px;
+            font-weight: 400;
+            line-height: 1.35;
+            white-space: normal;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .file-actions {
+            gap: 4px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .bottom-bar {
+            align-items: flex-start;
+            gap: 18px;
+            margin-top: 12px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .bottom-bar .info-note {
+            min-height: 58px;
+            padding: 10px 12px;
+        }
+        :where([data-css~="upload-files-page"]) .submission-bin-container .bottom-bar .btn-continue {
+            min-width: 166px;
+            height: 38px;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+

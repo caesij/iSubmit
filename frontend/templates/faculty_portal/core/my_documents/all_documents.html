@@ -1,4 +1,6 @@
 {% extends 'faculty_portal/base.html' %}
+{% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' all-documents-page shared-header-styles ' only %}{% endblock %}
+
 {% block css_modules %}all-documents-page{% endblock %}
 {% load static core_extras %}
 

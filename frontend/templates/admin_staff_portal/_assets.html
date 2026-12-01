@@ -1,0 +1,73 @@
+{% load static %}
+{# Source order is intentional: feature rules and shared overrides must not be reordered. #}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/portal.css' %}">
+{% if ' management-dashboard ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/management-dashboard.css' %}">
+{% endif %}
+{% if ' profile ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/profile.css' %}">
+{% endif %}
+{% if ' settings ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/settings.css' %}">
+{% endif %}
+{% if ' program-management ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/program-management.css' %}">
+{% endif %}
+{% if ' faculty-form ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/faculty-form.css' %}">
+{% endif %}
+{% if ' submissions ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/submissions.css' %}">
+{% endif %}
+{% if ' requirement-form-controls ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/requirement-form-controls.css' %}">
+{% endif %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/shell-details.css' %}">
+{% if ' reviewer-dashboard-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/reviewer-dashboard.css' %}">
+{% endif %}
+{% if ' create-notification-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/create-notification.css' %}">
+{% endif %}
+{% if ' notification-content-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/notification-content.css' %}">
+{% endif %}
+{% if ' account-security-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/account-security.css' %}">
+{% endif %}
+{% if ' preferences-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/preferences.css' %}">
+{% endif %}
+{% if ' document-list-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/document-list.css' %}">
+{% endif %}
+{% if ' document-file-view-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/document-file-view.css' %}">
+{% endif %}
+{% if ' user-list-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/user-list.css' %}">
+{% endif %}
+{% if ' faculty-submission-bins-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/faculty-submission-bins.css' %}">
+{% endif %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/review-submission.css' %}">
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/requirements-responsive.css' %}">
+{% if ' role-editor-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/role-management.css' %}">
+{% endif %}
+{% if ' user-editor-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/user-form.css' %}">
+{% endif %}
+{% if ' user-directory-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/user-management.css' %}">
+{% endif %}
+{% if ' program-detail-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/program-detail.css' %}">
+{% endif %}
+{% if ' course-catalogue-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/course-catalogue.css' %}">
+{% endif %}
+{% if ' management-tools-styles ' in modules %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/management-portal.css' %}">
+{% endif %}
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/portal-tail.css' %}">

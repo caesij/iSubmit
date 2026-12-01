@@ -1,0 +1,396 @@
+/* Main container */
+:where([data-css~="submissions-list-page"]) .my-submissions-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 16px 14px 28px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Statistics */
+:where([data-css~="submissions-list-page"]) .my-submissions-container .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-card {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    min-width: 0;
+    min-height: 62px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+    box-sizing: border-box;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-icon.orange {
+    background: #fbfbd9;
+    color: #e5a900;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-icon.green {
+    background: #d9f2e3;
+    color: #03a846;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-icon.blue {
+    background: #dae5fc;
+    color: #054fe8;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-icon.red {
+    background: #f2dad9;
+    color: #a60700;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: normal;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-card:nth-child(1) .stat-label {
+    color: #c5a900;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-card:nth-child(2) .stat-label {
+    color: #03a846;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-card:nth-child(3) .stat-label {
+    color: #054fe8;
+}
+
+:where([data-css~="submissions-list-page"]) .stat-card:nth-child(4) .stat-label {
+    color: #a60700;
+}
+
+/* Main two-column layout */
+:where([data-css~="submissions-list-page"]) .my-submissions-container .layout {
+    display: grid;
+    grid-template-columns: 165px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+
+:where([data-css~="submissions-list-page"]) .my-submissions-container .layout > form {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Filter sidebar */
+:where([data-css~="submissions-list-page"]) .filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 10px;
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+    box-sizing: border-box;
+}
+
+:where([data-css~="submissions-list-page"]) .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    margin: 0;
+}
+
+:where([data-css~="submissions-list-page"]) .filter-group label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+:where([data-css~="submissions-list-page"]) .filter-group input,
+:where([data-css~="submissions-list-page"]) .filter-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 34px;
+    padding: 7px 8px;
+    color: #374151;
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+:where([data-css~="submissions-list-page"]) .filter-group input:focus,
+:where([data-css~="submissions-list-page"]) .filter-group select:focus {
+    border-color: #a60700;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-return-link {
+    display: block;
+    width: 100%;
+    padding: 7px 8px;
+    color: #a60700;
+    background: #fff;
+    border: 1px solid #b91c1c;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-return-link:hover {
+    color: #fff;
+    background: #a60700;
+}
+
+/* Table container */
+:where([data-css~="submissions-list-page"]) .my-submissions-container .table-card {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid #e1e5ea;
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Horizontal table scrolling */
+:where([data-css~="submissions-list-page"]) .submission-table-scroll {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll:focus-visible {
+    outline: 2px solid #a60700;
+    outline-offset: -2px;
+}
+
+/* Updated 10-column table */
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table {
+    width: 100%;
+    min-width: 1385px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table thead tr {
+    background: #f4dddd;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th {
+    padding: 11px 9px;
+    color: #1f2937;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table td {
+    padding: 12px 9px;
+    color: #374151;
+    border-top: 1px solid #f0f0f0;
+    font-size: 11px;
+    line-height: 1.45;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+/* Column sizing */
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(1) {
+    width: 38px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(2) {
+    width: 230px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(3) {
+    width: 130px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(4) {
+    width: 115px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(5) {
+    width: 150px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(6) {
+    width: 145px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(7) {
+    width: 145px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(8) {
+    width: 145px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(9) {
+    width: 125px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(10) {
+    width: 162px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #7f1d1d;
+}
+
+/* Document cells */
+:where([data-css~="submissions-list-page"]) .file-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+:where([data-css~="submissions-list-page"]) .file-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+:where([data-css~="submissions-list-page"]) .file-link:hover .file-name {
+    color: #a60700;
+    text-decoration: underline;
+}
+
+:where([data-css~="submissions-list-page"]) .file-icon {
+    width: 17px;
+    height: 20px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+:where([data-css~="submissions-list-page"]) .file-name {
+    color: #1a1a1a;
+    font-size: 12px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+:where([data-css~="submissions-list-page"]) .file-size,
+:where([data-css~="submissions-list-page"]) .text-sub {
+    color: #9ca3af;
+    font-size: 10px;
+}
+
+/* Status badges */
+:where([data-css~="submissions-list-page"]) .pill {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+:where([data-css~="submissions-list-page"]) .pill-review {
+    color: #165be5;
+    background: #fff;
+    border-color: #5d8cff;
+}
+
+:where([data-css~="submissions-list-page"]) .pill-approved {
+    color: #079447;
+    background: #d9f3e5;
+    border-color: #a7e5c1;
+}
+
+:where([data-css~="submissions-list-page"]) .pill-revision {
+    color: #b91c1c;
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+:where([data-css~="submissions-list-page"]) .pill-submitted {
+    color: #b08a00;
+    background: #fffdf0;
+    border-color: #e6c928;
+}
+
+/* Tablet and desktop */
+@media (min-width: 680px) {
+    :where([data-css~="submissions-list-page"]) .my-submissions-container .layout {
+        grid-template-columns: 165px minmax(0, 1fr);
+    }
+
+    :where([data-css~="submissions-list-page"]) .my-submissions-container .stat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 679px) {
+    :where([data-css~="submissions-list-page"]) .my-submissions-container .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :where([data-css~="submissions-list-page"]) .my-submissions-container .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where([data-css~="submissions-list-page"]) .filter-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    :where([data-css~="submissions-list-page"]) .submission-return-link {
+        align-self: end;
+    }
+}
+
+@media (max-width: 380px) {
+    :where([data-css~="submissions-list-page"]) .my-submissions-container .stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :where([data-css~="submissions-list-page"]) .filter-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

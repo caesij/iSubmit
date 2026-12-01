@@ -1,0 +1,1300 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Page modules are selected by data-css on <html>.
+   :where() keeps the original selector specificity and page-specific cascade. */
+
+/* css/layout/admin_staff_portal.css */
+
+
+:root:where([data-portal="admin-staff"]) {
+  --portal-red-900: #7e0c0c;
+  --portal-red-800: #8f1010;
+  --portal-red-700: #af1717;
+  --portal-red-600: #ba1a1a;
+  --portal-red-500: #c92a2a;
+  --portal-red-300: #f0d6d7;
+  --portal-panel: #f5f5f5;
+  --portal-surface: #ffffff;
+  --portal-border: #d8d8d8;
+  --portal-text: #232323;
+  --portal-soft: #f5f2f2;
+  --portal-muted: #5a5a5a;
+  --portal-shadow: rgba(28, 28, 28, 0.08);
+}
+
+:where([data-portal="admin-staff"]) *,
+*:where([data-portal="admin-staff"]) { box-sizing: border-box; }
+
+html:where([data-portal="admin-staff"]),
+:where([data-portal="admin-staff"]) body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Poppins", sans-serif;
+  background: #0f0f0f;
+  color: var(--portal-text);
+}
+
+:where([data-portal="admin-staff"]) body {
+  min-height: 100vh;
+}
+
+:where([data-portal="admin-staff"]) img {
+  max-width: 100%;
+  display: block;
+}
+
+:where([data-portal="admin-staff"]) button,
+:where([data-portal="admin-staff"]) input,
+:where([data-portal="admin-staff"]) select {
+  font: inherit;
+}
+
+:where([data-portal="admin-staff"]) .admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #700909 0%, #8d0e0e 100%);
+}
+
+:where([data-portal="admin-staff"]) .sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 280px;
+  height: 100vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #8a0d0d 0%, #7c0909 100%);
+  color: #fff;
+  padding: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+:where([data-portal="admin-staff"]) .brand-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px 18px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+  text-align: center;
+}
+
+:where([data-portal="admin-staff"]) .brand-mark {
+  width: 86px;
+  height: 86px;
+  min-width: 86px;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+  padding: 0;
+}
+
+:where([data-portal="admin-staff"]) .brand-symbol {
+  width: 86px;
+  height: 86px;
+  display: block;
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+}
+
+:where([data-portal="admin-staff"]) .brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+:where([data-portal="admin-staff"]) .brand-sub {
+  font-size: 0.69rem;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.8);
+}
+
+:where([data-portal="admin-staff"]) .sidebar-nav {
+  padding: 16px 14px 12px;
+}
+
+:where([data-portal="admin-staff"]) .nav-section-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255,255,255,0.95);
+  margin: 10px 8px 8px;
+}
+
+:where([data-portal="admin-staff"]) .nav-list,
+:where([data-portal="admin-staff"]) .subnav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where([data-portal="admin-staff"]) .nav-item,
+:where([data-portal="admin-staff"]) .subnav-item {
+  display: block;
+}
+
+:where([data-portal="admin-staff"]) .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px 8px 12px;
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  font-size: 1.02rem;
+}
+
+:where([data-portal="admin-staff"]) .nav-link:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+:where([data-portal="admin-staff"]) .nav-link.active {
+  background: #f5f5f5;
+  color: #4d0202;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+  padding-left: 14px;
+}
+
+:where([data-portal="admin-staff"]) .nav-link.active span:last-child {
+  color: #4d0202;
+}
+
+:where([data-portal="admin-staff"]) .nav-link .icon {
+  width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.96;
+  flex-shrink: 0;
+}
+
+:where([data-portal="admin-staff"]) .nav-link .icon img,
+:where([data-portal="admin-staff"]) .notification-wrap .icon,
+:where([data-portal="admin-staff"]) .user-badge-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+:where([data-portal="admin-staff"]) .nav-link .icon img {
+  filter: brightness(0) invert(1);
+}
+
+:where([data-portal="admin-staff"]) .nav-link.active .icon img {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(42%) saturate(1964%) hue-rotate(346deg) brightness(100%) contrast(98%);
+}
+
+:where([data-portal="admin-staff"]) .subnav-list {
+  margin-top: 4px;
+  padding-left: 10px;
+  display: none;
+}
+
+:where([data-portal="admin-staff"]) .user-management-nav.is-open .subnav-list {
+  display: block;
+}
+
+:where([data-portal="admin-staff"]) .nav-toggle {
+  appearance: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+:where([data-portal="admin-staff"]) .user-management-nav .nav-toggle.active,
+:where([data-portal="admin-staff"]) .user-management-nav .nav-toggle.active span:last-child {
+  background: #f5f5f5;
+  color: #4d0202;
+}
+
+:where([data-portal="admin-staff"]) .user-management-nav .nav-toggle:not(.active),
+:where([data-portal="admin-staff"]) .user-management-nav .nav-toggle:not(.active) span:last-child {
+  background: transparent;
+  color: rgba(255,255,255,0.9);
+}
+
+:where([data-portal="admin-staff"]) .subnav-link {
+  display: block;
+  padding: 9px 10px 9px 14px;
+  margin: 2px 0 0 18px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 0.97rem;
+}
+
+:where([data-portal="admin-staff"]) .subnav-link:hover {
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+}
+
+:where([data-portal="admin-staff"]) .subnav-link.active {
+  background: #f5f5f5;
+  color: #720909;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18);
+}
+
+:where([data-portal="admin-staff"]) .sidebar-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.2);
+  margin: 14px 10px 12px;
+}
+
+:where([data-portal="admin-staff"]) .main-area {
+  flex: 1;
+  margin-left: 280px;
+  background: #f2f2f2;
+  min-width: 0;
+}
+
+:where([data-portal="admin-staff"]) .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: #f5f5f5;
+  min-height: 98px;
+  padding: 18px 22px 16px 26px;
+  border-bottom: 1px solid var(--portal-border);
+  gap: 16px;
+}
+
+:where([data-portal="admin-staff"]) .topbar-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+:where([data-portal="admin-staff"]) .page-icon {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:where([data-portal="admin-staff"]) .page-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: brightness(0) saturate(100%) invert(11%) sepia(42%) saturate(1964%) hue-rotate(346deg) brightness(100%) contrast(98%);
+}
+
+:where([data-portal="admin-staff"]) .topbar-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #272727;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+
+:where([data-portal="admin-staff"]) .topbar-subtitle {
+  margin-top: 0;
+  color: #5d5d5d;
+  font-size: 0.82rem;
+}
+
+:where([data-portal="admin-staff"]) .topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+
+/* Global search dropdown */
+
+:where([data-portal="admin-staff"]) .global-search {
+    position: relative;
+    flex: 0 1 520px;
+    width: min(520px, 38vw);
+    max-width: min(520px, 38vw);
+    min-width: 260px;
+}
+
+/* Main search input */
+:where([data-portal="admin-staff"]) .global-search > input[data-global-search-input] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 15px 10px 42px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--portal-text);
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(28, 28, 28, 0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+:where([data-portal="admin-staff"]) .global-search > input[data-global-search-input]::placeholder {
+    color: #8a8f98;
+}
+
+:where([data-portal="admin-staff"]) .global-search > input[data-global-search-input]:focus {
+    outline: none;
+    border-color: var(--portal-red-700);
+    box-shadow: 0 0 0 3px rgba(175, 23, 23, 0.12), 0 3px 8px rgba(28, 28, 28, 0.08);
+}
+
+/* Search icon */
+:where([data-portal="admin-staff"]) .global-search > .icon {
+    position: absolute;
+    left: 14px;
+    top: 22px;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    opacity: 0.58;
+    pointer-events: none;
+    z-index: 1;
+}
+
+:where([data-portal="admin-staff"]) .global-search > .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Main dropdown */
+:where([data-portal="admin-staff"]) .global-search-dropdown {
+    position: absolute;
+    top: calc(100% + 7px);
+    left: 0;
+    z-index: 1000;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    max-height: min(75vh, 600px);
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e1e3e6;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(28, 28, 28, 0.14);
+}
+
+:where([data-portal="admin-staff"]) .global-search-dropdown[hidden],
+:where([data-portal="admin-staff"]) .global-search-menu[hidden] {
+    display: none !important;
+}
+
+/* Advanced search */
+:where([data-portal="admin-staff"]) .global-search-advanced {
+    padding: 17px;
+    background: #fff;
+}
+
+:where([data-portal="admin-staff"]) .global-search-advanced-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 16px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-advanced-heading strong {
+    color: var(--portal-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+:where([data-portal="admin-staff"]) .global-search-advanced-heading span {
+    color: var(--portal-muted);
+    font-size: 11px;
+}
+
+/* Advanced search sections */
+:where([data-portal="admin-staff"]) .global-search-filter-section {
+    margin-top: 16px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-section h3 {
+    margin: 0 0 10px;
+    color: var(--portal-text);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-field label {
+    color: var(--portal-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--portal-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--portal-text);
+    font-size: 12px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-field input:focus {
+    outline: none;
+    border-color: var(--portal-red-700);
+    box-shadow: 0 0 0 2px rgba(175, 23, 23, 0.1);
+}
+
+:where([data-portal="admin-staff"]) .global-search-filter-field input::placeholder {
+    color: #9ca3af;
+}
+
+/* Advanced search button */
+:where([data-portal="admin-staff"]) .global-search-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-actions button {
+    min-height: 36px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--portal-red-700);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+:where([data-portal="admin-staff"]) .global-search-actions button:hover {
+    background: var(--portal-red-900);
+}
+
+/* Faculty search hint */
+:where([data-portal="admin-staff"]) .global-search-hint {
+    padding: 13px 17px;
+    border-bottom: 1px solid var(--portal-border);
+    color: var(--portal-muted);
+    font-size: 11px;
+}
+
+/* Live search results */
+:where([data-portal="admin-staff"]) .global-search-menu {
+    position: static;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 8px 0;
+    border-top: 1px solid var(--portal-border);
+    background: var(--portal-surface);
+}
+
+:where([data-portal="admin-staff"]) .global-search-group h2 {
+    margin: 8px 14px 4px;
+    color: var(--portal-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+:where([data-portal="admin-staff"]) .global-search-result {
+    display: block;
+    padding: 10px 17px;
+    color: var(--portal-text);
+    font-size: 0.84rem;
+    text-decoration: none;
+}
+
+:where([data-portal="admin-staff"]) .global-search-result:hover,
+:where([data-portal="admin-staff"]) .global-search-result:focus {
+    background: #fff5f5;
+    color: var(--portal-red-800);
+    outline: none;
+}
+
+:where([data-portal="admin-staff"]) .global-search-document-result {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+:where([data-portal="admin-staff"]) .global-search-document-module {
+    display: block;
+    margin-bottom: 4px;
+    color: #777;
+    font-size: 11px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-document-owner {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 11px;
+}
+
+:where([data-portal="admin-staff"]) .global-search-document-owner a {
+    color: #8f1010;
+    text-decoration: none;
+}
+
+:where([data-portal="admin-staff"]) .global-search-document-owner a:hover {
+    text-decoration: underline;
+}
+
+:where([data-portal="admin-staff"]) .global-search-empty {
+    padding: 18px 14px;
+    color: #777;
+    font-size: 12px;
+    text-align: center;
+}
+
+:where([data-portal="admin-staff"]) .global-search-view-all {
+    display: block;
+    padding: 12px 14px;
+    border-top: 1px solid #e5e7eb;
+    color: #8f1010;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+:where([data-portal="admin-staff"]) .global-search-view-all:hover {
+    background: #f9fafb;
+    text-decoration: underline;
+}
+
+:where([data-portal="admin-staff"]) .notification-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #f2f2f2;
+  border-radius: 50%;
+  border: 1px solid #d6d6d6;
+  position: relative;
+}
+
+:where([data-portal="admin-staff"]) .notification-wrap .icon {
+  width: 18px;
+  height: 18px;
+}
+
+:where([data-portal="admin-staff"]) .notification-dot {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  background: #d32222;
+  border-radius: 50%;
+  border: 2px solid #f5f5f5;
+}
+
+:where([data-portal="admin-staff"]) .user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid #d8d8d8;
+  color: #2b2b2b;
+}
+
+:where([data-portal="admin-staff"]) .user-badge-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #c41616;
+  border: 2px solid #e1b8b8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.35);
+}
+
+:where([data-portal="admin-staff"]) .user-badge-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  filter: none;
+}
+
+:where([data-portal="admin-staff"]) .user-badge-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:where([data-portal="admin-staff"]) .user-badge-meta {
+  display: block;
+  font-size: 0.72rem;
+  color: #666;
+  font-weight: 600;
+}
+
+:where([data-portal="admin-staff"]) .content-shell {
+  padding: 18px 22px 28px;
+}
+
+:where([data-portal="admin-staff"]) .page-panel {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--portal-border);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+  padding: 0;
+}
+
+:where([data-portal="admin-staff"]) .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 0 12px;
+  margin-bottom: 0;
+  border-bottom: 1px solid #d7d7d7;
+}
+
+:where([data-portal="admin-staff"]) .section-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 6px;
+}
+
+:where([data-portal="admin-staff"]) .tab-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #4a4a4a;
+}
+
+:where([data-portal="admin-staff"]) .tab-link.active {
+  color: var(--portal-red-700);
+}
+
+:where([data-portal="admin-staff"]) .tab-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 4px;
+  background: var(--portal-red-700);
+  border-radius: 999px;
+}
+
+:where([data-portal="admin-staff"]) .table-toolbar {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 10px;
+}
+
+:where([data-portal="admin-staff"]) .filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+  min-height: 64px;
+  border: 1px solid #d2d2d2;
+  border-radius: 12px;
+  background: #fff;
+  padding: 10px 14px 10px 12px;
+  box-sizing: border-box;
+  justify-content: flex-start;
+}
+
+:where([data-portal="admin-staff"]) .action-button {
+  margin-left: auto;
+}
+
+:where([data-portal="admin-staff"]) .search-field {
+  position: relative;
+  flex: 0 1 700px;
+  width: 700px;
+  min-width: 340px;
+  max-width: 700px;
+  display: flex;
+  align-items: center;
+}
+
+:where([data-portal="admin-staff"]) .search-field input,
+:where([data-portal="admin-staff"]) .filter-select,
+:where([data-portal="admin-staff"]) .form-input,
+:where([data-portal="admin-staff"]) .form-select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 12px;
+  color: var(--portal-text);
+  font-size: 0.96rem;
+  box-sizing: border-box;
+}
+
+:where([data-portal="admin-staff"]) .search-field input {
+  padding-left: 40px;
+}
+
+:where([data-portal="admin-staff"]) .search-field .icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  opacity: 0.7;
+}
+
+:where([data-portal="admin-staff"]) .search-field .icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+:where([data-portal="admin-staff"]) .status-filter {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 170px;
+  gap: 3px;
+  height: 100%;
+}
+
+:where([data-portal="admin-staff"]) .status-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #4a4a4a;
+  line-height: 1;
+}
+
+:where([data-portal="admin-staff"]) .filter-select {
+  max-width: 190px;
+  min-width: 150px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #4a4a4a 50%), linear-gradient(135deg, #4a4a4a 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+:where([data-portal="admin-staff"]) .clear-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  background: #fff;
+  color: #3d3d3d;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where([data-portal="admin-staff"]) .clear-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+:where([data-portal="admin-staff"]) .action-button,
+:where([data-portal="admin-staff"]) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--portal-red-700);
+  background: var(--portal-red-700);
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+:where([data-portal="admin-staff"]) .action-button {
+  min-width: 118px;
+  min-height: 42px;
+  height: 42px;
+  padding: 8px 14px;
+  flex-direction: row;
+  line-height: 1.1;
+  text-align: center;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+:where([data-portal="admin-staff"]) .manage-program-button {
+  min-width: 148px;
+}
+
+:where([data-portal="admin-staff"]) .filters > .manage-program-button {
+  margin-left: auto;
+}
+
+:where([data-portal="admin-staff"]) .filters > .manage-program-button + .action-button {
+  margin-left: 0;
+}
+
+:where([data-portal="admin-staff"]) .action-button-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+:where([data-portal="admin-staff"]) .action-button:hover,
+:where([data-portal="admin-staff"]) .btn:hover {
+  filter: brightness(0.98);
+}
+
+:where([data-portal="admin-staff"]) .btn-secondary {
+  background: #fff;
+  border-color: var(--portal-border);
+  color: var(--portal-text);
+}
+
+:where([data-portal="admin-staff"]) .btn-ghost {
+  background: #f6f6f6;
+  color: var(--portal-text);
+  border-color: var(--portal-border);
+}
+
+:where([data-portal="admin-staff"]) .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--portal-border);
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+}
+
+:where([data-portal="admin-staff"]) .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+:where([data-portal="admin-staff"]) .data-table thead th {
+  background: #f3e7e7;
+  color: #3a3a3a;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 14px 14px;
+  border-bottom: 1px solid var(--portal-border);
+}
+
+:where([data-portal="admin-staff"]) .data-table tbody td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #e4e4e4;
+  vertical-align: middle;
+  font-size: 0.96rem;
+  color: #2d2d2d;
+}
+
+:where([data-portal="admin-staff"]) .data-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+:where([data-portal="admin-staff"]) .data-table tbody tr:nth-child(odd) {
+  background: #fff;
+}
+
+:where([data-portal="admin-staff"]) .account-status {
+  display: inline-block;
+  min-width: 80px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+:where([data-portal="admin-staff"]) .account-status.active {
+  background: #e8f5ec;
+  color: #267b46;
+}
+
+:where([data-portal="admin-staff"]) .account-status.inactive {
+  background: #f8e7e7;
+  color: #9c2b2b;
+}
+
+:where([data-portal="admin-staff"]) .last-active {
+  color: #4f4f4f;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+:where([data-portal="admin-staff"]) .table-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+:where([data-portal="admin-staff"]) .action-trigger {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #4f4f4f;
+  border-radius: 6px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where([data-portal="admin-staff"]) .action-trigger:hover {
+  background: rgba(0,0,0,0.04);
+}
+
+:where([data-portal="admin-staff"]) .management-form {
+  padding: 18px 20px 18px;
+}
+
+:where([data-portal="admin-staff"]) .form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 20px 18px;
+  margin-top: 8px;
+}
+
+:where([data-portal="admin-staff"]) .form-card {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--portal-border);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+}
+
+:where([data-portal="admin-staff"]) .form-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0 18px;
+  font-size: 1.05rem;
+  color: #1f1f1f;
+}
+
+:where([data-portal="admin-staff"]) .step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--portal-red-700);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.94rem;
+}
+
+:where([data-portal="admin-staff"]) .email-account-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+}
+
+:where([data-portal="admin-staff"]) .form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+:where([data-portal="admin-staff"]) .form-field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2f2f2f;
+}
+
+:where([data-portal="admin-staff"]) .label-required::after {
+  content: " *";
+  color: var(--portal-red-700);
+}
+
+:where([data-portal="admin-staff"]) .form-input,
+:where([data-portal="admin-staff"]) .form-select {
+  border: 1px solid #d2d2d2;
+  border-radius: 6px;
+  min-height: 42px;
+  background: #fff;
+  padding: 10px 12px;
+  color: #2d2d2d;
+}
+
+:where([data-portal="admin-staff"]) .form-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, #6d6d6d 50%), linear-gradient(135deg, #6d6d6d 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% - 2px), calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+:where([data-portal="admin-staff"]) .form-note {
+  margin-top: -4px;
+  font-size: 0.75rem;
+  color: #646464;
+}
+
+:where([data-portal="admin-staff"]) .checkbox-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+:where([data-portal="admin-staff"]) .checkbox-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #2f2f2f;
+}
+
+:where([data-portal="admin-staff"]) .checkbox-item input {
+  margin-top: 3px;
+  width: 14px;
+  height: 14px;
+}
+
+:where([data-portal="admin-staff"]) .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 12px;
+}
+
+:where([data-portal="admin-staff"]) .btn-cancel {
+  margin-right: auto;
+}
+
+:where([data-portal="admin-staff"]) .btn-draft {
+  background: #fff;
+  border-color: var(--portal-border);
+  color: var(--portal-text);
+  min-width: 150px;
+}
+
+:where([data-portal="admin-staff"]) .btn-send {
+  min-width: 250px;
+}
+
+:where([data-portal="admin-staff"]) .form-actions .btn {
+  min-width: 144px;
+}
+
+:where([data-portal="admin-staff"]) .action-icon-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  object-fit: contain;
+}
+
+:where([data-portal="admin-staff"]) .inline-form-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+:where([data-portal="admin-staff"]) .inline-form-title h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+:where([data-portal="admin-staff"]) .split-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+
+:where([data-portal="admin-staff"]) .empty-row {
+  color: #666;
+  padding: 18px;
+}
+
+@media (max-width: 1024px) {
+  :where([data-portal="admin-staff"]) .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 230px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  :where([data-portal="admin-staff"]) .main-area {
+    margin-left: 230px;
+  }
+
+  :where([data-portal="admin-staff"]) .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  :where([data-portal="admin-staff"]) .form-grid,
+:where([data-portal="admin-staff"]) .split-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  :where([data-portal="admin-staff"]) .admin-shell {
+    flex-direction: column;
+  }
+
+  :where([data-portal="admin-staff"]) .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  :where([data-portal="admin-staff"]) .main-area {
+    margin-left: 0;
+  }
+
+  :where([data-portal="admin-staff"]) .form-grid,
+:where([data-portal="admin-staff"]) .split-layout {
+    grid-template-columns: 1fr;
+  }
+
+  :where([data-portal="admin-staff"]) .topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  :where([data-portal="admin-staff"]) .global-search {
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* admin_staff_portal/notifications/notif_dropdown.html */
+
+:where([data-portal="admin-staff"]) .notif-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-header strong {
+    font-size: 14px;
+    color: #1a1a1a;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-header span {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-list {
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-form {
+    margin: 0;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item {
+    width: 100%;
+    display: block;
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 1px solid #f3f4f6;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item:hover {
+    background: #fafafa;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item.unread {
+    background: #fff7f7;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item strong {
+    display: -webkit-box;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #1a1a1a;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item p {
+    margin: 0 0 5px;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-item small {
+    color: #9ca3af;
+    font-size: 10px;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-empty {
+    padding: 28px 14px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-footer {
+    border-top: 1px solid #e5e7eb;
+}
+
+:where([data-portal="admin-staff"]) .notif-dropdown-footer a {
+    display: block;
+    padding: 11px;
+    color: #b91c1c;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+

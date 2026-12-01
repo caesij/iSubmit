@@ -1,0 +1,162 @@
+/* faculty_portal/core/submission_bin/submission_complete.html */
+
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .step-card {
+            display: none;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .tab-nav {
+            justify-content: flex-start;
+            align-items: stretch;
+            margin-bottom: 16px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .tab-link,
+:where([data-css~="submission-complete-page"]) .submission-complete-page .tab-link.active {
+            flex: 0 0 165px;
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px;
+            font-size: 16px;
+            line-height: 1.2;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .section-title {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .section-desc {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-header .section-desc {
+            margin-bottom: 14px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-header .banner-success {
+            flex: 0 0 453px;
+            margin: 0 0 14px;
+            min-height: 52px;
+            padding: 10px 12px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .banner-success .banner-title {
+            font-size: 11px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .banner-success .banner-sub {
+            font-size: 11px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table {
+            table-layout: fixed;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th,
+:where([data-css~="submission-complete-page"]) .submission-complete-page .data-table td {
+            padding: 11px 12px;
+            font-size: 13px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th {
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:first-child {
+            width: 42px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(2) { width: 27%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(3) { width: 18%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(4) { width: 15%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(5) { width: 18%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(6) { width: 13%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(7) { width: 9%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table td {
+            height: 56px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table .pill-complete {
+            min-width: 80px;
+            padding: 4px 8px;
+            background: #fffdf0;
+            color: #b08a00;
+            border: 1px solid #e6c928;
+            text-align: center;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info {
+            margin: 14px 0;
+            padding: 10px 14px;
+            min-height: 58px;
+            align-items: center;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info > div {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info .banner-title,
+:where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info .banner-sub {
+            margin: 0;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info .banner-title {
+            font-size: 13px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-info .banner-sub {
+            font-size: 12px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-steps {
+            margin-top: 0;
+            padding: 24px 40px 25px;
+            border: 1px solid #e1e1e1;
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-steps h3 {
+            margin-bottom: 14px;
+            font-size: 16px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-steps-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 68px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card {
+            min-height: 50px;
+            padding: 8px 12px;
+            border-color: #cfd3d8;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card-icon {
+            width: 25px;
+            height: 25px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card-icon img {
+            width: 15px;
+            height: 15px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card-title {
+            font-size: 12px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card-sub {
+            font-size: 9px;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card.track-card .next-card-title {
+            color: #b57600;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card.upload-card .next-card-title {
+            color: #123f91;
+        }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .next-card.dashboard-card .next-card-title {
+            color: #08733d;
+        }
+        @media (max-width: 800px) {
+            :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-header {
+                display: block;
+            }
+            :where([data-css~="submission-complete-page"]) .submission-complete-page .completion-header .banner-success {
+                width: 100%;
+            }
+            :where([data-css~="submission-complete-page"]) .submission-complete-page .next-steps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+

@@ -1,0 +1,44 @@
+/* admin_staff_portal/core/documents/_document_list.html */
+
+:where([data-css~="document-list-page"]) .docs-container { padding: 0; }
+:where([data-css~="document-list-page"]) .docs-tabs { display: flex; gap: 24px; border-bottom: 2px solid #d8d8d8; margin-bottom: 24px; }
+:where([data-css~="document-list-page"]) .docs-tab { padding: 12px 0; color: #232323; text-decoration: none; font-size: 16px; font-weight: 500; border-bottom: 3px solid transparent; }
+:where([data-css~="document-list-page"]) .docs-tab:hover { color: #232323; }
+:where([data-css~="document-list-page"]) .docs-tab.active { color: #232323; font-weight: 700; border-bottom-color: #ba1a1a; }
+:where([data-css~="document-list-page"]) .filter-card,
+:where([data-css~="document-list-page"]) .table-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; }
+:where([data-css~="document-list-page"]) .filter-card { padding: 16px; margin-bottom: 16px; }
+:where([data-css~="document-list-page"]) .filter-inputs { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+:where([data-css~="document-list-page"]) .search-group { flex: 1 1 260px; min-width: 220px; }
+:where([data-css~="document-list-page"]) .search-group label,
+:where([data-css~="document-list-page"]) .select-wrap label,
+:where([data-css~="document-list-page"]) .search-help { display: block; font-size: 11px; color: #6b7280; margin-bottom: 4px; }
+:where([data-css~="document-list-page"]) .search-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+:where([data-css~="document-list-page"]) .search-controls input,
+:where([data-css~="document-list-page"]) .select-wrap select { padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; }
+:where([data-css~="document-list-page"]) .search-controls input { box-sizing: border-box; min-width: 0; flex: 1 1 180px; }
+:where([data-css~="document-list-page"]) .select-wrap select { min-width: 140px; }
+:where([data-css~="document-list-page"]) .search-help { margin: 5px 0 0; line-height: 1.4; }
+:where([data-css~="document-list-page"]) .btn-search,
+:where([data-css~="document-list-page"]) .btn-action,
+:where([data-css~="document-list-page"]) .btn-clear { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+:where([data-css~="document-list-page"]) .btn-search,
+:where([data-css~="document-list-page"]) .btn-action { border: 1px solid #7f1d1d; color: #fff; background: #7f1d1d; }
+:where([data-css~="document-list-page"]) .btn-clear { align-self: flex-start; margin-top: 21px; border: 1px solid #7f1d1d; color: #7f1d1d; background: #fff; text-decoration: none; white-space: nowrap; }
+:where([data-css~="document-list-page"]) .bulk-actions { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; }
+:where([data-css~="document-list-page"]) .bulk-actions span { margin-right: auto; color: #6b7280; font-size: 12px; }
+:where([data-css~="document-list-page"]) .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+:where([data-css~="document-list-page"]) .data-table thead tr { background: #fbe4e4; }
+:where([data-css~="document-list-page"]) .data-table th { text-align: left; padding: 12px 16px; font-weight: 700; color: #374151; font-size: 12px; }
+:where([data-css~="document-list-page"]) .data-table td { padding: 14px 16px; border-top: 1px solid #f0f0f0; vertical-align: middle; color: #374151; }
+:where([data-css~="document-list-page"]) .checkbox-cell { width: 36px; }
+:where([data-css~="document-list-page"]) .fname-link { color: #1a1a1a; text-decoration: none; font-weight: 700; }
+:where([data-css~="document-list-page"]) .fname-link:hover { text-decoration: underline; }
+:where([data-css~="document-list-page"]) .text-sub { font-size: 11px; color: #9ca3af; }
+:where([data-css~="document-list-page"]) .pagination-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 0; font-size: 12px; color: #6b7280; }
+:where([data-css~="document-list-page"]) .pagination-controls { display: flex; grid-column: 2; gap: 6px; }
+:where([data-css~="document-list-page"]) .page-btn { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 1px solid #e5e7eb; border-radius: 6px; text-decoration: none; color: #374151; font-size: 12px; }
+:where([data-css~="document-list-page"]) .page-btn.active { background: #7f1d1d; color: #fff; border-color: #7f1d1d; }
+:where([data-css~="document-list-page"]) .page-btn-disabled { border-color: transparent; color: #9ca3af; }
+@media (max-width: 900px) { :where([data-css~="document-list-page"]) .table-card { overflow-x: auto; } :where([data-css~="document-list-page"]) .data-table { min-width: 850px; } }
+

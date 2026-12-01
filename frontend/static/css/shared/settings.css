@@ -1,0 +1,376 @@
+/* css/pages/settings.css */
+:where([data-css~="settings"]) .settings-tabs {
+	display: flex;
+	gap: 28px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid #e5e7eb;
+	overflow-x: auto;
+}
+
+:where([data-css~="settings"]) .settings-tab {
+	padding: 10px 2px;
+	border-bottom: 2px solid transparent;
+	color: #6b7280;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+:where([data-css~="settings"]) .settings-tab.active {
+	border-bottom-color: #7f1d1d;
+	color: #7f1d1d;
+	font-weight: 700;
+}
+
+:where([data-css~="settings"]) .faculty-settings {
+	max-width: 100%;
+}
+
+:where([data-css~="settings"]) .faculty-settings .settings-tabs {
+	gap: 28px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid #d8d8d8;
+}
+
+:where([data-css~="settings"]) .faculty-settings .settings-tab {
+	padding: 10px 2px;
+	color: #232323;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+:where([data-css~="settings"]) .faculty-settings .settings-tab.active {
+	border-bottom: 3px solid #ba1a1a;
+	color: #ba1a1a;
+	font-weight: 700;
+}
+
+:where([data-css~="settings"]) .faculty-settings .settings-card {
+	padding: 20px 22px;
+	border-radius: 9px;
+}
+
+:where([data-css~="settings"]) .faculty-settings .settings-card h2 {
+	font-size: 18px;
+}
+
+:where([data-css~="settings"]) .faculty-settings .card-sub {
+	margin-bottom: 18px;
+}
+
+:where([data-css~="settings"]) .channel-list {
+	border-top: 1px solid #d8d8d8;
+}
+
+:where([data-css~="settings"]) .channel-header,
+:where([data-css~="settings"]) .channel-row {
+	display: grid;
+	grid-template-columns: 1fr 180px 180px;
+	align-items: center;
+	gap: 18px;
+	padding: 12px 10px;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+:where([data-css~="settings"]) .channel-header {
+	min-height: 58px;
+	color: #1a1a1a;
+	font-size: 12px;
+	font-weight: 700;
+}
+
+:where([data-css~="settings"]) .channel-header span:first-child {
+	text-align: left;
+}
+
+:where([data-css~="settings"]) .channel-row strong {
+	font-size: 14px;
+}
+
+:where([data-css~="settings"]) .channel-option-heading {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 10px;
+	text-align: left;
+}
+
+:where([data-css~="settings"]) .channel-option-heading > img {
+	width: 22px;
+	height: 22px;
+	object-fit: contain;
+}
+
+:where([data-css~="settings"]) .channel-option-heading > span {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+:where([data-css~="settings"]) .channel-option-heading strong {
+	font-size: 14px;
+	font-weight: 500;
+}
+
+:where([data-css~="settings"]) .channel-option-heading small {
+	color: #1a1a1a;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+:where([data-css~="settings"]) .channel-switch {
+	display: flex;
+	justify-content: flex-start;
+	padding-left: 28px;
+}
+
+:where([data-css~="settings"]) .channel-switch input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+:where([data-css~="settings"]) .channel-slider {
+	position: relative;
+	display: block;
+	width: 54px;
+	height: 24px;
+	border-radius: 999px;
+	background: #d1d5db;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+:where([data-css~="settings"]) .channel-slider::before {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	content: "";
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+	transition: transform 0.2s ease;
+}
+
+:where([data-css~="settings"]) .channel-switch input:checked + .channel-slider {
+	background: #b90000;
+}
+
+:where([data-css~="settings"]) .channel-switch input:checked + .channel-slider::before {
+	transform: translateX(30px);
+}
+
+:where([data-css~="settings"]) .channel-switch input:focus-visible + .channel-slider {
+	outline: 2px solid #b90000;
+	outline-offset: 2px;
+}
+
+:where([data-css~="settings"]) .channel-check {
+	display: flex;
+	justify-content: center;
+}
+
+:where([data-css~="settings"]) .channel-check input {
+	width: 16px;
+	height: 16px;
+	accent-color: #ba1a1a;
+}
+
+@media (max-width: 700px) {
+	:where([data-css~="settings"]) .channel-header,
+:where([data-css~="settings"]) .channel-row {
+		grid-template-columns: minmax(150px, 1fr) 92px 92px;
+		gap: 8px;
+		padding-left: 4px;
+		padding-right: 4px;
+	}
+
+	:where([data-css~="settings"]) .channel-switch {
+		padding-left: 10px;
+	}
+
+	:where([data-css~="settings"]) .channel-option-heading {
+		gap: 5px;
+	}
+
+	:where([data-css~="settings"]) .channel-option-heading > img {
+		width: 18px;
+		height: 18px;
+	}
+}
+
+:where([data-css~="settings"]) .settings-card,
+:where([data-css~="settings"]) .page-card,
+:where([data-css~="settings"]) .section-card {
+	margin-bottom: 16px;
+	padding: 22px;
+	border: 1px solid #e5e7eb;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(28, 28, 28, 0.04);
+}
+
+:where([data-css~="settings"]) .settings-card h2,
+:where([data-css~="settings"]) .page-card h2 {
+	margin: 0 0 2px;
+	color: #1a1a1a;
+	font-size: 18px;
+}
+
+:where([data-css~="settings"]) .card-sub {
+	margin: 0 0 18px;
+	color: #6b7280;
+	font-size: 14px;
+}
+
+:where([data-css~="settings"]) .pref-grid,
+:where([data-css~="settings"]) .pw-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px 32px;
+}
+
+:where([data-css~="settings"]) .pref-field,
+:where([data-css~="settings"]) .pw-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+:where([data-css~="settings"]) .pref-field label,
+:where([data-css~="settings"]) .pw-field label {
+	color: #374151;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+:where([data-css~="settings"]) .field-note,
+:where([data-css~="settings"]) .field-hint,
+:where([data-css~="settings"]) .section-desc {
+	color: #9ca3af;
+	font-size: 13px;
+}
+
+:where([data-css~="settings"]) .pref-field select,
+:where([data-css~="settings"]) .pref-field input,
+:where([data-css~="settings"]) .pw-field input {
+	width: 100%;
+	min-height: 42px;
+	padding: 9px 12px;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	color: #1a1a1a;
+	font-size: 14px;
+}
+
+:where([data-css~="settings"]) .settings-actions {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 22px;
+}
+
+:where([data-css~="settings"]) .btn-save {
+	min-height: 40px;
+	padding: 9px 20px;
+	border: 0;
+	border-radius: 8px;
+	background: #7f1d1d;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+:where([data-css~="settings"]) .notification-list,
+:where([data-css~="settings"]) .permission-list {
+	border-top: 1px solid #e5e7eb;
+}
+
+:where([data-css~="settings"]) .notification-channel-title {
+	margin-top: 24px !important;
+}
+
+:where([data-css~="settings"]) .notification-row,
+:where([data-css~="settings"]) .permission-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 16px 0;
+	border-bottom: 1px solid #e5e7eb;
+}
+
+:where([data-css~="settings"]) .notification-row strong,
+:where([data-css~="settings"]) .permission-row strong {
+	display: block;
+	color: #1a1a1a;
+	font-size: 14px;
+}
+
+:where([data-css~="settings"]) .notification-row p,
+:where([data-css~="settings"]) .permission-row small {
+	display: block;
+	margin: 3px 0 0;
+	color: #9ca3af;
+	font-size: 13px;
+}
+
+:where([data-css~="settings"]) .switch {
+	position: relative;
+	width: 42px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+:where([data-css~="settings"]) .switch input {
+	width: 0;
+	height: 0;
+	opacity: 0;
+}
+
+:where([data-css~="settings"]) .slider {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+	background: #d1d5db;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+:where([data-css~="settings"]) .slider::before {
+	position: absolute;
+	bottom: 3px;
+	left: 3px;
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: #fff;
+	content: "";
+	transition: transform 0.2s ease;
+}
+
+:where([data-css~="settings"]) .switch input:checked + .slider {
+	background: #ba1a1a;
+}
+
+:where([data-css~="settings"]) .switch input:checked + .slider::before {
+	transform: translateX(20px);
+}
+
+:where([data-css~="settings"]) .permission-row input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	accent-color: #ba1a1a;
+}
+
+@media (max-width: 700px) {
+	:where([data-css~="settings"]) .pref-grid,
+:where([data-css~="settings"]) .pw-grid {
+		grid-template-columns: 1fr;
+	}
+}
+

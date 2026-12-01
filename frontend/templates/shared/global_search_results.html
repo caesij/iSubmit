@@ -7,11 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search Results - iSubmit</title>
 
-    {% if request.user.is_faculty %}
-    <link rel="stylesheet" href="{% static 'css/layout/faculty_portal.css' %}">
-    {% else %}
-    <link rel="stylesheet" href="{% static 'css/layout/admin_staff_portal.css' %}">
-    {% endif %}
+    <link rel="stylesheet" href="{% static 'css/shared/search-results.css' %}">
 </head>
 
 <body>

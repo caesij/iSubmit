@@ -1,4 +1,6 @@
 {% extends 'faculty_portal/base.html' %}
+{% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' submissions submission-complete-page shared-header-styles ' only %}{% endblock %}
+
 {% block css_modules %}submissions submission-complete-page{% endblock %}
 
 {% load static core_extras %}
@@ -94,7 +96,7 @@ Upload and manage academic documents
             <button
                 class="banner-close"
                 type="button"
-                onclick="this.closest('.banner').style.display='none'"
+                data-dismiss-banner
             >
                 &times;
             </button>
@@ -281,7 +283,7 @@ Upload and manage academic documents
         <button
             class="banner-close"
             type="button"
-            onclick="this.closest('.banner').style.display='none'"
+            data-dismiss-banner
         >
             &times;
         </button>
@@ -383,4 +385,5 @@ Upload and manage academic documents
 
 </div>
 
+<script src="{% static 'js/shared/template-actions.js' %}"></script>
 {% endblock %}

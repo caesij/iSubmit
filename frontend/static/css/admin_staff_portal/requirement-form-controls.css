@@ -1,0 +1,210 @@
+/* css/pages/requirement-form-controls.css */
+:where([data-css~="requirement-form-controls"]) .requirement-editor .requirement-multi-picker > select[multiple] {
+    display: none;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-editor .requirement-field > select:not([multiple]) {
+    appearance: auto;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-multi-picker {
+    position: relative;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-button {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: 100%;
+    min-height: 42px;
+    padding: 7px 34px 7px 12px;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--submissions-text);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-button:focus {
+    outline: 2px solid rgba(50, 50, 50, 0.12);
+    border-color: #222;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-placeholder {
+    color: #777;
+    font-size: 12px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-chip {
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-chevron {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #686868;
+    border-bottom: 2px solid #686868;
+    transform: translateY(-65%) rotate(45deg);
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-menu {
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    display: none;
+    padding: 7px;
+    border: 1px solid #d6d6d6;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 7px 18px rgba(28, 28, 28, 0.15);
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-menu.is-open {
+    display: block;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-search {
+    width: 100%;
+    min-height: 36px;
+    margin-bottom: 5px;
+    padding: 7px 10px;
+    border: 1px solid #d2d2d2;
+    border-radius: 6px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-options {
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 8px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #333;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option:hover,
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option.is-selected {
+    background: #f3f3f3;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option strong,
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option small {
+    display: block;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option strong {
+    color: #333;
+    font-size: 12px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option small {
+    margin-top: 2px;
+    color: #666;
+    font-size: 11px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-check {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    border: 1px solid #bdbdbd;
+    border-radius: 4px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option.is-selected .requirement-picker-check {
+    border-color: #333;
+    background: #333;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-option.is-selected .requirement-picker-check::after {
+    display: block;
+    width: 7px;
+    height: 4px;
+    margin: 3px 0 0 3px;
+    border-bottom: 2px solid #fff;
+    border-left: 2px solid #fff;
+    content: "";
+    transform: rotate(-45deg);
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-picker-empty {
+    display: block;
+    padding: 9px;
+    color: #777;
+    font-size: 12px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch-field,
+:where([data-css~="requirement-form-controls"]) .validation-toggle-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 9px 12px;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch-field input,
+:where([data-css~="requirement-form-controls"]) .validation-toggle-field input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch {
+    position: relative;
+    width: 42px;
+    height: 22px;
+    order: -1;
+    border-radius: 999px;
+    background: #d1d5db;
+    cursor: pointer;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch::before {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    content: "";
+    transition: transform 0.2s ease;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch-field input:checked ~ .requirement-switch,
+:where([data-css~="requirement-form-controls"]) .validation-toggle-field input:checked ~ .requirement-switch {
+    background: #ba1a1a;
+}
+
+:where([data-css~="requirement-form-controls"]) .requirement-switch-field input:checked ~ .requirement-switch::before,
+:where([data-css~="requirement-form-controls"]) .validation-toggle-field input:checked ~ .requirement-switch::before {
+    transform: translateX(20px);
+}
+
