@@ -5,8 +5,9 @@ from axes.utils import reset as axes_reset
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
-from django.core.paginator import Paginator
 from django.core.exceptions import PermissionDenied
+from django.core.paginator import Paginator
+from django.db import transaction
 from django.db.models import BooleanField, Case, Count, Q, Sum, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -14,7 +15,7 @@ from django.utils.dateparse import parse_date
 from django.views.decorators.http import require_GET, require_POST
 
 from accounts.decorators import access_required
-from audits.models import AuditEvent, FailedLoginAttempt
+from audits.models import AuditEvent
 from audits.privacy import mask_ip_address
 from audits.services import record_audit_event
 
@@ -174,29 +175,11 @@ def access_attempts_view(request):
     pagination_query = request.GET.copy()
     pagination_query.pop('page', None)
 
-    history = FailedLoginAttempt.objects.all()
-    if query:
-        history = history.filter(
-            Q(username__icontains=query)
-            | Q(ip_address__icontains=query)
-            | Q(user_agent__icontains=query)
-            | Q(path_info__icontains=query)
-        )
-    history = history.order_by('-created_at', '-pk')
-    history_paginator = Paginator(history, 10)
-    history_page_obj = history_paginator.get_page(request.GET.get('history_page'))
-    history_pagination_query = request.GET.copy()
-    history_pagination_query.pop('history_page', None)
-
     return render(request, f'{TEMPLATE_DIR}/access_attempts.html', {
         'page_title': 'Access Attempts',
         'attempts': page_obj.object_list,
         'page_obj': page_obj,
         'pagination_query': pagination_query.urlencode(),
-        'history_attempts': history_page_obj.object_list,
-        'history_page_obj': history_page_obj,
-        'history_pagination_query': history_pagination_query.urlencode(),
-        'ip_retention_days': settings.SECURITY_IP_RETENTION_DAYS,
         'matching_records': matching_records,
         'statistics': statistics,
         'search_query': query,
@@ -245,5 +228,36 @@ def reset_access_attempt_view(request, attempt_id):
         metadata={'attempt_username': username},
     )
 
-    messages.success(request, 'The Axes lockout record was cleared. Historical failed-login evidence remains available until its retention period expires.')
+    messages.success(request, 'The Axes lockout record was cleared.')
     return redirect('audits:access_attempts')
+
+
+@access_required('access_audit_trail')
+@require_POST
+def delete_oldest_audit_events_view(request):
+    if not request.user.is_admin:
+        raise PermissionDenied('Only authorized administrators may delete audit records.')
+
+    with transaction.atomic():
+        oldest_ids = list(
+            AuditEvent.objects.order_by('created_at', 'pk')
+            .values_list('pk', flat=True)[:30]
+        )
+        deleted_count = AuditEvent.objects.filter(pk__in=oldest_ids).delete()[0] if oldest_ids else 0
+
+        if deleted_count:
+            record_audit_event(
+                action=AuditEvent.Action.AUDIT_PURGE,
+                description=f'Deleted the oldest {deleted_count} audit trail record(s).',
+                request=request,
+                target_type='audits.AuditEvent',
+                target_label=f'{deleted_count} oldest record(s)',
+                metadata={'count': deleted_count},
+            )
+
+    if deleted_count:
+        messages.success(request, f'{deleted_count} oldest audit trail record(s) were deleted.')
+    else:
+        messages.info(request, 'There are no audit records to delete.')
+
+    return redirect('audits:audit_trail')

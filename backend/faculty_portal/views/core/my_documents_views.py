@@ -7,6 +7,7 @@ from django.views.decorators.http import require_http_methods
 from faculty_portal.helpers.my_documents import _render_repository
 from accounts.decorators import access_required
 from submissions.models import DocumentMetadata, DocumentSubmission
+from submissions.helpers import get_submission_return_remarks
 from submissions.querysets import active_document_queryset
 
 TEMPLATE_DIR = 'faculty_portal/core/my_documents'
@@ -79,7 +80,7 @@ def document_file_view(request, document_id, source='all'):
             'slot__course',
             'reviewed_by',
             'approved_by',
-        ),
+        ).prefetch_related('revisions__reviews__reviewed_by'),
         pk=document_id,
         faculty=request.user,
         status=DocumentSubmission.SubmissionStatus.APPROVED
@@ -99,7 +100,8 @@ def document_file_view(request, document_id, source='all'):
             submission=document
         ).order_by('-version_number').first(),
         'back_url_name': back_url_name,
-        'breadcrumb_label': breadcrumb_label
+        'breadcrumb_label': breadcrumb_label,
+        'return_remarks': get_submission_return_remarks(document),
     }
 
     return render(request, f'{TEMPLATE_DIR}/document_file_view.html', context)

@@ -61,8 +61,7 @@
             <thead>
                 <tr>
                     <th>File Name</th>
-                    <th>Program</th>
-                    <th>Section</th>
+                    <th>For</th>
                     <th>Academic Term</th>
                     <th>Submitted</th>
                     <th>Approved</th>
@@ -85,8 +84,7 @@
                                 {% include 'shared/_late_badge.html' with submission=sub %}
                             </div>
                         </td>
-                        <td>{{ sub.assigned_program_name|default:'—' }}</td>
-                        <td>{{ sub.assigned_section|default:'—' }}</td>
+                        <td>{{ sub.slot.label|default:'—' }}</td>
                         <td>
                             <div>{{ sub.requirement.period.get_semester_display }}</div>
                             <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
@@ -113,7 +111,7 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="8" class="table-empty-state">No documents to show.</td>
+                        <td colspan="7" class="table-empty-state">No documents to show.</td>
                     </tr>
                 {% endfor %}
             </tbody>

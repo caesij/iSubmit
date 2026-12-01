@@ -7604,22 +7604,65 @@ html:where([data-css~="submissions"]),
   :where([data-css~="review-submission-page"]) .rs-review-item .when { color: var(--muted); font-size: 12px; margin-top: 2px; }
   :where([data-css~="review-submission-page"]) .rs-review-empty { font-size: 13px; color: var(--muted); }
 
-  :where([data-css~="review-submission-page"]) .rs-actions form { margin: 0; }
-  :where([data-css~="review-submission-page"]) .rs-btn {
+  :where([data-css~="review-submission-page"]) .rs-action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  :where([data-css~="review-submission-page"]) .rs-actions > form,
+  :where([data-css~="review-submission-page"]) .rs-actions .rs-action-form,
+  :where([data-css~="review-submission-page"]) .rs-actions .rs-revision form {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    min-width: 0;
+  }
+  :where([data-css~="review-submission-page"]) .rs-actions textarea {
     display: block;
     width: 100%;
-    text-align: center;
-    border: none;
+    min-height: 88px;
+    max-height: 180px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 11px;
+    border: 1px solid var(--line);
     border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 10px;
-    transition: filter .15s ease;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    resize: vertical;
   }
-  :where([data-css~="review-submission-page"]) .rs-btn:last-child { margin-bottom: 0; }
-  :where([data-css~="review-submission-page"]) .rs-btn:hover { filter: brightness(0.94); }
+  :where([data-css~="review-submission-page"]) .rs-actions textarea:focus {
+    border-color: var(--maroon);
+    outline: 3px solid rgba(122, 12, 12, .10);
+    outline-offset: 1px;
+  }
+  :where([data-css~="review-submission-page"]) .rs-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 38px;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    margin: 0;
+    transition: filter .15s ease, box-shadow .15s ease;
+  }
+  :where([data-css~="review-submission-page"]) .rs-btn:hover { filter: brightness(0.95); }
+  :where([data-css~="review-submission-page"]) .rs-btn:focus-visible {
+    outline: 3px solid rgba(122, 12, 12, .18);
+    outline-offset: 2px;
+  }
 
   :where([data-css~="review-submission-page"]) .rs-btn-primary { background: var(--maroon); color: #fff; }
   :where([data-css~="review-submission-page"]) .rs-btn-approve { background: #166534; color: #fff; }
@@ -7638,12 +7681,11 @@ html:where([data-css~="submissions"]),
   :where([data-css~="review-submission-page"]) .rs-live-note { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 8px 12px; }
 
   :where([data-css~="review-submission-page"]) .rs-btn-danger { background: #b91c1c; color: #fff; }
+  :where([data-css~="review-submission-page"]) .rs-revision { margin: 0; min-width: 0; }
   :where([data-css~="review-submission-page"]) .rs-revision summary { list-style: none; cursor: pointer; }
   :where([data-css~="review-submission-page"]) .rs-revision summary::-webkit-details-marker { display: none; }
-  :where([data-css~="review-submission-page"]) .rs-revision textarea {
-    width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px;
-    padding: 10px; font: inherit; font-size: 13px; margin: 10px 0; resize: vertical;
-  }
+  :where([data-css~="review-submission-page"]) .rs-revision summary::marker { content: ""; }
+  :where([data-css~="review-submission-page"]) .rs-revision[open] summary { margin-bottom: 9px; }
 
   @media (max-width: 900px) {
     :where([data-css~="review-submission-page"]) .rs-grid { grid-template-columns: 1fr; }
@@ -10168,4 +10210,25 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     .period-detail-page .period-requirements-card {
         max-height: 65vh;
     }
+}
+
+
+/* Confirmation dialog for the Audit Trail retention action. */
+:where([data-css~="audit-module-styles"]) .audit-card-heading-actions { display: flex; align-items: center; gap: 12px; }
+:where([data-css~="audit-module-styles"]) .audit-button.danger { border-color: var(--portal-red-700); background: var(--portal-red-700); color: #fff; }
+:where([data-css~="audit-module-styles"]) .audit-button.danger:hover { border-color: var(--portal-red-800); background: var(--portal-red-800); }
+:where([data-css~="audit-module-styles"]) .audit-delete-modal[hidden] { display: none; }
+:where([data-css~="audit-module-styles"]) .audit-delete-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
+:where([data-css~="audit-module-styles"]) .audit-delete-backdrop { position: absolute; inset: 0; background: rgba(31, 25, 25, .58); }
+:where([data-css~="audit-module-styles"]) .audit-delete-dialog { position: relative; width: min(430px, 100%); padding: 28px 30px 24px; border: 1px solid #e4d4d4; border-radius: 12px; background: #fff; box-shadow: 0 20px 50px rgba(35, 18, 18, .25); text-align: center; }
+:where([data-css~="audit-module-styles"]) .audit-delete-icon { display: grid; width: 46px; height: 46px; margin: 0 auto 14px; place-items: center; border: 4px solid #f7d8d8; border-radius: 50%; background: #b91c1c; color: #fff; font-size: 1.35rem; font-weight: 700; }
+:where([data-css~="audit-module-styles"]) .audit-delete-dialog h2 { margin: 0; color: #2b2020; font-size: 1.25rem; }
+:where([data-css~="audit-module-styles"]) .audit-delete-dialog p { max-width: 340px; margin: 9px auto 22px; color: #656060; font-size: .86rem; line-height: 1.55; }
+:where([data-css~="audit-module-styles"]) .audit-delete-actions { display: flex; justify-content: center; gap: 10px; }
+:where([data-css~="audit-module-styles"]) .audit-delete-actions form { margin: 0; }
+:where([data-css~="audit-module-styles"]) body.audit-delete-open { overflow: hidden; }
+@media (max-width: 700px) {
+  :where([data-css~="audit-module-styles"]) .audit-card-heading-actions { flex-wrap: wrap; }
+  :where([data-css~="audit-module-styles"]) .audit-delete-dialog { padding: 24px 20px 20px; }
+  :where([data-css~="audit-module-styles"]) .audit-delete-actions { flex-wrap: wrap; }
 }

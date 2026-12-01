@@ -124,37 +124,33 @@
         {% endif %}
 
         {% if submission.status == 'UNDER_REVIEW' %}
-            <form method="post" action="{% url 'admin_staff_portal:mark_reviewed' submission.id %}">
-                {% csrf_token %}
+            <div class="rs-action-stack">
+                <form class="rs-action-form" method="post" action="{% url 'admin_staff_portal:mark_reviewed' submission.id %}">
+                    {% csrf_token %}
+                    <textarea
+                        name="remarks"
+                        rows="4"
+                        placeholder="Add review remarks (optional)..."
+                    ></textarea>
+                    <button type="submit" class="rs-btn rs-btn-secondary">
+                        Mark as Reviewed
+                    </button>
+                </form>
 
-                <textarea
-                    name="remarks"
-                    rows="4"
-                    placeholder="Add review remarks (optional)..."
-                ></textarea>
-
-                <button type="submit" class="rs-btn rs-btn-secondary">
-                    Mark as Reviewed
-                </button>
-            </form>
-        {% endif %}
-
-        {% if submission.status == 'UNDER_REVIEW' %}
-            {% if can_return_for_revisions %}
-                <details class="rs-revision">
-                    <summary class="rs-btn rs-btn-danger">Return for Revision</summary>
-
-                    <form method="post" action="{% url 'admin_staff_portal:mark_needs_revision' submission.id %}">
-                        {% csrf_token %}
-                        <textarea name="remarks" rows="4" required
-                            placeholder="Explain what needs to be revised..."></textarea>
-
-                        <button type="submit" class="rs-btn rs-btn-danger">
-                            Send Back to Faculty
-                        </button>
-                    </form>
-                </details>
-            {% endif %}
+                {% if can_return_for_revisions %}
+                    <details class="rs-revision">
+                        <summary class="rs-btn rs-btn-danger">Return for Revision</summary>
+                        <form method="post" action="{% url 'admin_staff_portal:mark_needs_revision' submission.id %}">
+                            {% csrf_token %}
+                            <textarea name="remarks" rows="4" required
+                                placeholder="Explain what needs to be revised..."></textarea>
+                            <button type="submit" class="rs-btn rs-btn-danger">
+                                Send Back to Faculty
+                            </button>
+                        </form>
+                    </details>
+                {% endif %}
+            </div>
         {% endif %}
 
         {% if submission.status == 'PENDING_APPROVAL' %}

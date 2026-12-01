@@ -40,7 +40,12 @@
                 <h3>Activity log</h3>
                 <p>Search by administrator, action, target, description, or IP address.</p>
             </div>
-            <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
+            <div class="audit-card-heading-actions">
+                <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
+                {% if request.user.is_admin %}
+                    <button type="button" class="audit-button danger" data-open-audit-purge>Delete oldest 30</button>
+                {% endif %}
+            </div>
         </div>
 
         <form method="get" class="audit-filter-form audit-trail-filter-form">
@@ -121,5 +126,50 @@
 
         {% include 'admin_staff_portal/core/audits/_pagination.html' %}
     </section>
+
+    {% if request.user.is_admin %}
+        <div class="audit-delete-modal" id="audit-purge-modal" hidden>
+            <div class="audit-delete-backdrop" data-close-audit-purge></div>
+            <section class="audit-delete-dialog" role="dialog" aria-modal="true" aria-labelledby="audit-purge-title" aria-describedby="audit-purge-description">
+                <div class="audit-delete-icon" aria-hidden="true">!</div>
+                <h2 id="audit-purge-title">Delete the oldest 30 records?</h2>
+                <p id="audit-purge-description">This permanently removes up to 30 of the oldest Audit Trail records. This action cannot be undone. A new audit entry will record this cleanup.</p>
+                <div class="audit-delete-actions">
+                    <button type="button" class="audit-button secondary" data-close-audit-purge>Cancel</button>
+                    <form method="post" action="{% url 'audits:delete_oldest_audit_events' %}" data-audit-purge-form>
+                        {% csrf_token %}
+                        <button type="submit" class="audit-button danger">Delete records</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('audit-purge-modal');
+            const openButton = document.querySelector('[data-open-audit-purge]');
+            const closeButtons = modal?.querySelectorAll('[data-close-audit-purge]') || [];
+            const closeModal = () => {
+                if (!modal) return;
+                modal.hidden = true;
+                document.body.classList.remove('audit-delete-open');
+            };
+            openButton?.addEventListener('click', () => {
+                modal.hidden = false;
+                document.body.classList.add('audit-delete-open');
+            });
+            closeButtons.forEach(button => button.addEventListener('click', closeModal));
+            modal?.querySelector('[data-audit-purge-form]')?.addEventListener('submit', event => {
+                const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Deleting...';
+                }
+            });
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
+            });
+        });
+        </script>
+    {% endif %}
 </section>
 {% endblock %}

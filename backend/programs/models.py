@@ -41,7 +41,7 @@ class ProgramSection(models.Model):
     )
 
     program = models.ForeignKey(Program, on_delete=models.CASCADE, related_name='sections')
-    year_level = models.PositiveSmallIntegerField()
+    year_level = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)])
     section = models.PositiveSmallIntegerField(validators=[MinValueValidator(1)],)
 
     class Meta:

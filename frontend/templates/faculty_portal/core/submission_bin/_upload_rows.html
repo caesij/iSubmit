@@ -93,9 +93,7 @@
 
         {% if row.is_resubmission %}
             <td>
-                <span class="status-badge status-no-file">
-                    {% if row.draft and row.draft.draft_file %}File Attached{% else %}No file uploaded{% endif %}
-                </span>
+                <span class="status-badge status-needs-revision">Needs Revision</span>
             </td>
 
             <td>
@@ -107,18 +105,9 @@
                     >
                         View
                     </a>
-                {% elif row.submission and row.submission.document_file %}
-                    <a
-                        href="{{ row.submission.document_file.url }}"
-                        class="file-view-button"
-                        title="{{ row.submission.document_file.name }}"
-                        target="_blank"
-                    >
-                        View
-                    </a>
                 {% else %}
                     <form
-                        action="{% url 'faculty_portal:attach_document' row.slot.id %}"
+                        action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
                         method="post"
                         enctype="multipart/form-data"
                     >
@@ -126,15 +115,13 @@
                         <input
                             type="file"
                             name="draft_file"
-                            id="upload-file-{{ row.slot.id }}"
+                            id="resubmit-upload-{{ row.submission.id }}"
                             accept=".pdf,.docx,.xlsx"
                             hidden
+                            required
                             onchange="this.form.requestSubmit()"
                         >
-                        <label
-                            for="upload-file-{{ row.slot.id }}"
-                            class="btn-outline-danger"
-                        >
+                        <label for="resubmit-upload-{{ row.submission.id }}" class="btn-outline-danger">
                             <img src="{% static 'images/upload.svg' %}" alt="" class="upload-button-icon">
                             Upload
                         </label>
@@ -147,25 +134,27 @@
             </td>
 
             <td class="action-cell">
-                <form
-                    action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
-                    method="post"
-                    enctype="multipart/form-data"
-                >
-                    {% csrf_token %}
-                    <input
-                        type="file"
-                        name="draft_file"
-                        id="resubmit-{{ row.submission.id }}"
-                        accept=".pdf,.docx,.xlsx"
-                        hidden
-                        required
-                        onchange="this.form.requestSubmit()"
+                {% if row.draft and row.draft.draft_file %}
+                    <form
+                        action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
+                        method="post"
+                        enctype="multipart/form-data"
                     >
-                    <label for="resubmit-{{ row.submission.id }}" class="submission-replace-button">
-                        Replace
-                    </label>
-                </form>
+                        {% csrf_token %}
+                        <input
+                            type="file"
+                            name="draft_file"
+                            id="resubmit-{{ row.submission.id }}"
+                            accept=".pdf,.docx,.xlsx"
+                            hidden
+                            required
+                            onchange="this.form.requestSubmit()"
+                        >
+                        <label for="resubmit-{{ row.submission.id }}" class="submission-replace-button">
+                            Replace
+                        </label>
+                    </form>
+                {% endif %}
             </td>
 
         {% elif row.draft and row.draft.draft_file %}

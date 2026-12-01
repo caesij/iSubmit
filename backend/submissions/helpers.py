@@ -67,3 +67,12 @@ def annotate_upload_progress(faculty):
             default=Value('incomplete'),
         )
     )
+
+
+def get_submission_return_remarks(submission):
+    return [
+        {'revision': revision, 'review': review}
+        for revision in submission.revisions.all()
+        for review in revision.reviews.all()
+        if (review.remarks or '').strip()
+    ]
