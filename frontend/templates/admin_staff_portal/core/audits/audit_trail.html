@@ -1,6 +1,10 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% load static %}
 
-{% block css_modules %}audit-module-styles{% endblock %}
+{% block css_modules %}audit-module-styles audit-layout audit-trail-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages/audit-trail.css' %}?v=5">
+{% endblock %}
 {% block title %}Audit Trail - iSubmit{% endblock %}
 {% block subtitle %}Review important administrative activity and sign-in history across the system.{% endblock %}
 
@@ -11,14 +15,14 @@
 
     <div class="audit-intro">
         <div>
-            <h2>Administrative activity</h2>
+            <h2>Administrative Access</h2>
             <p>A chronological record of account, role, program, document, and submission actions.</p>
         </div>
     </div>
 
     <div class="audit-stat-grid">
         <article class="audit-stat-card">
-            <span class="audit-stat-label">Matching records</span>
+            <span class="audit-stat-label">Matching Records</span>
             <strong>{{ statistics.matching_records|default:0 }}</strong>
             <span class="audit-stat-foot">Based on your current filters</span>
         </article>
@@ -37,7 +41,7 @@
     <section class="audit-card">
         <div class="audit-card-heading">
             <div>
-                <h3>Activity log</h3>
+                <h3>Activity Log</h3>
                 <p>Search by administrator, action, target, description, or IP address.</p>
             </div>
             <div class="audit-card-heading-actions">
@@ -51,8 +55,11 @@
         <form method="get" class="audit-filter-form audit-trail-filter-form">
             <div class="audit-search-group">
                 <label class="audit-search-field">
-                    <span>Search</span>
-                    <input type="search" name="q" value="{{ search_query }}" placeholder="Search audit records...">
+                    <span class="audit-search-label">Search audit records</span>
+                    <span class="audit-search-input">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+                        <input type="search" name="q" value="{{ search_query }}" placeholder="Search audit records...">
+                    </span>
                 </label>
                 <button type="submit" class="audit-button primary audit-search-submit">Search</button>
             </div>
@@ -74,12 +81,13 @@
                 <input type="date" name="to" value="{{ date_to }}">
             </label>
             <div class="audit-filter-actions">
-                <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary">Clear</a>
+                <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary"><span aria-hidden="true">&times;</span> Clear</a>
             </div>
         </form>
+    </section>
 
-        <div class="audit-table-wrap" role="region" aria-label="Scrollable audit event records" tabindex="0">
-            <table class="admin-data-table audit-table">
+        <div class="audit-table-wrap" role="region" aria-label="Audit event records" tabindex="0">
+            <table class="audit-table">
                 <thead>
                     <tr>
                         <th scope="col">Date &amp; Time</th>
@@ -94,8 +102,8 @@
                     {% for event in events %}
                         <tr>
                             <td class="audit-date-cell">
-                                <strong>{{ event.created_at|date:'d M Y' }}</strong>
-                                <span>{{ event.created_at|date:'g:i:s A' }}</span>
+                                <strong>{{ event.created_at|date:'F j, Y' }}</strong>
+                                <span>{{ event.created_at|date:'h:i A' }}</span>
                             </td>
                             <td><span class="audit-action-tag">{{ event.get_action_display }}</span></td>
                             <td>
@@ -124,8 +132,7 @@
             </table>
         </div>
 
-        {% include 'admin_staff_portal/core/audits/_pagination.html' %}
-    </section>
+        {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True %}
 
     {% if request.user.is_admin %}
         <div class="audit-delete-modal" id="audit-purge-modal" hidden>

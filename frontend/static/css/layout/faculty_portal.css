@@ -5877,7 +5877,7 @@ html:where([data-css~="submissions"]),
 :where([data-portal="faculty"]) :is(#static-presentation, .table-empty-state) {
     text-align: center; padding: 20px;
 }
-:where([data-portal="faculty"]) :is(#static-presentation, .submission-return-link) {
+:where([data-portal="faculty"]) :where(#static-presentation, .submission-return-link) {
     display:block; text-align:center; text-decoration:none;
 }
 :where([data-portal="faculty"]) :is(#static-presentation, .document-preview-frame) {

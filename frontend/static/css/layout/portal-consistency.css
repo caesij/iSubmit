@@ -2377,17 +2377,72 @@ html[data-portal="admin-staff"] #faculty-submission-search:focus-visible {
     }
 }
 
-/* Keep the faculty deadline list within its card as more items are added. */
-html[data-portal="faculty"] #upcoming-deadlines {
+/* Faculty Submission Bin header styling. */
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th {
+    height: 60px;
+    box-sizing: border-box;
+    padding: 18px 12px;
+    border-bottom: 1px solid #e5cccc;
+    background: #f3dada;
+    color: #111;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: normal;
+    text-transform: none;
+}
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table tbody td {
+    min-height: 64px;
+    padding: 14px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table .text-sub {
+    font-size: 12px;
+}
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table :is(.status-badge, .ocr-badge, .file-view-button, .btn-outline, .btn-outline-danger, .btn-remove) {
+    min-height: 32px;
+    height: auto;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:first-child {
+    border-top-left-radius: 7px;
+}
+html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:last-child {
+    border-top-right-radius: 7px;
+}
+
+/* Keep faculty dashboard lists within their cards as more items are added. */
+html[data-portal="faculty"] :is(#submission-overview-list, #upcoming-deadlines) {
     max-height: 300px;
     overflow-y: auto;
     scrollbar-gutter: stable;
     padding: 2px 6px 2px 2px;
 }
-html[data-portal="faculty"] #upcoming-deadlines:focus-visible {
+html[data-portal="faculty"] :is(#submission-overview-list, #upcoming-deadlines):focus-visible {
     outline: 2px solid var(--ui-brand);
     outline-offset: 2px;
     border-radius: 6px;
+}
+
+@media (min-width: 1025px) {
+    html[data-portal="faculty"] .dashboard-deadlines {
+        align-self: stretch;
+        contain: size;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    html[data-portal="faculty"] .dashboard-deadlines #upcoming-deadlines {
+        flex: 1;
+        height: 0;
+        min-height: 0;
+        max-height: none;
+    }
+    html[data-portal="faculty"] .dashboard-deadlines > :is(h2, .deadline-upload) {
+        flex-shrink: 0;
+    }
 }
 
 /* My Documents: visible pin icon and a direct View action. */
@@ -2970,6 +3025,65 @@ html[data-portal="faculty"] .sidebar {
     :where([data-portal]) .content-shell .audit-pagination .pagination-info { flex: 1 1 100%; text-align: center; }
     :where([data-portal]) .content-shell .audit-pagination .pagination-controls { justify-content: center; }
     :where([data-portal]) .content-shell :is(.program-search-controls, .course-search-controls, .submission-search-controls) { flex-wrap: wrap; }
+}
+
+/* My Submissions filters sit above the table. */
+html[data-css~="submissions-list-page"] .content-shell .my-submissions-container .layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+html[data-css~="submissions-list-page"] .content-shell .filter-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 170px 170px auto;
+    align-items: end;
+    gap: 12px;
+    padding: 16px;
+}
+html[data-css~="submissions-list-page"] .content-shell .filter-panel .filter-group {
+    min-width: 0;
+    margin-bottom: 0;
+}
+html[data-css~="submissions-list-page"] .content-shell .submission-search-group {
+    order: -1;
+}
+html[data-css~="submissions-list-page"] .content-shell .filter-panel .submission-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+}
+html[data-css~="submissions-list-page"] .content-shell .filter-panel .submission-search-controls :is(input, button) {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+html[data-css~="submissions-list-page"] .content-shell .filter-panel .btn-reset {
+    min-height: 42px;
+    height: 42px;
+    min-width: 112px;
+    width: 100%;
+    padding: 0 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+@media (max-width: 1100px) {
+    html[data-css~="submissions-list-page"] .content-shell .filter-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html[data-css~="submissions-list-page"] .content-shell .submission-search-group {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 600px) {
+    html[data-css~="submissions-list-page"] .content-shell .filter-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* Submission requirement actions: Edit and Deactivate with a vertical divider. */
