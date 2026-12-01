@@ -1,12 +1,14 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' program-management course-catalogue-styles management-tools-styles shared-header-styles ' only %}{% endblock %}
+
 {% load static %}
 {% block css_modules %}program-management course-catalogue-styles management-tools-styles{% endblock %}
 {% block title %}Course Catalogue - iSubmit{% endblock %}
 {% block heading %}Course Catalogue{% endblock %}
 {% block subtitle %}Manage reusable courses and their classifications across programs.{% endblock %}
 {% block extra_css %}
-<script src="{% static 'js/course-catalogue.js' %}" defer></script>
-<script src="{% static 'js/management-form-dialogs.js' %}" defer></script>
+<script src="{% static 'js/admin_staff_portal/course-catalogue.js' %}" defer></script>
+<script src="{% static 'js/shared/management-form-dialogs.js' %}" defer></script>
 {% endblock %}
 {% block content %}
 <section class="course-page">

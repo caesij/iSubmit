@@ -1,9 +1,11 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' audit-module-styles audit-layout access-attempts-page shared-header-styles ' only %}{% endblock %}
+
 {% load static %}
 
 {% block css_modules %}audit-module-styles audit-layout access-attempts-page{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/audit-trail.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/audit-trail.css' %}?v=5">
 {% endblock %}
 {% block title %}Access Attempts - iSubmit{% endblock %}
 {% block subtitle %}Monitor failed sign-in attempts.{% endblock %}
@@ -112,7 +114,7 @@
                                 <small title="{{ attempt.user_agent }}">{{ attempt.user_agent|default:'Browser details unavailable'|truncatechars:64 }}</small>
                             </td>
                             <td>
-                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" onsubmit="return confirm('Clear this access attempt record and any matching account lockout?');">
+                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" data-confirm-access-reset>
                                     {% csrf_token %}
                                     <button type="submit" class="audit-button reset-button">Clear attempts</button>
                                 </form>
@@ -136,4 +138,5 @@
         {% include 'admin_staff_portal/core/audits/_pagination.html' %}
 
 </section>
+<script src="{% static 'js/shared/template-actions.js' %}"></script>
 {% endblock %}

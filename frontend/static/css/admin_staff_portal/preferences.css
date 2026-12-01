@@ -1,0 +1,22 @@
+/* admin_staff_portal/general/settings_module/preferences.html */
+
+:where([data-css~="preferences-page"]) .settings-tabs { display: flex; gap: 28px; border-bottom: 1px solid #e5e7eb; margin-bottom: 20px; }
+:where([data-css~="preferences-page"]) .settings-tab { padding: 10px 2px; font-size: 15px; font-weight: 600; color: #6b7280; text-decoration: none; border-bottom: 2px solid transparent; }
+:where([data-css~="preferences-page"]) .settings-tab.active { color: #7f1d1d; border-bottom-color: #7f1d1d; font-weight: 700; }
+
+:where([data-css~="preferences-page"]) .settings-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; }
+:where([data-css~="preferences-page"]) .settings-card h2 { font-size: 18px; font-weight: 700; margin: 0 0 2px; }
+:where([data-css~="preferences-page"]) .settings-card .card-sub { font-size: 14px; color: #6b7280; margin: 0 0 18px; }
+
+:where([data-css~="preferences-page"]) .pref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+:where([data-css~="preferences-page"]) .pref-field label { display: block; font-size: 14px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+:where([data-css~="preferences-page"]) .pref-field .field-note { font-size: 13px; color: #9ca3af; margin-bottom: 8px; }
+:where([data-css~="preferences-page"]) .pref-field select,
+:where([data-css~="preferences-page"]) .pref-field input {
+    width: 100%; padding: 9px 12px; border: 1px solid #e5e7eb; border-radius: 8px;
+    font-size: 14px; box-sizing: border-box; color: #1a1a1a;
+}
+
+:where([data-css~="preferences-page"]) .settings-actions { margin-top: 22px; text-align: right; }
+:where([data-css~="preferences-page"]) .btn-save { padding: 9px 20px; background: #7f1d1d; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+

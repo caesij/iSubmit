@@ -9,7 +9,7 @@
         const container = element.parentElement;
         if (!container || !context) return;
 
-        element.style.fontSize = '';
+        window.portalStyle(element).fontSize = '';
         const styles = window.getComputedStyle(element);
         const baseSize = Number.parseFloat(styles.fontSize) || 14;
         const minimumSize = 10;
@@ -23,8 +23,8 @@
             ? Math.max(minimumSize, baseSize * availableWidth / textWidth)
             : baseSize;
 
-        element.style.fontSize = `${fittedSize.toFixed(2)}px`;
-        element.style.whiteSpace = fittedSize <= minimumSize && textWidth > availableWidth
+        window.portalStyle(element).fontSize = `${fittedSize.toFixed(2)}px`;
+        window.portalStyle(element).whiteSpace = fittedSize <= minimumSize && textWidth > availableWidth
             ? 'normal'
             : 'nowrap';
     };

@@ -1,0 +1,256 @@
+/* faculty_portal/core/submission_bin/view_uploaded_document.html */
+
+  :where([data-css~="view-uploaded-document-page"]) .fdv-wrap {
+    --maroon: #7a0c0c;
+    --gold: #c99a3d;
+    --ink: #211c1c;
+    --muted: #746b68;
+    --line: #e7e0dc;
+    --card: #fff;
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 7px 22px;
+    border: 1px solid #b40000;
+    border-radius: 5px;
+    background: #b40000;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-back:hover { background: #920000; border-color: #920000; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-back img { width: 16px; height: 16px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-crumbs { margin-bottom: 14px; color: var(--muted); font-size: 13px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-crumbs .sep { margin: 0 6px; color: #c9bfba; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-crumbs .current { color: var(--ink); font-weight: 500; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-title-row { margin-bottom: 16px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-title-row h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-title-row .uploaded-by { margin-top: 2px; color: #9a9290; font-size: 12px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+  /* Keep long filenames inside the viewer and details cards. */
+  :where([data-css~="view-uploaded-document-page"]) .fdv-grid > * { min-width: 0; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row > div { min-width: 0; overflow-wrap: anywhere; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-viewer { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-viewer-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 15px 18px; border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-viewer-name { color: #716b69; font-size: 15px; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-viewer-date { color: #aaa3a1; font-size: 12px; white-space: nowrap; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-viewer-body { min-height: 560px; background: #5b5b5b; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-page-area { height: 640px; display: flex; align-items: stretch; justify-content: center; overflow: auto; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-page-area embed { width: 100%; height: 100%; border: 0; background: #fff; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-panel { display: flex; flex-direction: column; gap: 16px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-card { padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-card h2 { margin: 0 0 14px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; font-size: 13.5px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row:last-child { margin-bottom: 0; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row .dot { width: 6px; height: 6px; flex-shrink: 0; margin-top: 6px; border-radius: 50%; background: var(--gold); }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row .label { display: block; color: var(--muted); font-size: 11.5px; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-detail-row .value { color: var(--ink); font-weight: 600; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: #fffdfa;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-row:last-of-type { margin-bottom: 0; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-field {
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-result {
+    display: block;
+    margin-top: 2px;
+    color: var(--ink);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-result.is-found { color: #17663a; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-result.is-missing { color: #9f2020; }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-confidence {
+    color: var(--muted);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  :where([data-css~="view-uploaded-document-page"]) .fdv-validation-message {
+    margin-top: 10px;
+    color: #9f2020;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  @media (max-width: 900px) {
+    :where([data-css~="view-uploaded-document-page"]) .fdv-grid { grid-template-columns: 1fr; }
+    :where([data-css~="view-uploaded-document-page"]) .fdv-viewer-date { white-space: normal; text-align: right; }
+  }
+
+/* Static presentation formerly expressed as inline styles.
+   An ID specificity weight preserves precedence over ordinary page rules,
+   while JavaScript-controlled display/position and data values stay inline. */
+:where([data-portal="faculty"]) :is(#static-presentation, .notification-position) {
+    position: relative;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .notification-trigger) {
+    background:none; border:none; cursor:pointer; padding:0; display:flex; align-items:center;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .spacing-bottom-16) {
+    margin-bottom:16px;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-approved) {
+    background:#03a846;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-submitted) {
+    background:#e5e200;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-under-review) {
+    background:#054fe8;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-pending-approval) {
+    background:#f09805;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-returned) {
+    background:#a60700;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .legend-unsubmitted) {
+    background:#f0f0f0; border:1px solid #d1d5db;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .dashboard-empty-state) {
+    text-align:center; padding:20px; color:#9ca3af; font-size:13px;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .dashboard-empty-row) {
+    text-align:center; padding:16px; color:#9ca3af; font-size:13px;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .document-search-column) {
+    flex-direction:column;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .document-pin-form) {
+    display:inline;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .table-empty-state) {
+    text-align: center; padding: 20px;
+}
+:where([data-portal="faculty"]) :where(#static-presentation, .submission-return-link) {
+    display:block; text-align:center; text-decoration:none;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .document-preview-frame) {
+    border: 1px solid #e5e7eb; border-radius: 8px;
+}
+:where([data-portal="faculty"]) :is(#static-presentation, .submission-selection-column) {
+    width: 76px; text-align: center;
+}
+
+/* Responsive portal shell. Desktop rules above remain the baseline. */
+:where([data-portal="faculty"]) :is(.mobile-nav-toggle, .mobile-nav-close, .mobile-nav-overlay) { display: none; }
+@media (max-width: 1024px) {
+  :where([data-portal="faculty"]) .admin-shell { display: block; }
+  :where([data-portal="faculty"]) .main-area { margin-left: 0; width: 100%; }
+  :where([data-portal="faculty"]) .sidebar { position: static; width: 100%; height: auto; }
+  .portal-enhanced:where([data-portal="faculty"]) .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: min(280px, calc(100vw - 48px));
+    height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+    z-index: 100; visibility: hidden; transform: translateX(-100%);
+  }
+  :where([data-portal="faculty"]) .mobile-nav-open { overflow: hidden; }
+  :where([data-portal="faculty"]) .mobile-nav-open .sidebar { visibility: visible; transform: none; }
+  .portal-enhanced:where([data-portal="faculty"]) .mobile-nav-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px;
+    width: 44px; height: 44px; border: 1px solid #d8d8d8; border-radius: 6px;
+    background: #fff; color: #7e0c0c; font: inherit; font-size: 24px; cursor: pointer;
+  }
+  .portal-enhanced:where([data-portal="faculty"]) .mobile-nav-close {
+    display: block; position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
+    border: 0; background: transparent; color: #fff; font-size: 30px; cursor: pointer;
+  }
+  :where([data-portal="faculty"]) .mobile-nav-overlay:not([hidden]) {
+    display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 90;
+    padding: 0; margin: 0; border: 0; background: rgba(0,0,0,.45); cursor: pointer;
+  }
+  :where([data-portal="faculty"]) .topbar {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center;
+    gap: 12px; padding: 16px; min-height: 0;
+  }
+  :where([data-portal="faculty"]) .topbar > div:first-of-type { flex: 1; min-width: 0; }
+  :where([data-portal="faculty"]) .topbar-title { font-size: clamp(1.25rem, 3vw, 1.9rem); overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .topbar-controls {
+    display: flex; flex-wrap: wrap; width: 100%; min-width: 0; gap: 12px; margin-left: 0;
+  }
+  :where([data-portal="faculty"]) .global-search { flex: 1 1 240px; width: auto; min-width: 0; max-width: none; }
+  :where([data-portal="faculty"]) .user-badge { min-width: 0; max-width: 100%; }
+  :where([data-portal="faculty"]) .user-badge > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .content-shell { padding: 20px 16px; min-width: 0; }
+  :where([data-portal="faculty"]) .content-shell > * { min-width: 0; max-width: 100%; }
+  :where([data-portal="faculty"]) .content-shell :is(.table-card, .table-wrap, .requirements-table-card, .period-requirements-card) { min-width: 0; max-width: 100%; overflow-x: auto; }
+  :where([data-portal="faculty"]) .responsive-table-scroll { min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  :where([data-portal="faculty"]) .responsive-table-scroll > table { min-width: 680px; }
+  :where([data-portal="faculty"]) .content-shell :is(.pagination-footer) { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  :where([data-portal="faculty"]) .content-shell :is(.settings-tabs, .docs-tabs, .tab-nav) { display: flex; flex-wrap: wrap; gap: 12px; }
+  :where([data-portal="faculty"]) .content-shell :is(.settings-tab, .docs-tab, .tab-link) { white-space: normal; }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-summary, .faculty-profile-card .profile-summary) { grid-template-columns: 160px minmax(0, 1fr); }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-details, .profile-form) { min-width: 0; }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-detail, .profile-field) { min-width: 0; }
+  :where([data-portal="faculty"]) .content-shell .profile-detail strong { white-space: normal; overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .content-shell :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  :where([data-portal="faculty"]) .content-shell :is(.fdv-grid, .dfv-grid) { grid-template-columns: minmax(0, 1fr); }
+  :where([data-portal="faculty"]) .content-shell :is(.fdv-page-area, .dfv-page-area) { height: min(640px, 65vh); }
+  :where([data-portal="faculty"]) .content-shell :is(.fdv-viewer-body, .dfv-viewer-body) { min-height: 0; }
+  :where([data-portal="faculty"]) :is(button, a, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #a60700; outline-offset: 3px; }
+  :where([data-portal="faculty"]) .sidebar :is(button, a):focus-visible { outline-color: #fff; }
+  :where([data-portal="faculty"]) .content-shell :is(.docs-layout, .layout, .dash-lower) { grid-template-columns: minmax(0, 1fr); }
+  :where([data-portal="faculty"]) .content-shell :is(.filter-panel, .panel-card, .welcome-card, .step-card) { min-width: 0; max-width: 100%; }
+  :where([data-portal="faculty"]) .content-shell .filter-panel { width: 100%; }
+  :where([data-css~="submissions-list-page"]) .content-shell .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  :where([data-portal="faculty"]) .content-shell { padding: 16px 12px; }
+  :where([data-portal="faculty"]) .topbar-controls .global-search { flex: 1 0 100%; order: 3; }
+  :where([data-portal="faculty"]) .notification-trigger { position: relative; }
+  :where([data-portal="faculty"]) .notification-wrap { margin-left: auto; position: static; }
+  :where([data-portal="faculty"]) .notif-dropdown { left: 12px; right: 12px; top: 100%; width: auto; max-width: none; }
+  :where([data-portal="faculty"]) .notif-dropdown-list { max-height: min(320px, 45dvh); }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-card, .settings-card) { padding: 18px 14px; }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-section-heading, .page-header, .panel-header) { flex-wrap: wrap; gap: 12px; }
+  :where([data-portal="faculty"]) .content-shell :is(.profile-summary, .faculty-profile-card .profile-summary, .profile-details, .profile-form, .pref-grid) { grid-template-columns: minmax(0, 1fr); }
+  :where([data-portal="faculty"]) .content-shell .profile-identity { border-right: 0; border-bottom: 1px solid #e5e7eb; padding-bottom: 20px; }
+  :where([data-portal="faculty"]) .content-shell .profile-form { padding-left: 0; padding-right: 0; }
+  :where([data-portal="faculty"]) .content-shell :is(.notification-row) { flex-wrap: wrap; gap: 10px; }
+  :where([data-portal="faculty"]) :is(.notification-trigger, .action-trigger, .page-btn) { min-width: 44px; min-height: 44px; }
+  :where([data-portal="faculty"]) :is(.nav-link) { min-height: 44px; }
+  :where([data-portal="faculty"]) .content-shell :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) { font-size: 16px; }
+  :where([data-portal="faculty"]) .content-shell :is(.btn, .btn-primary, .btn-outline, .btn-save, .profile-save, .profile-edit, .btn-search, .btn-clear) { min-height: 44px; height: auto; }
+  :where([data-portal="faculty"]) .content-shell :is(.step-card, .action-row, .overview-row, .deadline-row) { flex-wrap: wrap; gap: 12px; }
+  :where([data-portal="faculty"]) .content-shell .step-divider { display: none; }
+  :where([data-portal="faculty"]) .content-shell .step-item { flex-basis: 100%; }
+  :where([data-portal="faculty"]) .content-shell .deadline-date { margin-left: 0; }
+  :where([data-portal="faculty"]) .content-shell :is(.overview-name, .deadline-title, .welcome-name) { overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) :is(#static-presentation, .notification-position) { position: static; }
+  :where([data-portal="faculty"]) .content-shell .notifications-page { padding: 12px 0; }
+  :where([data-portal="faculty"]) .content-shell :is(.notification-card, .notifications-header) { flex-direction: column; align-items: stretch; }
+  :where([data-portal="faculty"]) .content-shell .notification-card-content { width: 100%; overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .content-shell .notification-card-actions { flex-wrap: wrap; justify-content: flex-end; }
+  :where([data-portal="faculty"]) .content-shell .notification-filter-group { flex: 1 1 100%; min-width: 0; }
+  :where([data-portal="faculty"]) .content-shell :is(.notification-card-actions button, .notification-card-actions a, .notification-filter-button, .notification-reset-button) { min-height: 44px; display: inline-flex; align-items: center; }
+  :where([data-portal="faculty"]) .submission-confirmation { padding: 12px; }
+  :where([data-portal="faculty"]) .submission-confirmation-card { padding: 20px 16px; max-height: calc(100dvh - 24px); overflow-y: auto; }
+  :where([data-portal="faculty"]) .submission-confirmation-actions { flex-wrap: wrap; }
+  :where([data-portal="faculty"]) .content-shell :is(.channel-header, .channel-row) { grid-template-columns: minmax(0, 1fr) 64px 64px; gap: 8px; }
+  :where([data-portal="faculty"]) .content-shell .channel-option-heading { flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .content-shell .channel-switch { padding-left: 0; min-width: 44px; min-height: 44px; }
+  :where([data-css~="submissions-list-page"]) .content-shell .stat-card { padding: 12px; flex-wrap: wrap; }
+  :where([data-css~="submissions-list-page"]) .content-shell .stat-label { font-size: 14px; overflow-wrap: anywhere; }
+  :where([data-portal="faculty"]) .content-shell button { min-height: 44px; }
+  :where([data-portal="faculty"]) .content-shell :is(.star-btn, .btn-icon, .profile-picture-edit) { min-width: 44px; min-height: 44px; }
+}
+
+

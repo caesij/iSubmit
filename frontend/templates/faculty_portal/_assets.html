@@ -1,0 +1,42 @@
+{% load static %}
+{# Source order is intentional: feature rules and shared overrides must not be reordered. #}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/portal.css' %}">
+{% if ' profile ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/profile.css' %}">
+{% endif %}
+{% if ' settings ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/settings.css' %}">
+{% endif %}
+{% if ' submissions ' in modules %}
+<link rel="stylesheet" href="{% static 'css/shared/submissions.css' %}">
+{% endif %}
+{% if ' submission-complete-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/submission-complete.css' %}">
+{% endif %}
+{% if ' upload-files-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/upload-files.css' %}">
+{% endif %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/shell-details.css' %}">
+{% if ' dashboard-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/dashboard.css' %}">
+{% endif %}
+{% if ' notification-content-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/notification-content.css' %}">
+{% endif %}
+{% if ' account-security-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/account-security.css' %}">
+{% endif %}
+{% if ' all-documents-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/all-documents.css' %}">
+{% endif %}
+{% if ' document-file-view-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/document-file-view.css' %}">
+{% endif %}
+{% if ' submissions-list-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/submissions-list.css' %}">
+{% endif %}
+{% if ' view-my-submitted-document-page ' in modules or ' view-uploaded-document-page ' in modules %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/view-my-submitted-document.css' %}">
+{% endif %}
+<link rel="stylesheet" href="{% static 'css/faculty_portal/view-uploaded-document.css' %}">
+<link rel="stylesheet" href="{% static 'css/faculty_portal/portal-tail.css' %}">

@@ -1,9 +1,11 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' audit-module-styles audit-layout audit-trail-page shared-header-styles ' only %}{% endblock %}
+
 {% load static %}
 
 {% block css_modules %}audit-module-styles audit-layout audit-trail-page{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/audit-trail.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/audit-trail.css' %}?v=5">
 {% endblock %}
 {% block title %}Audit Trail - iSubmit{% endblock %}
 {% block subtitle %}Review important administrative activity and sign-in history across the system.{% endblock %}
@@ -150,33 +152,7 @@
                 </div>
             </section>
         </div>
-        <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const modal = document.getElementById('audit-purge-modal');
-            const openButton = document.querySelector('[data-open-audit-purge]');
-            const closeButtons = modal?.querySelectorAll('[data-close-audit-purge]') || [];
-            const closeModal = () => {
-                if (!modal) return;
-                modal.hidden = true;
-                document.body.classList.remove('audit-delete-open');
-            };
-            openButton?.addEventListener('click', () => {
-                modal.hidden = false;
-                document.body.classList.add('audit-delete-open');
-            });
-            closeButtons.forEach(button => button.addEventListener('click', closeModal));
-            modal?.querySelector('[data-audit-purge-form]')?.addEventListener('submit', event => {
-                const submitButton = event.currentTarget.querySelector('button[type="submit"]');
-                if (submitButton) {
-                    submitButton.disabled = true;
-                    submitButton.textContent = 'Deleting...';
-                }
-            });
-            document.addEventListener('keydown', event => {
-                if (event.key === 'Escape' && modal && !modal.hidden) closeModal();
-            });
-        });
-        </script>
+        <script src="{% static 'js/admin_staff_portal/audits.js' %}"></script>
     {% endif %}
 </section>
 {% endblock %}

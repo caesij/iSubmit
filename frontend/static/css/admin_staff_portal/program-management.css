@@ -1,0 +1,290 @@
+/* css/pages/program-management.css */
+:where([data-css~="program-management"]) .program-page {
+    position: relative;
+}
+
+:where([data-css~="program-management"]) .program-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+:where([data-css~="program-management"]) .program-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 5px;
+    background: var(--portal-red-700);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+:where([data-css~="program-management"]) .program-back-link img {
+    display: block;
+    flex-shrink: 0;
+}
+
+:where([data-css~="program-management"]) .program-back-link:hover {
+    background: var(--portal-red-800);
+}
+
+:where([data-css~="program-management"]) .program-page h2 {
+    margin: 12px 0 2px;
+    color: #242424;
+    font-size: 1.45rem;
+}
+
+:where([data-css~="program-management"]) .program-page-header p {
+    margin: 0;
+    color: var(--portal-muted);
+    font-size: 0.85rem;
+}
+
+:where([data-css~="program-management"]) .program-add-card {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border: 1px solid var(--portal-border);
+    border-radius: 10px;
+    background: var(--portal-surface);
+}
+
+:where([data-css~="program-management"]) .program-form-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+}
+
+:where([data-css~="program-management"]) .program-form-field label {
+    color: #343434;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+:where([data-css~="program-management"]) .program-form-field input,
+:where([data-css~="program-management"]) .program-table input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #cfcfcf;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--portal-text);
+}
+
+:where([data-css~="program-management"]) .program-add-button {
+    min-height: 42px;
+    white-space: nowrap;
+}
+
+:where([data-css~="program-management"]) .program-table-card {
+    overflow-x: auto;
+    border: 1px solid var(--portal-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+:where([data-css~="program-management"]) .program-table {
+    min-width: 680px;
+}
+
+:where([data-css~="program-management"]) .program-table tbody td {
+    padding: 14px;
+}
+
+:where([data-css~="program-management"]) .program-table tbody td:first-child {
+    width: 42%;
+}
+
+:where([data-css~="program-management"]) .program-table tbody td:nth-child(2) {
+    width: 34%;
+}
+
+:where([data-css~="program-management"]) .program-table tbody td:last-child {
+    width: 24%;
+}
+
+:where([data-css~="program-management"]) .program-table form {
+    margin: 0;
+}
+
+:where([data-css~="program-management"]) .program-action-button {
+    min-width: 76px;
+    min-height: 34px;
+    padding: 6px 12px;
+    border: 1px solid #cfcfcf;
+    border-radius: 6px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+:where([data-css~="program-management"]) .program-action-button:hover {
+    background: #f7f3f3;
+}
+
+:where([data-css~="program-management"]) .program-delete-button {
+    margin-top: 6px;
+    color: var(--portal-red-700);
+}
+
+:where([data-css~="program-management"]) .program-toast-stack {
+    position: fixed;
+    top: 116px;
+    right: 24px;
+    z-index: 40;
+    display: grid;
+    gap: 10px;
+    width: min(360px, calc(100vw - 48px));
+}
+
+:where([data-css~="program-management"]) .program-toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border: 1px solid #b9dfc5;
+    border-radius: 8px;
+    background: #f0faf3;
+    color: #216b38;
+    box-shadow: 0 8px 22px rgba(28, 28, 28, 0.14);
+    font-size: 0.84rem;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+:where([data-css~="program-management"]) .program-toast-icon {
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    place-items: center;
+    border-radius: 50%;
+    background: #2f9e55;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+:where([data-css~="program-management"]) .program-toast-hidden {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+:where([data-css~="program-management"]) .program-modal-open {
+    overflow: hidden;
+}
+
+:where([data-css~="program-management"]) .program-confirm-modal[hidden] {
+    display: none;
+}
+
+:where([data-css~="program-management"]) .program-confirm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+:where([data-css~="program-management"]) .program-confirm-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(31, 25, 25, 0.58);
+}
+
+:where([data-css~="program-management"]) .program-confirm-dialog {
+    position: relative;
+    width: min(430px, 100%);
+    padding: 28px 30px 24px;
+    border: 1px solid #e4d4d4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(35, 18, 18, 0.25);
+    text-align: center;
+}
+
+:where([data-css~="program-management"]) .program-confirm-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 14px;
+    place-items: center;
+    border: 4px solid #f7d8d8;
+    border-radius: 50%;
+    background: #b91c1c;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+:where([data-css~="program-management"]) .program-confirm-dialog h2 {
+    margin: 0;
+    color: #2b2020;
+    font-size: 1.25rem;
+}
+
+:where([data-css~="program-management"]) .program-confirm-dialog p {
+    margin: 9px auto 22px;
+    max-width: 340px;
+    color: #656060;
+    font-size: 0.86rem;
+    line-height: 1.55;
+}
+
+:where([data-css~="program-management"]) .program-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+:where([data-css~="program-management"]) .program-confirm-actions button {
+    min-width: 105px;
+    min-height: 38px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+:where([data-css~="program-management"]) .program-confirm-cancel {
+    border: 1px solid #d2d2d2;
+    background: #fff;
+    color: #4a4a4a;
+}
+
+:where([data-css~="program-management"]) .program-confirm-delete {
+    border: 1px solid var(--portal-red-700);
+    background: var(--portal-red-700);
+    color: #fff;
+}
+
+:where([data-css~="program-management"]) .program-confirm-cancel:hover {
+    background: #f7f7f7;
+}
+
+:where([data-css~="program-management"]) .program-confirm-delete:hover {
+    background: var(--portal-red-800);
+}
+
+@media (max-width: 760px) {
+    :where([data-css~="program-management"]) .program-add-card {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    :where([data-css~="program-management"]) .program-toast-stack {
+        top: 92px;
+        right: 16px;
+    }
+}

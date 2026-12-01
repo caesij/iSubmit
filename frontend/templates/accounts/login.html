@@ -45,7 +45,7 @@
         </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group login-password-group">
         <label for="password">Password</label>
 
         <div class="input-with-icon password-row">
@@ -67,7 +67,7 @@
             <button
                 id="password_toggle_button"
                 type="button"
-                onclick="togglePassword()"
+
                 class="password-toggle"
                 aria-label="Show password"
                 title="Show password"
@@ -96,27 +96,6 @@
 </p>
 
 <!-- Password Visibility Toggle -->
-<script>
-    function togglePassword() {
-        const input = document.getElementById('password');
-        const button = document.getElementById('password_toggle_button');
-
-        const isPassword = input.type === 'password';
-
-        input.type = isPassword ? 'text' : 'password';
-
-        button.classList.toggle('visible', isPassword);
-
-        button.setAttribute(
-            'aria-label',
-            isPassword ? 'Hide password' : 'Show password'
-        );
-
-        button.setAttribute(
-            'title',
-            isPassword ? 'Hide password' : 'Show password'
-        );
-    }
-</script>
+<script src="{% static 'js/auth/login.js' %}"></script>
 
 {% endblock %}

@@ -6,14 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'css/layout/faculty_portal.css' %}?v=reset-alignment-1">
-    <link rel="stylesheet" href="{% static 'css/layout/portal-consistency.css' %}?v=faculty-ui-9">
-    <script src="{% static 'js/global-search.js' %}" defer></script>
-    <script src="{% static 'js/portal-responsive.js' %}" defer></script>
-    <script src="{% static 'js/portal-messages.js' %}" defer></script>
-    <script src="{% static 'js/user-badge.js' %}" defer></script>
-    <script src="{% static 'js/auto-filter-forms.js' %}" defer></script>
+    {% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' shared-header-styles ' only %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-9">
+    <link rel="stylesheet" href="{% static 'css/shared/static-states.css' %}">
+    <link id="runtime-values" rel="stylesheet" href="{% static 'css/shared/runtime-values.css' %}">
+    <script src="{% static 'js/shared/runtime-values.js' %}"></script>
+    <script src="{% static 'js/shared/global-search.js' %}" defer></script>
+    <script src="{% static 'js/shared/portal-responsive.js' %}" defer></script>
+    <script src="{% static 'js/shared/portal-messages.js' %}" defer></script>
+    <script src="{% static 'js/shared/user-badge.js' %}" defer></script>
+    <script src="{% static 'js/shared/auto-filter-forms.js' %}" defer></script>
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/shared/dropdowns.css' %}">
 </head>
 
 <body>
@@ -256,7 +260,7 @@
                         <div
                             class="notif-dropdown"
                             id="notif-dropdown"
-                            style="display:none;"
+                            data-static-style="initially-hidden"
                         ></div>
                     </div>
 
@@ -300,265 +304,9 @@
     </div>
 
     <!-- Realtime WebSocket -->
-    <script>
-    (function () {
-        const protocol =
-            window.location.protocol === "https:"
-                ? "wss:"
-                : "ws:";
-
-        const socket = new WebSocket(
-            `${protocol}//${window.location.host}/ws/realtime/`
-        );
-
-        socket.addEventListener("open", function () {
-            console.log("Realtime connected");
-        });
-
-        socket.addEventListener("message", function (event) {
-            const message = JSON.parse(event.data);
-
-            if (message.event === "management-dashboard.update") {
-                document.dispatchEvent(
-                    new CustomEvent("management-dashboard-update")
-                );
-            }
-
-            if (message.event === "reviewer-dashboard.update") {
-                document.dispatchEvent(
-                    new CustomEvent("reviewer-dashboard-update")
-                );
-            }
-
-            if (message.event === "dashboard.update") {
-                document.dispatchEvent(
-                    new CustomEvent("dashboard-update")
-                );
-            }
-
-            if (message.event === "submission_bin.update") {
-                document.dispatchEvent(
-                    new CustomEvent("submission-bin-update")
-                );
-            }
-
-            if (message.event === "my-submissions.update") {
-                document.dispatchEvent(
-                    new CustomEvent("my-submissions-update")
-                );
-            }
-            if (message.event === "documents.update") {
-                document.dispatchEvent(
-                    new CustomEvent("documents-update", {detail: message.data})
-                );
-                if (window.location.pathname.includes("/my_documents/")) {
-                    if (window.location.pathname.includes("/view/")) {
-                        window.location.href = "{% url 'faculty_portal:all_documents' %}";
-                    } else {
-                        window.location.reload();
-                    }
-                }
-                if (window.location.pathname.includes("/my_submissions/submissions/view/")) {
-                    window.location.href = "{% url 'faculty_portal:my_submissions' %}";
-                }
-                document.dispatchEvent(new CustomEvent("my-submissions-update"));
-            }
-            if (message.event === "security.activity-updated") {
-                document.dispatchEvent(new CustomEvent("security-activity-updated"));
-            }
-            if (message.event === "security.session-revoked") {
-                const notice = document.createElement("div");
-                notice.textContent = "This browser session was logged out from another browser.";
-                notice.style.cssText = "position:fixed;top:20px;right:20px;z-index:9999;background:#7f1d1d;color:#fff;padding:12px 16px;border-radius:8px;font:13px sans-serif;";
-                document.body.appendChild(notice);
-                setTimeout(function () {
-                    window.location.href = "{% url 'accounts:login' %}";
-                }, 1200);
-            }
-
-            if (message.event === "notification.new") {
-                document.dispatchEvent(
-                    new CustomEvent("notification-new", {
-                        detail: message.data
-                    })
-                );
-            }
-        });
-
-        socket.addEventListener("close", function () {
-            console.log("Realtime disconnected");
-        });
-
-        socket.addEventListener("error", function (error) {
-            console.error(
-                "Realtime WebSocket error:",
-                error
-            );
-        });
-    })();
-    </script>
+    <script src="{% static 'js/faculty_portal/realtime.js' %}" data-all-documents-url="{% url 'faculty_portal:all_documents' %}" data-my-submissions-url="{% url 'faculty_portal:my_submissions' %}" data-login-url="{% url 'accounts:login' %}"></script>
 
     <!-- Notifications -->
-    <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        const bell = document.getElementById("notif-bell");
-        const badge = document.getElementById("notif-badge");
-        const dropdown = document.getElementById("notif-dropdown");
-        const listContainer =
-            document.getElementById("notification-list-container");
-
-        if (!bell || !badge || !dropdown) {
-            return;
-        }
-
-        let dropdownLoading = false;
-        let listLoading = false;
-
-        function updateBadge(count) {
-            const unreadCount = Math.max(
-                0,
-                Number(count) || 0
-            );
-
-            badge.textContent = unreadCount;
-            badge.style.display =
-                unreadCount > 0 ? "flex" : "none";
-        }
-
-        async function loadNotificationDropdown() {
-            if (dropdownLoading) {
-                return;
-            }
-
-            dropdownLoading = true;
-
-            try {
-                const response = await fetch(
-                    "{% url 'notifications:dropdown' %}",
-                    {
-                        method: "GET",
-                        cache: "no-store",
-                        headers: {
-                            "X-Requested-With": "XMLHttpRequest"
-                        }
-                    }
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "We couldn't load your notifications."
-                    );
-                }
-
-                const data = await response.json();
-
-                dropdown.innerHTML = data.html;
-                updateBadge(data.unread_count);
-            } catch (error) {
-                console.error(
-                    "Notification dropdown failed:",
-                    error
-                );
-
-                dropdown.innerHTML = `
-                    <div class="notif-dropdown-empty">
-                        We couldn't load your notifications. Please try again.
-                    </div>
-                `;
-            } finally {
-                dropdownLoading = false;
-            }
-        }
-
-        async function loadNotificationList() {
-            if (!listContainer || listLoading) {
-                return;
-            }
-
-            listLoading = true;
-
-            try {
-                const response = await fetch(
-                    "{% url 'notifications:list_data' %}" +
-                    window.location.search,
-                    {
-                        method: "GET",
-                        cache: "no-store",
-                        headers: {
-                            "X-Requested-With": "XMLHttpRequest"
-                        }
-                    }
-                );
-
-                if (!response.ok) {
-                    throw new Error(
-                        "We couldn't refresh your notifications."
-                    );
-                }
-
-                const data = await response.json();
-
-                listContainer.innerHTML = data.html;
-            } catch (error) {
-                console.error(
-                    "Notification list refresh failed:",
-                    error
-                );
-            } finally {
-                listLoading = false;
-            }
-        }
-
-        bell.addEventListener("click", function (event) {
-            event.stopPropagation();
-
-            const isOpen =
-                dropdown.style.display === "block";
-
-            if (isOpen) {
-                dropdown.style.display = "none";
-                bell.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-                return;
-            }
-
-            dropdown.style.display = "block";
-            bell.setAttribute(
-                "aria-expanded",
-                "true"
-            );
-
-            dropdown.innerHTML = `
-                <div class="notif-dropdown-empty">
-                    Loading notifications...
-                </div>
-            `;
-
-            loadNotificationDropdown();
-        });
-
-        document.addEventListener("click", function (event) {
-            if (!event.target.closest(".notification-wrap")) {
-                dropdown.style.display = "none";
-                bell.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
-            }
-        });
-
-        document.addEventListener(
-            "notification-new",
-            function () {
-                loadNotificationDropdown();
-                loadNotificationList();
-            }
-        );
-
-        loadNotificationDropdown();
-    });
-    </script>
+    <script src="{% static 'js/shared/notifications.js' %}" data-normalize-count="true" data-dropdown-url="{% url 'notifications:dropdown' %}" data-list-data-url="{% url 'notifications:list_data' %}"></script>
 </body>
 </html>

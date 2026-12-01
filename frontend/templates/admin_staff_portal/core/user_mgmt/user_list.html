@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' user-list-page user-directory-styles shared-header-styles ' only %}{% endblock %}
+
 {% load static core_extras %}
 
 {% block css_modules %}user-list-page user-directory-styles{% endblock %}
@@ -196,12 +198,12 @@
                                     class="action-trigger"
                                     aria-label="User actions"
                                     aria-expanded="false"
-                                    onclick="toggleActionMenu(event)"
+                                    data-action-menu-toggle
                                 >
                                     ⋮
                                 </button>
 
-                                <div class="action-menu" style="display: none;">
+                                <div class="action-menu" data-static-style="initially-hidden">
                                     {% if managed_user.can_edit %}
                                         <a
                                             href="{% url 'user_management:user_edit' managed_user.pk %}"
@@ -292,60 +294,5 @@
 {% endif %}
 </div>
 
-<script>
-    function toggleActionMenu(event) {
-        event.stopPropagation();
-
-        const button = event.currentTarget;
-        const menu = button.nextElementSibling;
-        const isVisible = menu.style.display !== 'none';
-
-        document.querySelectorAll('.action-menu').forEach(function (item) {
-            item.style.display = 'none';
-            const trigger = item.previousElementSibling;
-            if (trigger) {
-                trigger.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        if (!isVisible) {
-            const rect = button.getBoundingClientRect();
-            const menuWidth = menu.offsetWidth || 150;
-
-            menu.style.top = (rect.bottom + 5) + 'px';
-            menu.style.left = Math.max(
-                8,
-                Math.min(
-                    rect.right - menuWidth,
-                    window.innerWidth - menuWidth - 8
-                )
-            ) + 'px';
-
-            menu.style.display = 'block';
-            button.setAttribute('aria-expanded', 'true');
-        }
-    }
-
-    document.addEventListener('click', function () {
-        document.querySelectorAll('.action-menu').forEach(function (menu) {
-            menu.style.display = 'none';
-            const trigger = menu.previousElementSibling;
-            if (trigger) {
-                trigger.setAttribute('aria-expanded', 'false');
-            }
-        });
-    });
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            document.querySelectorAll('.action-menu').forEach(function (menu) {
-                menu.style.display = 'none';
-                const trigger = menu.previousElementSibling;
-                if (trigger) {
-                    trigger.setAttribute('aria-expanded', 'false');
-                }
-            });
-        }
-    });
-</script>
+<script src="{% static 'js/admin_staff_portal/users.js' %}"></script>
 {% endblock %}

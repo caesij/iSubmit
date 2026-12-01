@@ -1,4 +1,6 @@
 {% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' submissions shared-header-styles ' only %}{% endblock %}
+
 {% load static core_extras %}
 
 {% block title %}{{ period }} - iSubmit{% endblock %}
@@ -84,19 +86,6 @@
     <button type="button" class="modal-close" data-close-modal aria-label="Close requirement editor">&times;</button>
     <div class="modal-content"></div>
 </dialog>
-<script src="{% static 'js/requirement-modal.js' %}" defer></script>
-<script>
-(() => {
-    const all = document.getElementById('select-all-requirements');
-    const table = document.querySelector('.period-requirements-card');
-    const boxes = () => [...table.querySelectorAll('.requirement-select')];
-    all.addEventListener('change', () => boxes().forEach(box => { box.checked = all.checked; }));
-    table.addEventListener('change', event => {
-        if (!event.target.matches('.requirement-select')) return;
-        const selected = boxes().filter(box => box.checked).length;
-        all.checked = boxes().length > 0 && selected === boxes().length;
-        all.indeterminate = selected > 0 && !all.checked;
-    });
-})();
-</script>
+<script src="{% static 'js/admin_staff_portal/requirement-modal.js' %}" defer></script>
+<script src="{% static 'js/admin_staff_portal/period-detail.js' %}"></script>
 {% endblock %}

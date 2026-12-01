@@ -2349,33 +2349,7 @@ html[data-portal="admin-staff"] #faculty-submission-search:focus-visible {
     box-shadow: none;
 }
 
-/* Submission filters share the Role Management dropdown design. */
-@supports (appearance: base-select) {
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select,
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker(select) { appearance: base-select; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; background-image: none; font-weight: 600; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker-icon { color: #777; transition: rotate 150ms ease; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:open { border-color: #a60700; box-shadow: 0 0 0 3px #a6070012; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:open::picker-icon { rotate: 180deg; color: #a60700; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker(select) {
-        margin-top: 6px; padding: 6px; border: 1px solid #e5d7d7; border-radius: 8px;
-        background: #fff; box-shadow: 0 6px 20px #4500001a;
-        max-height: 280px; overflow-y: auto;
-    }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option {
-        display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-        border-radius: 5px; background: #fff; color: #444; font: inherit;
-        font-size: 14px; cursor: pointer;
-    }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:hover,
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:focus { background: #f7eaea; color: #a60700; outline: none; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option:checked { background: #f3dede; color: #a60700; font-weight: 600; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select option::checkmark { color: #a60700; }
-    html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select:disabled { cursor: not-allowed; }
-    @media (prefers-reduced-motion: reduce) {
-        html[data-portal="admin-staff"] .content-shell .submissions-container .filter-card select::picker-icon { transition: none; }
-    }
-}
+
 
 /* Faculty Submission Bin header styling. */
 html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th {

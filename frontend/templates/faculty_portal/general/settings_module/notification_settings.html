@@ -1,4 +1,6 @@
 {% extends 'faculty_portal/base.html' %}
+{% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' settings shared-header-styles ' only %}{% endblock %}
+
 {% block css_modules %}settings{% endblock %}
 {% load static %}
 {% block title %}Settings - iSubmit{% endblock %}
