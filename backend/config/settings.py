@@ -118,36 +118,63 @@ DATABASE_CONFIG['OPTIONS']['options'] = '-c search_path=public,extensions'
 DATABASES = {'default': DATABASE_CONFIG,}
 
 
-# File storage 
+# File storage
+# Production defaults to R2 for backwards compatibility. Local development can
+# select Supabase Storage through STORAGE_PROVIDER=supabase in its .env file.
+STORAGE_PROVIDER = os.getenv('STORAGE_PROVIDER', 'r2').strip().lower()
+
+
+def require_storage_env(name):
+    value = os.getenv(name, '').strip()
+    if not value:
+        raise ImproperlyConfigured(
+            f'{name} must be configured for {STORAGE_PROVIDER} storage.'
+        )
+    return value
+
+
+if STORAGE_PROVIDER == 'r2':
+    r2_account_id = require_storage_env('R2_ACCOUNT_ID')
+    
+    storage_options = {
+        'access_key': require_storage_env('R2_ACCESS_KEY_ID'),
+        'secret_key': require_storage_env('R2_SECRET_ACCESS_KEY'),
+        'bucket_name': require_storage_env('R2_BUCKET_NAME'),
+        'endpoint_url': f'https://{r2_account_id}.r2.cloudflarestorage.com',
+        'region_name': 'auto',
+        'addressing_style': 'path',
+        'signature_version': 's3v4',
+        'default_acl': None,
+        'querystring_auth': True,
+        'file_overwrite': False,
+    }
+    
+elif STORAGE_PROVIDER == 'supabase':
+    storage_options = {
+        'access_key': require_storage_env('SUPABASE_S3_ACCESS_KEY_ID'),
+        'secret_key': require_storage_env('SUPABASE_S3_SECRET_ACCESS_KEY'),
+        'bucket_name': require_storage_env('SUPABASE_S3_BUCKET_NAME'),
+        'endpoint_url': require_storage_env('SUPABASE_S3_ENDPOINT').rstrip('/'),
+        'region_name': require_storage_env('SUPABASE_S3_REGION'),
+        'addressing_style': 'path',
+        'signature_version': 's3v4',
+        'default_acl': None,
+        'querystring_auth': True,
+        'file_overwrite': False,
+    }
+    
+else:
+    raise ImproperlyConfigured("STORAGE_PROVIDER must be either 'r2' or 'supabase'.")
+
 STORAGES = {
     'default': {
         'BACKEND': 'storages.backends.s3.S3Storage',
+        'OPTIONS': storage_options,
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
-
-R2_ACCOUNT_ID = os.getenv('R2_ACCOUNT_ID')
-
-if not R2_ACCOUNT_ID:
-    raise ImproperlyConfigured('R2_ACCOUNT_ID must be configured.')
-
-AWS_ACCESS_KEY_ID = os.getenv('R2_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.getenv('R2_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = os.getenv('R2_BUCKET_NAME')
-
-AWS_S3_ENDPOINT_URL = (
-    f'https://{R2_ACCOUNT_ID}.r2.cloudflarestorage.com/'
-)
-
-AWS_S3_REGION_NAME = 'auto'
-AWS_S3_ADDRESSING_STYLE = 'path'
-AWS_S3_SIGNATURE_VERSION = 's3v4'
-
-AWS_DEFAULT_ACL = None
-AWS_QUERYSTRING_AUTH = True
-AWS_S3_FILE_OVERWRITE = False
 
 # Password Validation
 AUTH_PASSWORD_VALIDATORS = [
@@ -198,7 +225,11 @@ SECURITY_IP_RETENTION_DAYS = max(1, int(os.getenv('SECURITY_IP_RETENTION_DAYS', 
 
 
 # Email Transactional Provider
-EMAIL_BACKEND = 'anymail.backends.brevo.EmailBackend'
+DEFAULT_EMAIL_BACKEND = (
+    'django.core.mail.backends.console.EmailBackend'
+    if DEBUG else 'anymail.backends.brevo.EmailBackend'
+)
+EMAIL_BACKEND = os.getenv('EMAIL_BACKEND', DEFAULT_EMAIL_BACKEND)
 ANYMAIL = {'BREVO_API_KEY': os.getenv('EMAIL_API_KEY')}
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL')
 

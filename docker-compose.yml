@@ -2,7 +2,7 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -12,6 +12,8 @@ services:
   web:
     build: .
     image: isubmit-backend
+    working_dir: /app/backend
+    command: ["sh", "-c", "python manage.py collectstatic --noinput && exec uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload"]
     depends_on:
       redis:
         condition: service_healthy
