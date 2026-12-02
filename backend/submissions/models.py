@@ -266,6 +266,19 @@ class Course(models.Model):
 
     class Meta:
         ordering = ['code']
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(is_ojt=False) | Q(has_lab=False),
+                name='course_ojt_or_lab_exclusive',
+            ),
+        ]
+
+    def clean(self):
+        super().clean()
+        if self.is_ojt and self.has_lab:
+            raise ValidationError({
+                'has_lab': 'A course cannot be classified as both OJT / Practicum and Laboratory.'
+            })
 
     def __str__(self):
         return f'{self.code} - {self.title}'

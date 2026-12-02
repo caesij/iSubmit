@@ -158,7 +158,13 @@ class CourseForm(forms.ModelForm):
             ),
             'title': forms.TextInput(
                 attrs={'placeholder': 'Course title'}
-            )
+            ),
+            'is_ojt': forms.CheckboxInput(
+                attrs={'data-course-exclusive': 'ojt'}
+            ),
+            'has_lab': forms.CheckboxInput(
+                attrs={'data-course-exclusive': 'lab'}
+            ),
         }
 
     def clean_code(self):

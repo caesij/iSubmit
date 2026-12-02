@@ -2,11 +2,12 @@ from datetime import date
 from types import SimpleNamespace
 
 from django.core.exceptions import ValidationError
-from django.test import SimpleTestCase
+from django.db import IntegrityError, transaction
+from django.test import SimpleTestCase, TestCase
 
 from programs.forms import CourseForm, ProgramForm, academic_year_choices, current_academic_year
 from programs.models import Program, ProgramSection
-from submissions.models import ClassAssignment
+from submissions.models import ClassAssignment, Course
 
 
 class AcademicYearSelectionTests(SimpleTestCase):
@@ -94,3 +95,50 @@ class AcademicYearLevelValidationTests(SimpleTestCase):
             section.clean()
 
         self.assertIn('year_level', context.exception.message_dict)
+
+
+class CourseClassificationExclusivityTests(SimpleTestCase):
+    def test_course_cannot_be_both_ojt_and_laboratory(self):
+        course = Course(code='IT-OJT-LAB', title='Conflicting Classification', is_ojt=True, has_lab=True)
+
+        with self.assertRaises(ValidationError) as context:
+            course.clean()
+
+        self.assertIn('has_lab', context.exception.message_dict)
+
+    def test_ojt_course_is_valid_without_laboratory_classification(self):
+        course = Course(code='IT-OJT', title='OJT Course', is_ojt=True, has_lab=False)
+        course.clean()
+
+    def test_laboratory_course_is_valid_without_ojt_classification(self):
+        course = Course(code='IT-LAB', title='Laboratory Course', is_ojt=False, has_lab=True)
+        course.clean()
+
+    def test_regular_course_is_valid_with_neither_classification(self):
+        course = Course(code='IT-REG', title='Regular Course', is_ojt=False, has_lab=False)
+        course.clean()
+
+
+class CourseClassificationDatabaseConstraintTests(TestCase):
+    def test_database_rejects_course_with_both_classifications(self):
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                Course.objects.create(
+                    code='IT-OJT-LAB',
+                    title='Conflicting Classification',
+                    is_ojt=True,
+                    has_lab=True,
+                )
+
+
+class CourseClassificationFormTests(TestCase):
+    def test_course_form_rejects_both_exclusive_classifications(self):
+        form = CourseForm(data={
+            'code': 'IT-OJT-LAB',
+            'title': 'Conflicting Classification',
+            'is_ojt': 'on',
+            'has_lab': 'on',
+        })
+
+        self.assertFalse(form.is_valid())
+        self.assertIn('has_lab', form.errors)
