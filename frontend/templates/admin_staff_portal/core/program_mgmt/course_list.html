@@ -59,7 +59,7 @@
                             {{ course_form.title.errors }}
                         </div>
                     </div>
-                    <fieldset class="course-classifications">
+                    <fieldset class="course-classifications" data-course-exclusive-group>
                         <legend>Course Classification</legend>
                         <label class="course-option" for="{{ course_form.is_ojt.id_for_label }}">
                             {{ course_form.is_ojt }}
@@ -79,7 +79,7 @@
                         {{ course_form.has_lab.errors }}
                     </fieldset>
                     <div class="course-form-footer">
-                        <p>Leave both classifications unchecked for a regular course.</p>
+                        <p>Select at most one classification. Leave both unchecked for a regular course.</p>
                         <div class="management-dialog-actions">
                             <button type="button" class="management-dialog-secondary" data-close-dialog>Cancel</button>
                             <button type="submit" class="course-add-button"><span aria-hidden="true">+</span> Add Course</button>
@@ -134,15 +134,14 @@
                             </td>
                             <td>
                                 <div class="course-badges" data-course-display>
-                                    {% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% endif %}
-                                    {% if course.has_lab %}<span class="course-badge course-laboratory">Laboratory</span>{% endif %}
+                                    {% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% elif course.has_lab %}<span class="course-badge course-laboratory">Laboratory</span>{% endif %}
                                     {% if not course.is_ojt and not course.has_lab %}<span class="course-badge course-regular">Regular</span>{% endif %}
                                     {% if course.program_count or course.assignment_count %}<span class="course-badge course-in-use" title="Used by programs or faculty assignments. Remove these links before deleting.">In use</span>{% endif %}
                                 </div>
                                 {% if perms.accounts.manage_programs %}
-                                    <div class="course-edit-classification" data-course-edit-group hidden>
-                                        <label><input type="checkbox" data-course-input data-course-field="is_ojt" {% if course.is_ojt %}checked{% endif %} disabled> OJT / Practicum</label>
-                                        <label><input type="checkbox" data-course-input data-course-field="has_lab" {% if course.has_lab %}checked{% endif %} disabled> Laboratory</label>
+                                    <div class="course-edit-classification" data-course-edit-group data-course-exclusive-group hidden>
+                                        <label><input type="checkbox" data-course-input data-course-field="is_ojt" data-course-exclusive="ojt" {% if course.is_ojt %}checked{% endif %} disabled> OJT / Practicum</label>
+                                        <label><input type="checkbox" data-course-input data-course-field="has_lab" data-course-exclusive="lab" {% if course.has_lab %}checked{% endif %} disabled> Laboratory</label>
                                     </div>
                                 {% endif %}
                             </td>

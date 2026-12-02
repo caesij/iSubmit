@@ -91,6 +91,14 @@
     <button type="submit">Sign In</button>
 </form>
 
+{% if faculty_registration_enabled %}
+    <!-- (temporary) Open self-registration only for Faculty during onboarding. -->
+    <div class="faculty-registration-prompt">
+        <span>Are you a faculty member without an iSubmit account?</span>
+        <a href="{% url 'accounts:faculty_register' %}">Register as Faculty</a>
+    </div>
+{% endif %}
+
 <p id="disclaimer-text">
     For authorized iSubmit users only.
 </p>

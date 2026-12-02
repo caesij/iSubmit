@@ -210,6 +210,9 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_HSTS_SECONDS = int(os.getenv('SECURE_HSTS_SECONDS', '0'))
 
+# (temporary) Enable public Faculty self-registration only during the onboarding period.
+FACULTY_SELF_REGISTRATION_ENABLED = os.getenv('FACULTY_SELF_REGISTRATION_ENABLED', 'False').lower() in {'true', '1', 'yes'}
+
 RAILWAY_ENVIRONMENT_NAME = os.getenv('RAILWAY_ENVIRONMENT_NAME', '')
 
 if RAILWAY_ENVIRONMENT_NAME or RAILWAY_PUBLIC_DOMAIN:

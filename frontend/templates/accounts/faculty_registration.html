@@ -1,0 +1,147 @@
+{% extends 'accounts/auth_base.html' %}
+{% load static %}
+
+{% block title %}Faculty Registration - iSubmit{% endblock %}
+{% block css_modules %}faculty-registration-styles{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/auth/faculty-registration.css' %}">
+    <script src="{% static 'js/auth/faculty-registration.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<!-- (temporary) Public Faculty registration page for the current onboarding period. -->
+<div class="faculty-registration-page" data-faculty-registration data-options-url="{{ assignment_options_url }}">
+    <div class="faculty-registration-brand">
+        <img src="{% static 'images/logo.svg' %}" alt="" width="42" height="42">
+        <span>iSubmit</span>
+    </div>
+
+    <header class="faculty-registration-header">
+        <span class="faculty-registration-eyebrow">FACULTY ONBOARDING</span>
+        <h2>Create your Faculty account</h2>
+        <p>Provide your faculty information, assigned programs, and current teaching assignments. Your temporary login credentials will be sent to your email address.</p>
+    </header>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.website }}
+        {{ form.non_field_errors }}
+
+        <div class="faculty-registration-required-note"><span aria-hidden="true">*</span> Required field</div>
+
+        <section class="faculty-registration-section" aria-labelledby="faculty-personal-heading">
+            <div class="faculty-registration-section-heading">
+                <span class="faculty-registration-step">01</span>
+                <div>
+                    <h3 id="faculty-personal-heading">Personal information</h3>
+                    <p>Use the name associated with your faculty records and an email address you can access.</p>
+                </div>
+            </div>
+            <div class="faculty-registration-grid">
+                {% for field in form %}
+                    {% if field.name == 'first_name' or field.name == 'middle_name' or field.name == 'last_name' or field.name == 'email' %}
+                        <div class="faculty-registration-field {% if field.name == 'email' %}field-full{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-asterisk" aria-hidden="true">*</span>{% endif %}</label>
+                            {{ field }}
+                            {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="faculty-registration-section" aria-labelledby="faculty-program-heading">
+            <div class="faculty-registration-section-heading">
+                <span class="faculty-registration-step">02</span>
+                <div>
+                    <h3 id="faculty-program-heading">Faculty information</h3>
+                    <p>Select your faculty classification and the program or programs assigned to you.</p>
+                </div>
+            </div>
+            <div class="faculty-registration-grid">
+                <div class="faculty-registration-field">
+                    <label for="{{ form.faculty_type.id_for_label }}">{{ form.faculty_type.label }}<span class="required-asterisk" aria-hidden="true">*</span></label>
+                    {{ form.faculty_type }}
+                    {{ form.faculty_type.errors }}
+                </div>
+                <div class="faculty-registration-field field-full">
+                    <label for="{{ form.assigned_programs.id_for_label }}">{{ form.assigned_programs.label }}<span class="required-asterisk" aria-hidden="true">*</span></label>
+                    {{ form.assigned_programs }}
+                    <small>Select all programs assigned to you. Only selected programs can be used in your teaching assignments.</small>
+                    {{ form.assigned_programs.errors }}
+                </div>
+            </div>
+        </section>
+
+        <section class="faculty-registration-section" aria-labelledby="faculty-assignment-heading">
+            <div class="faculty-registration-section-heading">
+                <span class="faculty-registration-step">03</span>
+                <div>
+                    <h3 id="faculty-assignment-heading">Teaching assignments</h3>
+                    <p>Add your current teaching loads. Complete every field in a row you add; you may leave this section blank if your assignments are not yet finalized.</p>
+                </div>
+            </div>
+
+            {{ assignment_formset.management_form }}
+            {{ assignment_formset.non_form_errors }}
+            <div class="faculty-assignment-list" data-assignment-forms>
+                {% for assignment_form in assignment_formset %}
+                    <article class="faculty-assignment-card" data-assignment-row>
+                        {% for hidden in assignment_form.hidden_fields %}{{ hidden }}{% endfor %}
+                        <div class="faculty-assignment-card-heading">
+                            <strong>Teaching assignment {{ forloop.counter }}</strong>
+                            <button type="button" class="faculty-assignment-remove" data-remove-assignment>Remove</button>
+                        </div>
+                        <div class="faculty-registration-grid">
+                            {% for field in assignment_form.visible_fields %}
+                                {% if field.name != 'DELETE' %}
+                                    <div class="faculty-registration-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}<span class="required-asterisk" aria-hidden="true">*</span></label>
+                                        {{ field }}
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {{ assignment_form.non_field_errors }}
+                    </article>
+                {% endfor %}
+            </div>
+            <button type="button" class="faculty-assignment-add" data-add-assignment>+ Add another teaching assignment</button>
+
+            {% with empty_form=empty_assignment_form %}
+                <template data-empty-assignment-template>
+                    <article class="faculty-assignment-card" data-assignment-row>
+                        {% for hidden in empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+                        <div class="faculty-assignment-card-heading">
+                            <strong>Additional teaching assignment</strong>
+                            <button type="button" class="faculty-assignment-remove" data-remove-assignment>Remove</button>
+                        </div>
+                        <div class="faculty-registration-grid">
+                            {% for field in empty_form.visible_fields %}
+                                {% if field.name != 'DELETE' %}
+                                    <div class="faculty-registration-field">
+                                        <label for="{{ field.id_for_label }}">{{ field.label }}<span class="required-asterisk" aria-hidden="true">*</span></label>
+                                        {{ field }}
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </article>
+                </template>
+            {% endwith %}
+        </section>
+
+        <div class="faculty-registration-email-note">
+            <strong>No password required.</strong> iSubmit will generate a temporary password and email your login credentials to the address you provide.
+        </div>
+
+        <div class="faculty-registration-actions">
+            <a href="{% url 'accounts:login' %}" class="faculty-registration-back">Back to sign in</a>
+            <button type="submit" class="faculty-registration-submit">Submit registration</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

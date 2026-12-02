@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- (temporary) Credentials email for public Faculty self-registration. -->
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Your iSubmit Faculty Account</title></head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif;color:#252525;">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f3f4f6;"><tr><td align="center" style="padding:32px 14px;">
+<table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
+<tr><td style="padding:26px 32px;background:#8a0d0d;color:#fff;"><strong style="font-size:25px;">iSubmit</strong><p style="margin:6px 0 0;font-size:13px;line-height:20px;">Polytechnic University of the Philippines · Santa Rosa Campus</p></td></tr>
+<tr><td style="padding:30px 32px;"><p style="margin:0 0 8px;color:#a60700;font-size:12px;font-weight:700;letter-spacing:1px;">FACULTY REGISTRATION</p><h1 style="margin:0 0 16px;font-size:25px;line-height:32px;">Welcome to iSubmit, {{ full_name }}.</h1><p style="font-size:15px;line-height:24px;color:#555;">Your Faculty account has been created successfully. Use the credentials below to sign in.</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#faf7f7;border:1px solid #eadbdb;border-radius:8px;"><tr><td style="padding:18px 20px 0;"><p style="margin:0 0 5px;color:#777;font-size:12px;">Email address</p><p style="margin:0 0 14px;font-size:15px;overflow-wrap:anywhere;">{{ email }}</p><p style="margin:0 0 5px;color:#777;font-size:12px;">Temporary employee ID</p><p style="margin:0 0 14px;font-size:15px;font-weight:700;">{{ employee_id }}</p><p style="margin:0 0 7px;color:#777;font-size:12px;">Temporary password</p></td></tr><tr><td style="padding:0 20px 20px;"><p style="margin:0;padding:12px 14px;background:#fff;border:1px solid #e4dada;border-radius:6px;font-family:Consolas,'Courier New',monospace;font-size:18px;overflow-wrap:anywhere;word-break:break-all;">{{ temporary_password }}</p></td></tr></table>
+<p style="margin:22px 0 16px;"><a href="{{ login_url }}" style="display:inline-block;padding:13px 22px;background:#a60700;border-radius:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;">Sign in to iSubmit</a></p>
+<p style="margin:0;color:#555;font-size:14px;line-height:22px;">For your security, change your temporary password after signing in. Keep your credentials private. Your temporary employee ID may be replaced by the official campus employee ID during the onboarding period.</p><p style="margin:22px 0 0;font-size:14px;line-height:22px;">Best regards,<br><strong>iSubmit Administration</strong></p></td></tr>
+<tr><td style="padding:18px 32px;border-top:1px solid #eee;font-size:12px;line-height:20px;color:#777;overflow-wrap:anywhere;">If the sign-in button does not work, use this link: {{ login_url }}</td></tr>
+</table></td></tr></table>
+</body></html>

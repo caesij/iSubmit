@@ -157,7 +157,13 @@ def login_view(request):
     else:
         form = CustomLoginForm()
         
-    context = {'form': form}
+    context = {
+        'form': form,
+        # (temporary) Show the Faculty self-registration link only while onboarding is enabled.
+        'faculty_registration_enabled': getattr(
+            settings, 'FACULTY_SELF_REGISTRATION_ENABLED', False
+        ),
+    }
 
     return render(request, 'accounts/login.html', context)
 

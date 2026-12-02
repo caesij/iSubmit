@@ -1,12 +1,17 @@
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from accounts import views
+# (temporary) Faculty self-registration endpoints.
+from accounts.faculty_registration import faculty_registration_view, faculty_registration_options_view
 
 app_name = 'accounts'
 
 urlpatterns = [
     # Authentication URLs
     path('login/', views.login_view, name='login'),
+    # (temporary) Public Faculty registration is controlled by FACULTY_SELF_REGISTRATION_ENABLED.
+    path('register/', faculty_registration_view, name='faculty_register'),
+    path('register/assignment-options/', faculty_registration_options_view, name='faculty_registration_options'),
     path('login/success/', views.login_success_view, name='login_success'),
     path('logout/', views.logout_view, name='logout'),
     path('security/sessions/<int:record_id>/revoke/', views.revoke_session_view, name='revoke_session'),
