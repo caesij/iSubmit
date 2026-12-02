@@ -32,36 +32,48 @@
                                 <tr>
                                     <td><strong>{{ item.target_role.group.name }}</strong></td>
                                     <td>
-                                        <input
-                                            type="checkbox"
-                                            name="can_add_{{ item.target_role.pk }}"
-                                            {% if item.can_add %}checked{% endif %}
-                                            aria-label="Allow adding {{ item.target_role.group.name }} accounts"
-                                        >
+                                        <label class="role-access-option">
+                                            <span class="role-access-mobile-label">Add</span>
+                                            <input
+                                                type="checkbox"
+                                                name="can_add_{{ item.target_role.pk }}"
+                                                {% if item.can_add %}checked{% endif %}
+                                                aria-label="Allow adding {{ item.target_role.group.name }} accounts"
+                                            >
+                                        </label>
                                     </td>
                                     <td>
-                                        <input
-                                            type="checkbox"
-                                            name="can_edit_{{ item.target_role.pk }}"
-                                            {% if item.can_edit %}checked{% endif %}
-                                            aria-label="Allow editing {{ item.target_role.group.name }} accounts"
-                                        >
+                                        <label class="role-access-option">
+                                            <span class="role-access-mobile-label">Edit</span>
+                                            <input
+                                                type="checkbox"
+                                                name="can_edit_{{ item.target_role.pk }}"
+                                                {% if item.can_edit %}checked{% endif %}
+                                                aria-label="Allow editing {{ item.target_role.group.name }} accounts"
+                                            >
+                                        </label>
                                     </td>
                                     <td>
-                                        <input
-                                            type="checkbox"
-                                            name="can_change_status_{{ item.target_role.pk }}"
-                                            {% if item.can_change_status %}checked{% endif %}
-                                            aria-label="Allow changing status of {{ item.target_role.group.name }} accounts"
-                                        >
+                                        <label class="role-access-option">
+                                            <span class="role-access-mobile-label">Activate / Deactivate</span>
+                                            <input
+                                                type="checkbox"
+                                                name="can_change_status_{{ item.target_role.pk }}"
+                                                {% if item.can_change_status %}checked{% endif %}
+                                                aria-label="Allow changing status of {{ item.target_role.group.name }} accounts"
+                                            >
+                                        </label>
                                     </td>
                                     <td>
-                                        <input
-                                            type="checkbox"
-                                            name="can_unlock_{{ item.target_role.pk }}"
-                                            {% if item.can_unlock %}checked{% endif %}
-                                            aria-label="Allow unlocking {{ item.target_role.group.name }} accounts"
-                                        >
+                                        <label class="role-access-option">
+                                            <span class="role-access-mobile-label">Unlock</span>
+                                            <input
+                                                type="checkbox"
+                                                name="can_unlock_{{ item.target_role.pk }}"
+                                                {% if item.can_unlock %}checked{% endif %}
+                                                aria-label="Allow unlocking {{ item.target_role.group.name }} accounts"
+                                            >
+                                        </label>
                                     </td>
                                 </tr>
                             {% empty %}

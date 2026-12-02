@@ -5,7 +5,7 @@
 
 {% block css_modules %}audit-module-styles audit-layout audit-trail-page{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/admin_staff_portal/audit-trail.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/audit-trail.css' %}?v=6">
 {% endblock %}
 {% block title %}Audit Trail - iSubmit{% endblock %}
 {% block subtitle %}Review important administrative activity and sign-in history across the system.{% endblock %}
@@ -65,7 +65,7 @@
                 </label>
                 <button type="submit" class="audit-button primary audit-search-submit">Search</button>
             </div>
-            <label>
+            <label class="audit-action-filter">
                 <span>Action</span>
                 <select name="action">
                     <option value="">All actions</option>
@@ -83,7 +83,10 @@
                 <input type="date" name="to" value="{{ date_to }}">
             </label>
             <div class="audit-filter-actions">
-                <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary"><span aria-hidden="true">&times;</span> Clear</a>
+                <a href="{% url 'audits:audit_trail' %}" class="audit-button secondary filter-clear-button" aria-label="Clear audit filters">
+                    <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                    Clear
+                </a>
             </div>
         </form>
     </section>

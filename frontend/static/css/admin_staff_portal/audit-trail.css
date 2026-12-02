@@ -314,6 +314,12 @@ html[data-css~="access-attempts-page"] .audit-empty-state p {
     html[data-css~="audit-layout"] .audit-trail-filter-form {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    html[data-css~="audit-layout"] .audit-trail-filter-form :is(.audit-action-filter, .audit-filter-actions) {
+        grid-column: 1 / -1;
+    }
+    html[data-css~="audit-layout"] .audit-trail-filter-form :is(label, select, input[type="date"]) {
+        min-width: 0;
+    }
     html[data-css~="audit-layout"] .audit-card-heading { padding: 16px 14px; }
     html[data-css~="audit-layout"] .audit-card-heading-actions { flex-wrap: wrap; }
     html[data-css~="audit-layout"] .audit-page .audit-pagination {

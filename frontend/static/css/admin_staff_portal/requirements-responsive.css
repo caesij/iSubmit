@@ -22,6 +22,7 @@
 .submission-bin-page .btn-clear img { width: 14px; height: 14px; flex-shrink: 0; }
 .submission-bin-page .btn-add-bin > span { flex-shrink: 0; }
 .submission-bin-page .btn-add-bin { background: #ad0800; border-color: #ad0800; color: #fff; font-weight: 700; }
+.submission-bin-page .filter-form > .btn-add-bin { margin-inline-start: auto; }
 .submission-bin-page .btn-add-bin:hover { background: #850600; }
 .submission-bin-page .requirements-table-card { overflow-x: auto; border: 1px solid #d4d4d4; border-radius: 9px; }
 .submission-bin-page .requirements-table-card .data-table { min-width: 760px; width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -49,7 +50,42 @@
 @media (max-width: 600px) {
     .submission-bin-page .filter-form { gap: 12px; }
     .submission-bin-page .select-wrap { width: calc(50% - 6px); }
-    .submission-bin-page .btn-clear, .submission-bin-page .btn-add-bin { flex: 1; padding: 0 12px; }
+    .submission-bin-page .btn-clear, .submission-bin-page .btn-add-bin { padding: 0 12px; }
+
+    html[data-css~="submissions"] :is(.submission-bin-page .requirements-table-card, .faculty-overview-page .faculty-overview-table-scroll) .admin-data-table {
+        table-layout: auto;
+    }
+    html[data-css~="submissions"] :is(.submission-bin-page .requirements-table-card, .faculty-overview-page .faculty-overview-table-scroll) .admin-data-table :is(th, td) {
+        padding: 12px;
+        font-size: 13px;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+    html[data-css~="submissions"] :is(.submission-bin-page .requirements-table-card, .faculty-overview-page .faculty-overview-table-scroll) .admin-data-table th {
+        width: auto;
+        white-space: nowrap;
+    }
+    html[data-css~="submissions"] :is(.submission-bin-page .requirements-table-card, .faculty-overview-page .faculty-overview-table-scroll) .admin-data-table tbody td {
+        height: 54px;
+    }
+    html[data-css~="submissions"] .faculty-overview-page .table-card {
+        overflow: hidden;
+    }
+    html[data-css~="submissions"] .faculty-overview-page .faculty-overview-table-scroll .admin-data-table {
+        min-width: 760px;
+    }
+    html[data-css~="submissions"] .faculty-overview-page .faculty-cell {
+        min-width: 220px;
+        gap: 8px;
+    }
+    html[data-css~="submissions"] .faculty-overview-page .faculty-cell .faculty-avatar {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+    }
+    html[data-css~="submissions"] .faculty-overview-page .view-bins-link {
+        white-space: nowrap;
+    }
 }
 /* Submission period details */
 .period-detail-page .tab-nav { margin-bottom: 16px; }
@@ -308,6 +344,53 @@ body:has(.requirement-dialog[open]) { overflow: hidden; }
 .program-list-page .program-actions .program-save-button { background: #ad0800; border-color: #ad0800; color: #fff; }
 .program-list-page .program-actions .program-delete-form { padding-left: 8px; border-left: 1px solid #e6dede; }
 .program-list-page .program-actions .program-delete-button { border-color: transparent; color: #a60700; background: transparent; }
+
+@media (max-width: 600px) {
+    html[data-portal="admin-staff"] .content-shell :is(.program-list-page .program-table-wrap, .course-page .course-table-wrap) {
+        overflow: visible;
+        border: 0;
+    }
+    html[data-portal="admin-staff"] .content-shell :is(.program-list-page table.admin-data-table.program-table, .course-page table.admin-data-table.course-table) {
+        display: block;
+        min-width: 0;
+        border: 0;
+    }
+    :is(.program-list-page .program-table, .course-page .course-table) thead {
+        display: none;
+    }
+    :is(.program-list-page .program-table, .course-page .course-table) tbody {
+        display: grid;
+        gap: 10px;
+    }
+    :is(.program-list-page .program-table, .course-page .course-table) tbody tr:not([hidden]) {
+        display: grid;
+        min-width: 0;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+    }
+    html[data-portal="admin-staff"] .content-shell :is(.program-list-page table.admin-data-table.program-table, .course-page table.admin-data-table.course-table) tbody td {
+        display: block;
+        height: auto;
+        width: auto;
+        min-width: 0;
+        padding: 8px 12px;
+        font-size: 13px;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+    :is(.program-list-page .program-table, .course-page .course-table) td[data-mobile-label]::before {
+        content: attr(data-mobile-label);
+        display: block;
+        margin-bottom: 2px;
+        color: #475467;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    html[data-portal="admin-staff"] .content-shell :is(.program-list-page table.admin-data-table.program-table, .course-page table.admin-data-table.course-table) td[colspan] {
+        padding: 16px 12px;
+        text-align: center;
+    }
+}
 .program-list-page .program-actions .program-action-button:hover,
 .program-list-page .program-courses-link:hover { border-color: #a60700; color: #a60700; background: #f7eaea; }
 .program-list-page .program-actions .program-save-button:hover,

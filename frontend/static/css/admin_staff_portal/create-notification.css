@@ -104,3 +104,20 @@
     }
 }
 
+.announcement-dialog {
+    box-sizing: border-box;
+    width: min(696px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+}
+.announcement-dialog::backdrop {
+    background: rgb(16 24 40 / 48%);
+}
+.announcement-dialog .notification-form-actions {
+    flex-wrap: wrap;
+}
+.announcement-dialog button[data-close-dialog] {
+    background: #fff;
+    color: #7f1d1d;
+}
+

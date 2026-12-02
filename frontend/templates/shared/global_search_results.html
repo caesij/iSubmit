@@ -8,6 +8,7 @@
     <title>Search Results - iSubmit</title>
 
     <link rel="stylesheet" href="{% static 'css/shared/search-results.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
 </head>
 
 <body>
@@ -15,7 +16,7 @@
 <main class="search-results-page">
 
     {% if dashboard_url %}
-        <a href="{% url dashboard_url %}" class="back-link">← Back</a>
+        <a href="{% url dashboard_url %}" class="back-link app-back-button">Back</a>
     {% endif %}
 
     <header class="page-header">
@@ -87,8 +88,9 @@
 
                     <div class="advanced-search-actions">
 
-                        <a href="{{ request.path }}">
-                            Clear Search
+                        <a href="{{ request.path }}" class="filter-clear-button" aria-label="Clear search filters">
+                            <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                            Clear
                         </a>
 
                         <button type="submit">

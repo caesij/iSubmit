@@ -37,7 +37,7 @@
         font-size: 11px;
         font-weight: 600;
     }
-    :where([data-css~="dashboard-page"]) .meta-chip-icon { color: #b91c1c; font-size: 14px; line-height: 1; }
+    :where([data-css~="dashboard-page"]) .meta-chip-icon { width: 14px; height: 14px; flex-shrink: 0; }
 
     /* ---------- Stat cards ---------- */
     :where([data-css~="dashboard-page"]) .stat-row {
@@ -82,7 +82,7 @@
         display: block;
         font-size: 11px;
         font-weight: 700;
-        margin-top: 0;
+        margin: 0;
         line-height: 1.1;
     }
 
@@ -97,9 +97,9 @@
 :where([data-css~="dashboard-page"]) .stat-approved .stat-label { color: #03A846; }
 
     :where([data-css~="dashboard-page"]) .stat-submitted .stat-icon { background: #FBFBD9; }
-    :where([data-css~="dashboard-page"]) .stat-submitted .stat-icon { color: #E5E200; }
+    :where([data-css~="dashboard-page"]) .stat-submitted .stat-icon,
     :where([data-css~="dashboard-page"]) .stat-submitted .stat-num,
-:where([data-css~="dashboard-page"]) .stat-submitted .stat-label { color: #E5E200; }
+    :where([data-css~="dashboard-page"]) .stat-submitted .stat-label { color: #806000; }
 
     :where([data-css~="dashboard-page"]) .stat-under-review .stat-icon { background: #DAE5FC; }
     :where([data-css~="dashboard-page"]) .stat-under-review .stat-icon { color: #054FE8; }
@@ -144,7 +144,7 @@
         white-space: nowrap;
     }
     :where([data-css~="dashboard-page"]) .action-row .btn-primary {
-        background: #7f1d1d;
+        background: #a60700;
         color: #fff;
         border: none;
     }
@@ -311,6 +311,24 @@
     }
     :where([data-css~="dashboard-page"]) .deadline-upload .btn-icon { width: 15px; height: 15px; }
 
+    @media (max-width: 600px) {
+        html[data-css~="dashboard-page"] .content-shell :is(.action-row, .deadline-upload) img.btn-icon {
+            min-width: 0;
+            min-height: 0;
+        }
+        html[data-css~="dashboard-page"] .content-shell .action-row {
+            align-items: flex-start;
+            gap: 8px;
+        }
+        html[data-css~="dashboard-page"] .content-shell .action-row :is(.btn-primary, .btn-outline) {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            min-height: 38px;
+            padding: 6px 10px;
+        }
+    }
+
     /* ---------- Live indicator ---------- */
     :where([data-css~="dashboard-page"]) .live-dot {
         display: inline-block;
@@ -332,6 +350,14 @@
     @media (max-width: 600px) {
         :where([data-css~="dashboard-page"]) .stat-row { grid-template-columns: repeat(2, 1fr); }
         :where([data-css~="dashboard-page"]) .action-row { flex-direction: column; }
-        :where([data-css~="dashboard-page"]) .overview-tabs { gap: 12px; }
+        :where([data-css~="dashboard-page"]) .overview-tabs {
+            clear: both;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            overflow: visible;
+        }
+        :where([data-css~="dashboard-page"]) .overview-tab {
+            padding-block: 8px;
+        }
     }
 

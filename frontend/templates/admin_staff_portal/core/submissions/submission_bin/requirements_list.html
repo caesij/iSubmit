@@ -44,9 +44,9 @@
                 </select>
             </div>
 
-                <a href="{% url 'admin_staff_portal:requirements_list' %}" class="btn-clear">
-                    <img src="{% static 'images/Clear Filters.svg' %}" alt="">
-                    Clear Filters
+                <a href="{% url 'admin_staff_portal:requirements_list' %}" class="btn-clear filter-clear-button" aria-label="Clear submission filters">
+                    <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                    Clear
                 </a>
             <a href="{% url 'admin_staff_portal:create_period' %}" class="btn-add-bin">
                 <span aria-hidden="true">+</span> Add Submission
@@ -56,7 +56,7 @@
 
 
     <!-- One row per period. Click a row to see its requirements. -->
-    <div class="table-card requirements-table-card">
+    <div class="table-card requirements-table-card" role="region" aria-label="Submission Bin table" tabindex="0">
         <table class="admin-data-table data-table">
             <thead>
                 <tr>

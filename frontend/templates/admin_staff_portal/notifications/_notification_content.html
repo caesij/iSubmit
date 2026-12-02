@@ -1,13 +1,16 @@
+{% load static %}
 <div class="notifications-page">
     <div class="notifications-module-toolbar" aria-label="Notification actions">
         <div class="notifications-header-actions">
             {% if request.user.is_admin and request.user.is_superuser %}
-                <a
-                    href="{% url 'notifications:create_system_notification' %}"
+                <button
+                    type="button"
                     class="create-notification-button"
+                    data-open-dialog="announcement-dialog"
+                    aria-haspopup="dialog"
                 >
                     Create Notification
-                </a>
+                </button>
             {% endif %}
 
             {% if can_send_deadline_reminders %}
@@ -123,11 +126,11 @@
             <div class="notification-filter-actions">
             <a
                 href="{% url 'notifications:notification_list' %}"
-                class="notification-reset-button"
+                class="notification-reset-button filter-clear-button"
                 aria-label="Clear notification filters"
             >
-                <span aria-hidden="true">&#8634;</span>
-                Clear Filters
+                <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                Clear
             </a>
             </div>
         </form>

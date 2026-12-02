@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="{% static 'css/auth/login.css' %}" />
     <title>Account Locked</title>
+    <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
   </head>
 
   <body>
@@ -33,7 +34,7 @@
       </p>
       {% endif %}
 
-      <a href="{% url 'accounts:login' %}">Return to sign in</a>
+      <a class="app-back-button" href="{% url 'accounts:login' %}">Return to sign in</a>
     </main>
   </body>
 

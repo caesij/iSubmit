@@ -54,7 +54,10 @@
             </select>
         </div>
 
-        <a href="{% url 'faculty_portal:all_documents' %}" class="btn-reset">Reset Filters</a>
+        <a href="{% url 'faculty_portal:all_documents' %}" class="btn-reset filter-clear-button" aria-label="Clear document filters">
+            <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+            Clear
+        </a>
     </form>
 
     <div class="docs-content">
@@ -86,16 +89,16 @@
                                 {% include 'shared/_late_badge.html' with submission=sub %}
                             </div>
                         </td>
-                        <td>{{ sub.slot.label|default:'—' }}</td>
-                        <td>
+                        <td data-mobile-label="For">{{ sub.slot.label|default:'—' }}</td>
+                        <td data-mobile-label="Academic Term">
                             <div>{{ sub.requirement.period.get_semester_display }}</div>
                             <div class="text-sub">A.Y. {{ sub.requirement.period.academic_year }}</div>
                         </td>
-                        <td>
+                        <td data-mobile-label="Submitted">
                             <div>{{ sub.submitted_at|display_date:request.user }}</div>
                             <div class="text-sub">{{ sub.submitted_at|display_time:request.user }}</div>
                         </td>
-                        <td>
+                        <td data-mobile-label="Approved">
                             {% if sub.approved_at %}
                                 <div>{{ sub.approved_at|display_date:request.user }}</div>
                                 <div class="text-sub">{{ sub.approved_at|display_time:request.user }}</div>
@@ -103,7 +106,7 @@
                                 <span class="text-sub">&mdash;</span>
                             {% endif %}
                         </td>
-                        <td>
+                        <td data-mobile-label="File Type">
                             <div>{{ sub.document_file.name|slice:"-3:"|upper }}</div>
                             <div class="text-sub">{{ sub.document_file.size|filesizeformat }}</div>
                         </td>

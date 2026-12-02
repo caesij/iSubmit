@@ -217,6 +217,11 @@
 :where([data-css~="settings"]) .settings-card h2,
 :where([data-css~="settings"]) .page-card h2 {
 	margin: 0 0 2px;
+}
+
+:where([data-css~="settings"]) .settings-card h2,
+:where([data-css~="settings"]) .page-card h2,
+:where([data-css~="settings"]) .channel-header .notification-type-heading {
 	color: #1a1a1a;
 	font-size: 18px;
 }

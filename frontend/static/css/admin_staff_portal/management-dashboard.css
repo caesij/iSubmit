@@ -121,7 +121,7 @@
 :where([data-css~="management-dashboard"]) .stat-label {
 	display: block;
 	margin-top: 0;
-	font-size: 11px;
+	font-size: 13px;
 	font-weight: 700;
 	line-height: 1.15;
 }
@@ -147,12 +147,12 @@
 }
 
 :where([data-css~="management-dashboard"]) .submitted-card .stat-number {
-	background: #FCFCE6;
-	color: #E5E200;
+	background: #FEF5E6;
+	color: #F09805;
 }
 
 :where([data-css~="management-dashboard"]) .submitted-card .stat-label {
-	color: #E5E200;
+	color: #F09805;
 }
 
 :where([data-css~="management-dashboard"]) .pending-approval-card .stat-number {
@@ -339,6 +339,7 @@
 :where([data-css~="management-dashboard"]) .pending-card .card-header {
 	position: relative;
 	align-items: flex-start;
+	padding-top: 8px;
 	margin-bottom: 12px;
 }
 
@@ -357,12 +358,12 @@
 
 :where([data-css~="management-dashboard"]) .document-tabs {
 	display: flex;
-	gap: 18px;
-	margin-top: 7px;
+	gap: 14px;
+	margin-top: 12px;
 }
 
 :where([data-css~="management-dashboard"]) .document-tab {
-	padding: 0 0 8px;
+	padding: 0 14px 8px;
 	border: 0;
 	border-bottom: 2px solid transparent;
 	margin-bottom: -1px;
@@ -372,6 +373,12 @@
 	color: #777;
 	cursor: pointer;
 	font-size: 12px;
+}
+
+:where([data-css~="management-dashboard"]) .pending-card .card-header h2 {
+	font-size: 18px;
+	font-weight: 500;
+	line-height: 1.2;
 }
 
 :where([data-css~="management-dashboard"]) .document-tab.active {
@@ -407,20 +414,16 @@
 	font-size: 11px;
 }
 
-:where([data-css~="management-dashboard"]) .pending-card th {
-	padding: 8px 12px;
-	background: #F6E6E6;
-	color: #000000;
-	text-align: left;
-	font-size: 13px;
-	font-weight: 500;
+html[data-css~="management-dashboard"] .content-shell .pending-card .admin-data-table thead th {
+	padding: 8px 14px;
+	background: #f6eaea;
+	font-size: 12px;
 }
 
-:where([data-css~="management-dashboard"]) .pending-card td {
-	padding: 9px 12px;
-	border-top: 1px solid #eee;
-	color: #000000;
-	font-size: 11px;
+html[data-css~="management-dashboard"] .content-shell .pending-card .admin-data-table tbody td {
+	height: 44px;
+	padding: 8px 14px;
+	font-size: 12px;
 }
 
 :where([data-css~="management-dashboard"]) .faculty-type-badge {
@@ -443,7 +446,6 @@
 }
 
 :where([data-css~="management-dashboard"]) .empty-row {
-	padding: 20px !important;
 	text-align: center;
 	color: #999 !important;
 }
@@ -470,6 +472,35 @@
 
 	:where([data-css~="management-dashboard"]) .department-card {
 		grid-column: auto;
+	}
+}
+
+@media (max-width: 600px) {
+	:where([data-css~="management-dashboard"]) .stats-grid .stat-card {
+		padding: 10px 8px;
+		box-sizing: border-box;
+	}
+
+	:where([data-css~="management-dashboard"]) .stats-grid .stat-content {
+		gap: 6px;
+	}
+
+	:where([data-css~="management-dashboard"]) .stats-grid .stat-number {
+		flex: 0 0 auto;
+		width: auto;
+		min-width: 32px;
+		height: 34px;
+		padding-inline: 3px;
+		font-size: 18px;
+	}
+
+	:where([data-css~="management-dashboard"]) .stats-grid .stat-label {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	:where([data-css~="management-dashboard"]) .stats-grid .requirements-card {
+		grid-column: 1 / -1;
 	}
 }
 

@@ -21,14 +21,7 @@
         <div class="welcome-label">Welcome,</div>
         <h2>{{ request.user.get_full_name }}</h2>
         <p>{{ request.user.role.group.name }}</p>
-
-        {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
-            <div class="dashboard-actions">
-                <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button">
-                    Generate Printable Compliance Report
-                </a>
-            </div>
-        {% endif %}
+        {% include 'admin_staff_portal/core/_dashboard_context_actions.html' %}
     </div>
 
     <!-- Stat cards -->
