@@ -20,9 +20,6 @@
     </div>
 
     <div class="course-count-row">
-        <a class="course-back" href="{% url 'programs:program_list' %}">
-            <span aria-hidden="true">&larr;</span> Back to Programs
-        </a>
         <div class="course-count-actions">
             <span class="course-total">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }}</span>
             {% if perms.accounts.manage_programs %}
