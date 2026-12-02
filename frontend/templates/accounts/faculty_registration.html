@@ -6,6 +6,8 @@
 {% block extra_head %}
     <link rel="stylesheet" href="{% static 'css/auth/faculty-registration.css' %}">
     <script src="{% static 'js/auth/faculty-registration.js' %}" defer></script>
+    <!-- (temporary) Reuse the checkbox-based multi-select from User Management. -->
+    <script src="{% static 'js/admin_staff_portal/program-multiselect.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}

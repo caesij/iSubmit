@@ -98,6 +98,29 @@ class FacultyRegistrationTests(TestCase):
         password = mail.outbox[0].body.split('Temporary Password:', 1)[1].strip().splitlines()[0]
         self.assertTrue(user.check_password(password))
 
+    def test_registration_saves_multiple_assigned_programs(self):
+        second_program = Program.objects.create(
+            program_name='Bachelor of Science in Business Administration',
+            short_name='BSBA',
+            duration_years=4,
+        )
+
+        response = self.client.post(
+            reverse('accounts:faculty_register'),
+            self.registration_data(assigned_programs=[
+                str(self.program.pk),
+                str(second_program.pk),
+            ]),
+        )
+
+        self.assertRedirects(response, reverse('accounts:login'))
+        user = User.objects.get(email='ada@example.test')
+        profile = FacultyProfile.objects.get(user=user)
+        self.assertSetEqual(
+            set(profile.assigned_programs.values_list('pk', flat=True)),
+            {self.program.pk, second_program.pk},
+        )
+
     def test_registration_saves_selected_teaching_assignments(self):
         data = self.registration_data(**{
             'assignments-0-program': str(self.program.pk),
