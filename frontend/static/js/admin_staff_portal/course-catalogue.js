@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Course classifications are mutually exclusive: OJT, Laboratory, or neither (regular).
+    document.addEventListener('change', event => {
+        const changedField = event.target.closest('[data-course-exclusive]');
+        if (!changedField || !changedField.checked) return;
+
+        const group = changedField.closest('[data-course-exclusive-group]');
+        group?.querySelectorAll('[data-course-exclusive]').forEach(field => {
+            if (field !== changedField) field.checked = false;
+        });
+    });
+
     const search = document.querySelector('[data-course-search]');
     const rows = Array.from(document.querySelectorAll('[data-course-row]'));
     const emptyState = document.querySelector('[data-course-search-empty]');
@@ -45,6 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
         ));
 
         const setEditing = editing => {
+            if (editing) {
+                const ojtField = row.querySelector('[data-course-exclusive="ojt"]');
+                const labField = row.querySelector('[data-course-exclusive="lab"]');
+                // Resolve legacy rows that may already have both flags set: keep OJT as the selected classification.
+                if (ojtField?.checked && labField?.checked) labField.checked = false;
+            }
+
             row.classList.toggle('is-editing', editing);
             fields.forEach(field => {
                 field.hidden = !editing;

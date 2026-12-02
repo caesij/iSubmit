@@ -16,6 +16,10 @@
         </nav>
     </div>
 
+    <a href="{% url 'programs:program_list' %}" class="detail-back-link">
+        <span aria-hidden="true">&larr;</span> Back to Programs
+    </a>
+
     <header class="detail-heading">
         <div><h2>{{ program.program_name }}</h2><p>Organize sections and manage the courses included in this program.</p></div>
         <div class="detail-meta"><span class="detail-badge">{{ program.short_name }}</span><span>{{ program.duration_years }} year{{ program.duration_years|pluralize }}</span></div>
