@@ -15,7 +15,23 @@
 <div class="welcome-card">
     <div class="welcome-label">Welcome,</div>
     <div class="welcome-name">{{ request.user.get_full_name }}</div>
-    <div class="welcome-type">{{ request.user.get_faculty_type_display }}</div>
+    {% if faculty_details %}
+        <div class="welcome-type">{{ faculty_details|join:" • " }}</div>
+    {% endif %}
+    <div class="welcome-meta" aria-label="Campus and academic term">
+        <span class="meta-chip">
+            <img class="meta-chip-icon" src="{% static 'images/Location.svg' %}" alt="">
+            PUP Santa Rosa Campus
+        </span>
+        <span class="meta-chip">
+            <img class="meta-chip-icon" src="{% static 'images/Calendar.svg' %}" alt="">
+            A.Y. {{ current_academic_year }}
+        </span>
+        <span class="meta-chip">
+            <img class="meta-chip-icon" src="{% static 'images/Semester.svg' %}" alt="">
+            {% if current_period %}{{ current_period.get_semester_display }}{% else %}No active semester{% endif %}
+        </span>
+    </div>
 
     <!-- Stat cards -->
     <div class="stat-row">

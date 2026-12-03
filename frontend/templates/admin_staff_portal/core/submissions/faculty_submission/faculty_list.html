@@ -20,12 +20,14 @@
         <form method="GET" action="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="filter-form">
             <div class="faculty-search-field">
                 <label for="faculty-submission-search">Search submissions</label>
-                <div class="search-input-wrap faculty-search">
-                    <span class="search-icon" aria-hidden="true"><img src="{% static 'images/search.svg' %}" alt=""></span>
-                    <input id="faculty-submission-search" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search requirements, documents, or submissions...">
+                <div class="faculty-search-controls">
+                    <div class="search-input-wrap faculty-search">
+                        <span class="search-icon" aria-hidden="true"><img src="{% static 'images/search.svg' %}" alt=""></span>
+                        <input id="faculty-submission-search" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search submissions...">
+                    </div>
+                    <button type="submit" class="btn-search">Search</button>
                 </div>
             </div>
-            <button type="submit" class="btn-search">Search</button>
 
             <div class="select-wrap">
                 <label for="faculty-filter-faculty_type">Faculty Type</label>
@@ -57,9 +59,9 @@
                 </select>
             </div>
 
-            <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="btn-clear">
-                <img src="{% static 'images/Clear Filters.svg' %}" alt="">
-                Clear Filters
+            <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="btn-clear filter-clear-button" aria-label="Clear faculty filters">
+                <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                Clear
             </a>
         </form>
     </div>
@@ -138,25 +140,8 @@
         </div>
     </div>
 
-    {% if is_paginated or page_obj %}
-        <div class="pagination-footer" data-live-container="faculty-overview-pagination">
-            <span class="pagination-info">Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ page_obj.paginator.count }} faculty members</span>
-            <div class="pagination-controls">
-                {% if page_obj.has_previous %}
-                    <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.faculty_type %}&faculty_type={{ request.GET.faculty_type }}{% endif %}{% if request.GET.completion %}&completion={{ request.GET.completion }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn">&lt;</a>
-                {% else %}
-                    <span class="page-btn page-btn-disabled" aria-disabled="true">&lt;</span>
-                {% endif %}
-                {% for page_num in page_obj.paginator.page_range %}
-                    <a href="?page={{ page_num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.faculty_type %}&faculty_type={{ request.GET.faculty_type }}{% endif %}{% if request.GET.completion %}&completion={{ request.GET.completion }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn {% if page_obj.number == page_num %}active{% endif %}">{{ page_num }}</a>
-                {% endfor %}
-                {% if page_obj.has_next %}
-                    <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.faculty_type %}&faculty_type={{ request.GET.faculty_type }}{% endif %}{% if request.GET.completion %}&completion={{ request.GET.completion }}{% endif %}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}" class="page-btn">&gt;</a>
-                {% else %}
-                    <span class="page-btn page-btn-disabled" aria-disabled="true">&gt;</span>
-                {% endif %}
-            </div>
-        </div>
+    {% if page_obj %}
+        {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='faculty members' live_container='faculty-overview-pagination' %}
     {% endif %}
 </div>
 {% endblock %}

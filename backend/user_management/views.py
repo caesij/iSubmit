@@ -377,7 +377,7 @@ def user_form_view(request, pk=None):
             messages.success(request, f'Account for {user.email} updated successfully.')
 
         url = reverse('user_management:user_list')
-        return redirect(f'{url}?role={user.role_id}')
+        return redirect(url if is_new else f'{url}?role={user.role_id}')
 
     context = {
         'form': form,

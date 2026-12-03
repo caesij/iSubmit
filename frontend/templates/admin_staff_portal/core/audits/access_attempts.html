@@ -69,7 +69,10 @@
                 </select>
             </label>
             <div class="audit-filter-actions">
-                <a href="{% url 'audits:access_attempts' %}" class="audit-button secondary"><span aria-hidden="true">&times;</span> Clear</a>
+                <a href="{% url 'audits:access_attempts' %}" class="audit-button secondary filter-clear-button" aria-label="Clear access attempt filters">
+                    <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                    Clear
+                </a>
             </div>
         </form>
     </section>

@@ -26,6 +26,13 @@ class UserManagementForm(forms.ModelForm):
 
     class Meta:
         model = User
+        widgets = {
+            'first_name': forms.TextInput(attrs={'placeholder': 'Enter first name'}),
+            'middle_name': forms.TextInput(attrs={'placeholder': 'Enter middle name (optional)'}),
+            'last_name': forms.TextInput(attrs={'placeholder': 'Enter last name'}),
+            'employee_ID': forms.TextInput(attrs={'placeholder': 'Enter employee ID'}),
+            'email': forms.EmailInput(attrs={'placeholder': 'Enter email address'}),
+        }
         fields = [
             'first_name',
             'middle_name',

@@ -117,19 +117,19 @@
                 <tbody>
                     {% for course in courses %}
                         <tr data-course-row data-course-search-text="{{ course.code }} {{ course.title|escape }}">
-                            <td>
+                            <td data-mobile-label="Course Code">
                                 <span class="course-code" data-course-display>{{ course.code }}</span>
                                 {% if perms.accounts.manage_programs %}
                                     <input class="course-edit-field" data-course-input data-course-field="code" type="text" value="{{ course.code }}" maxlength="20" required aria-label="Course code for {{ course.code }}" hidden disabled>
                                 {% endif %}
                             </td>
-                            <td>
+                            <td data-mobile-label="Course Title">
                                 <span class="course-title" data-course-display>{{ course.title }}</span>
                                 {% if perms.accounts.manage_programs %}
                                     <input class="course-edit-field" data-course-input data-course-field="title" type="text" value="{{ course.title }}" maxlength="150" required aria-label="Course title for {{ course.code }}" hidden disabled>
                                 {% endif %}
                             </td>
-                            <td>
+                            <td data-mobile-label="Classification">
                                 <div class="course-badges" data-course-display>
                                     {% if course.is_ojt %}<span class="course-badge course-ojt">OJT / Practicum</span>{% elif course.has_lab %}<span class="course-badge course-laboratory">Laboratory</span>{% endif %}
                                     {% if not course.is_ojt and not course.has_lab %}<span class="course-badge course-regular">Regular</span>{% endif %}
@@ -142,11 +142,11 @@
                                     </div>
                                 {% endif %}
                             </td>
-                            <td>
+                            <td data-mobile-label="Programs">
                                 <span class="course-usage-count">{{ course.program_count }}</span>
                                 <span class="course-usage-label">program{{ course.program_count|pluralize }}</span>
                             </td>
-                            <td>
+                            <td data-mobile-label="Faculty Assignments">
                                 <span class="course-usage-count">{{ course.assignment_count }}</span>
                                 <span class="course-usage-label">class{{ course.assignment_count|pluralize:"es" }}</span>
                             </td>
@@ -189,13 +189,7 @@
         <p class="course-search-empty" data-course-search-empty hidden>No courses match your search on this page.</p>
     </section>
 
-    {% if page_obj.has_other_pages %}
-        <nav class="course-pagination" aria-label="Course catalogue pages">
-            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
-            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
-        </nav>
-    {% endif %}
+    {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='courses' %}
 </section>
 
 {% if perms.accounts.manage_programs %}

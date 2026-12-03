@@ -4,6 +4,14 @@ from django.db.models import BooleanField, Case, Count, Exists, ExpressionWrappe
 from role_management.models import Role
 
 
+def get_current_active_period():
+    from submissions.models import SubmissionPeriod
+
+    return SubmissionPeriod.objects.filter(
+        status=SubmissionPeriod.ReqStatus.ACTIVE,
+    ).order_by('-created_at', '-pk').first()
+
+
 def get_target_faculty_queryset(requirement=None):
     User = get_user_model()
     faculty = User.objects.filter(role__code=Role.Code.FACULTY, is_active=True)

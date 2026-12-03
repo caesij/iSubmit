@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faculty Compliance Report - iSubmit</title>
     <link rel="stylesheet" href="{% static 'css/admin_staff_portal/compliance-report.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
 </head>
 <body>
 <main class="report">
@@ -16,7 +17,7 @@
             <p>Generated: {{ generated_at|date:"F j, Y, g:i A" }}</p>
         </div>
         <div class="report-actions">
-            <a href="/">Back to Dashboard</a>
+            <a class="app-back-button" href="/">Back to Dashboard</a>
             <button type="button" data-print-report>Print / Save as PDF</button>
         </div>
     </header>

@@ -39,8 +39,7 @@ Create and manage campus user accounts and access.
             </p>
         </div>
 
-        <a href="{% url 'user_management:user_list' %}" class="user-back-button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+        <a href="{% url 'user_management:user_list' %}" class="app-back-button">
             Back
         </a>
     </div>
@@ -53,14 +52,14 @@ Create and manage campus user accounts and access.
             <section class="user-form-card">
                 <div class="user-section-heading">
                     <div>
-                        <h3>Role &amp; access</h3>
+                        <h3>Role and access</h3>
                         <p>Choose an account role you are authorized to assign.</p>
                     </div>
                 </div>
 
                 <div class="user-field-grid">
                     <div class="form-group">
-                        {{ form.role.label_tag }}
+                        <label for="{{ form.role.id_for_label }}">{{ form.role.label }}:<span class="required-indicator" aria-hidden="true"> *</span></label>
                         {{ form.role }}
                         {{ form.role.errors }}
                     </div>
@@ -77,7 +76,7 @@ Create and manage campus user accounts and access.
 
                 <div class="user-field-grid">
                     <div class="form-group">
-                        {{ form.first_name.label_tag }}
+                        <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}:<span class="required-indicator" aria-hidden="true"> *</span></label>
                         {{ form.first_name }}
                         {{ form.first_name.errors }}
                     </div>
@@ -89,19 +88,19 @@ Create and manage campus user accounts and access.
                     </div>
 
                     <div class="form-group">
-                        {{ form.last_name.label_tag }}
+                        <label for="{{ form.last_name.id_for_label }}">{{ form.last_name.label }}:<span class="required-indicator" aria-hidden="true"> *</span></label>
                         {{ form.last_name }}
                         {{ form.last_name.errors }}
                     </div>
 
                     <div class="form-group">
-                        {{ form.employee_ID.label_tag }}
+                        <label for="{{ form.employee_ID.id_for_label }}">{{ form.employee_ID.label }}:<span class="required-indicator" aria-hidden="true"> *</span></label>
                         {{ form.employee_ID }}
                         {{ form.employee_ID.errors }}
                     </div>
 
                     <div class="form-group">
-                        {{ form.email.label_tag }}
+                        <label for="{{ form.email.id_for_label }}">{{ form.email.label }}:<span class="required-indicator" aria-hidden="true"> *</span></label>
                         {{ form.email }}
                         {{ form.email.errors }}
                     </div>

@@ -1498,7 +1498,7 @@ html:where([data-portal]) .content-shell .notifications-page .notifications-head
     align-items: center;
     margin: 0;
 }
-html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > a.create-notification-button,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > .create-notification-button,
 html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form > button.deadline-update-button,
 html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > button.deadline-update-button {
     display: inline-flex;
@@ -1524,7 +1524,7 @@ html:where([data-portal]) .content-shell .notifications-page .notifications-head
     box-shadow: none;
     cursor: pointer;
 }
-html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > a.create-notification-button:hover,
+html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > .create-notification-button:hover,
 html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > form > button.deadline-update-button:hover,
 html:where([data-portal]) .content-shell .notifications-page .notifications-header-actions > button.deadline-update-button:hover {
     border-color: #850600;
@@ -1572,7 +1572,6 @@ html:where([data-portal]) .content-shell .notifications-page .notification-filte
     line-height: 1.2;
 }
 html:where([data-portal]) .content-shell .notifications-page .notification-filters .notification-filter-form .notification-filter-group select {
-    display: block;
     width: 100%;
     min-width: 0;
     min-height: 28px;
@@ -1587,6 +1586,15 @@ html:where([data-portal]) .content-shell .notifications-page .notification-filte
     line-height: 1.2;
     box-shadow: none;
     box-sizing: border-box;
+}
+html[data-portal] .content-shell .notifications-page .notification-filter-group label {
+    font-size: 13px;
+}
+html[data-portal] .content-shell .notifications-page .notification-filters .notification-filter-form .notification-filter-group select {
+    min-height: 36px;
+    height: 36px;
+    padding: 6px 10px;
+    font-size: 14px;
 }
 html:where([data-portal]) .content-shell .notifications-page .notification-filter-actions {
     display: flex;
@@ -1885,6 +1893,63 @@ html:where([data-portal]) .content-shell .notifications-page .notification-pagin
         justify-content: flex-end;
         flex-wrap: wrap;
     }
+}
+
+html[data-portal="faculty"] .content-shell .notifications-page .notification-filter-form {
+    flex-grow: 0;
+}
+html[data-portal="faculty"] .content-shell .notifications-page .notification-filters {
+    align-items: flex-end;
+}
+
+@media (min-width: 621px) {
+    html[data-portal="faculty"] .content-shell .notifications-page .notification-filter-form {
+        flex-basis: 378px;
+    }
+}
+
+@media (max-width: 620px) {
+    html[data-portal="faculty"] .content-shell .notifications-page .notification-filter-group {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+    }
+}
+
+/* Use the same notification sizing in both portals. */
+html[data-portal] .content-shell .notifications-page .notifications-header-actions :is(.create-notification-button, .deadline-update-button),
+html[data-portal] .content-shell .notifications-page .notification-mark-all-button,
+html[data-portal] .content-shell .notifications-page .notification-card-actions button {
+    min-height: 36px;
+    height: auto;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+html[data-portal] .content-shell .notifications-page .notification-card {
+    min-height: 84px;
+    padding-block: 12px;
+}
+html[data-portal] .content-shell .notifications-page .notification-list {
+    gap: 10px;
+}
+html[data-portal] .content-shell .notifications-page :is(.notification-card-type, .notification-card-content h3) {
+    font-size: 13px;
+}
+html[data-portal] .content-shell .notifications-page .notification-card-date {
+    font-size: 11px;
+}
+html[data-portal] .content-shell .notifications-page .notification-card-content p {
+    font-size: 12px;
+    line-height: 1.45;
+}
+html[data-portal] .content-shell .notifications-page :is(.notification-empty, .notification-pagination .page-info) {
+    font-size: 13px;
+}
+html[data-portal] .content-shell .notifications-page .notification-pagination .page-btn {
+    box-sizing: border-box;
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 12px;
 }
 
 /* Department compliance chart presentation. */
@@ -2245,6 +2310,15 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-for
     gap: 12px;
 }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex: 1 1 320px; min-width: 0; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-controls .btn-search {
+    grid-column: auto;
+}
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 0 1 150px; min-width: 140px; }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters label {
     display: block;
@@ -2302,7 +2376,7 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(.btn-se
 }
 @media (max-width: 600px) {
     html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex-basis: 100%; }
-    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 1 1 140px; }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 0 0 100%; min-width: 0; }
 }
 
 /* Reserve a separate icon slot so search text cannot overlap it. */
@@ -2387,6 +2461,69 @@ html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:la
     border-top-right-radius: 7px;
 }
 
+/* Mobile login activity cards for both portals. */
+@media (max-width: 600px) {
+    html[data-portal][data-css~="account-security-page"] .content-shell .activity-table-scroll {
+        max-height: none;
+        overflow: visible;
+    }
+    html[data-portal][data-css~="account-security-page"] .content-shell .activity-table-scroll table.activity-table {
+        display: block;
+        min-width: 0;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table thead {
+        display: none;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table tbody {
+        display: grid;
+        gap: 10px;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table tbody tr {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        padding: 8px;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table tbody td {
+        display: block;
+        min-width: 0;
+        padding: 5px;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table tbody td:nth-child(n+3) {
+        grid-column: 2;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table tbody td:last-child {
+        display: none;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-table td[data-mobile-label]::before {
+        content: attr(data-mobile-label);
+        display: block;
+        font-weight: 600;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-selection {
+        margin-inline: 0;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-selection > span {
+        display: none;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-actions #logout-selected {
+        display: inline-flex;
+    }
+    html[data-portal][data-css~="account-security-page"] .activity-actions {
+        gap: 8px;
+    }
+}
+
+/* Center the bell within its larger mobile tap target. */
+@media (max-width: 600px) {
+    html[data-portal] .notification-wrap > .notification-trigger {
+        justify-content: center;
+    }
+}
+
 /* Keep faculty dashboard lists within their cards as more items are added. */
 html[data-portal="faculty"] :is(#submission-overview-list, #upcoming-deadlines) {
     max-height: 300px;
@@ -2401,6 +2538,17 @@ html[data-portal="faculty"] :is(#submission-overview-list, #upcoming-deadlines):
 }
 
 @media (min-width: 1025px) {
+    html[data-portal="faculty"] #submission-overview-list {
+        min-height: clamp(180px, 27vh, 300px);
+        max-height: max(300px, 38vh);
+    }
+    html[data-portal="faculty"] :is(
+        #submission-overview-list:has(> :is(.dashboard-empty-state, [data-static-style="overview-empty-state"]):only-child),
+        #upcoming-deadlines:has(> .no-upcoming-deadlines:only-child)
+    ) {
+        display: grid;
+        place-items: center;
+    }
     html[data-portal="faculty"] .dashboard-deadlines {
         align-self: stretch;
         contain: size;
@@ -2512,6 +2660,49 @@ html[data-portal="faculty"][data-css~="all-documents-page"] .content-shell .tabl
     overflow-x: auto;
 }
 html[data-portal="faculty"][data-css~="all-documents-page"] .content-shell table.admin-data-table { min-width: 1080px; }
+
+@media (max-width: 600px) {
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content .table-card {
+        overflow: visible;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .content-shell .docs-content table.admin-data-table {
+        display: block;
+        min-width: 0;
+        border: 0;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content thead {
+        display: none;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content tbody {
+        display: grid;
+        gap: 10px;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content table.admin-data-table tbody td {
+        display: block;
+        height: auto;
+        padding: 8px 12px;
+        border: 0;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content td:is(:first-child, :last-child) {
+        grid-column: 1 / -1;
+    }
+    html[data-portal="faculty"][data-css~="all-documents-page"] .docs-content td[data-mobile-label]::before {
+        content: attr(data-mobile-label);
+        display: block;
+        margin-bottom: 2px;
+        color: #475467;
+        font-size: 11px;
+        font-weight: 600;
+    }
+}
 
 /* Faculty requirement validation popup. */
 html[data-portal="faculty"] .content-shell .validation-popup-trigger {
@@ -2988,6 +3179,27 @@ html[data-portal="faculty"] .sidebar {
     color: #98A2B3;
     cursor: not-allowed;
 }
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination.pagination-footer {
+    border-top: 0;
+    font-size: 12px;
+}
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination .pagination-controls {
+    gap: 7px;
+}
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination .page-btn {
+    box-sizing: border-box;
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    min-height: 26px;
+    padding: 0;
+    border-radius: 4px;
+}
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-page-current {
+    color: #344054;
+    font-weight: 700;
+    white-space: nowrap;
+}
 @media (max-width: 600px) {
     :where([data-portal]) .content-shell .audit-pagination.pagination-footer {
         display: flex;
@@ -3183,6 +3395,25 @@ html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-bin-v
     html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .select-wrap { flex: 1 1 160px; }
 }
 
+@media (max-width: 600px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .filter-inputs {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        width: 100%;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .select-wrap {
+        flex: 0 0 auto;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .select-wrap select {
+        box-sizing: border-box;
+        width: 100%;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-submission-toolbar .filter-inputs > .filter-clear-button {
+        align-self: flex-start;
+    }
+}
+
 /* Explicit column allocation prevents reviewer and action columns collapsing. */
 html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td) {
     box-sizing: border-box;
@@ -3330,4 +3561,65 @@ html[data-portal] .content-shell .file-view-page .file-view-preview {
 :where([data-portal]) .content-shell :is(.tab-link, .docs-tab, .settings-tab):hover,
 :where([data-portal]) .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs, .settings-tabs, .role-list) > a:hover {
     background-color: transparent !important;
+}
+
+/* One quiet, compact treatment for clearing filters across both portals. */
+html[data-portal] .content-shell .filter-clear-button.filter-clear-button.filter-clear-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    align-self: flex-end;
+    justify-self: start;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 96px;
+    min-width: 96px;
+    min-height: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #e1e3e6;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(16, 24, 40, 0.14);
+    color: #595959;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+/* Align with the 42px fields, independently of the search help below them. */
+html[data-css~="document-list-page"] .content-shell .docs-container .filter-inputs > .filter-clear-button {
+    align-self: flex-start;
+    margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+    html[data-css~="document-list-page"] .content-shell .docs-container .filter-inputs > .filter-clear-button {
+        margin-top: 0;
+    }
+}
+
+html[data-portal] .content-shell .filter-clear-button.filter-clear-button.filter-clear-button img {
+    display: block;
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+}
+html[data-portal] .content-shell .filter-clear-button.filter-clear-button.filter-clear-button:hover {
+    border-color: #c9cdd2;
+    background: #f9fafb;
+    color: #595959;
+    text-decoration: none;
+}
+html[data-portal] .content-shell .filter-clear-button.filter-clear-button.filter-clear-button:focus-visible {
+    outline: 2px solid #8f1d1d;
+    outline-offset: 2px;
 }

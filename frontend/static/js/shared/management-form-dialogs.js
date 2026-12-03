@@ -7,10 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (dialog.open) dialog.close();
         };
 
-        trigger.addEventListener('click', () => {
-            dialog.showModal();
+        const openDialog = () => {
+            if (!dialog.open) dialog.showModal();
             dialog.querySelector('[autofocus]')?.focus();
-        });
+        };
+        trigger.addEventListener('click', openDialog);
 
         dialog.querySelectorAll('[data-close-dialog]').forEach(button => {
             button.addEventListener('click', closeDialog);
@@ -21,5 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         dialog.addEventListener('close', () => trigger.focus());
+        if (dialog.hasAttribute('data-reopen-dialog')) openDialog();
     });
 });

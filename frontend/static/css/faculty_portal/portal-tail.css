@@ -22,6 +22,33 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
     html:where([data-css~="shared-header-styles"])[data-portal] .topbar-controls .user-badge { width: 180px; }
 }
 
+@media (max-width: 600px) {
+  html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table:has(.upload-empty-state) {
+    min-width: 0;
+    width: 100%;
+  }
+
+  html[data-css~="upload-files-page"] .upload-table-scroll .data-table:has(.upload-empty-state) thead {
+    display: none;
+  }
+
+  html[data-css~="upload-files-page"] .content-shell .submission-bin-container .bottom-bar {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 0;
+    background: transparent;
+  }
+
+  html[data-css~="upload-files-page"] .content-shell .bottom-bar .btn-continue {
+    align-self: flex-end;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
 /* Shared marker for submissions received after their deadline. */
 .document-late-badge {
     display: inline-flex;
@@ -80,6 +107,16 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
 
   :where([data-css~="upload-files-page"]) .submission-bin-container .bottom-bar {
     flex: 0 0 auto;
+  }
+
+  :where([data-css~="upload-files-page"]) .submission-bin-container:has(.upload-empty-state) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  :where([data-css~="upload-files-page"]) .upload-table-scroll:has(.upload-empty-state) {
+    scrollbar-gutter: auto;
   }
 }
 
