@@ -1,8 +1,102 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm
-from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth import get_user_model, password_validation
+from django.contrib.auth.password_validation import (
+    CommonPasswordValidator,
+    MinimumLengthValidator,
+    NumericPasswordValidator,
+    UserAttributeSimilarityValidator,
+)
+from django.core.exceptions import ValidationError
 
 User = get_user_model()
+
+
+class AccountPasswordChangeForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['old_password'].widget.attrs.update({
+            'autocomplete': 'current-password',
+            'placeholder': 'Enter your current password',
+        })
+        self.fields['new_password1'].widget.attrs.update({
+            'autocomplete': 'new-password',
+            'placeholder': 'Enter a new password',
+        })
+        self.fields['new_password2'].widget.attrs.update({
+            'autocomplete': 'new-password',
+            'placeholder': 'Confirm your new password',
+        })
+        self.password_requirement_rules = self.get_password_requirement_rules()
+        # Keep the text-only attribute available for any existing template consumers.
+        self.password_requirements = [rule['label'] for rule in self.password_requirement_rules]
+
+    @staticmethod
+    def get_password_requirement_key(validator):
+        if isinstance(validator, MinimumLengthValidator):
+            return 'minimum-length'
+        if isinstance(validator, UserAttributeSimilarityValidator):
+            return 'account-similarity'
+        if isinstance(validator, CommonPasswordValidator):
+            return 'common-password'
+        if isinstance(validator, NumericPasswordValidator):
+            return 'numeric-only'
+        return 'additional-security'
+
+    @classmethod
+    def get_password_requirement_rules(cls):
+        rules = []
+
+        for validator in password_validation.get_default_password_validators():
+            if isinstance(validator, MinimumLengthValidator):
+                label = f'Use at least {validator.min_length} characters.'
+            elif isinstance(validator, UserAttributeSimilarityValidator):
+                label = 'Avoid passwords that are too similar to your name, email, or account details.'
+            elif isinstance(validator, CommonPasswordValidator):
+                label = 'Do not use a commonly used password.'
+            elif isinstance(validator, NumericPasswordValidator):
+                label = 'Include more than numbers only.'
+            else:
+                label = 'Meet the site’s additional password security requirements.'
+
+            rules.append({'key': cls.get_password_requirement_key(validator), 'label': label})
+
+        return rules
+
+    @classmethod
+    def get_password_requirement_status(cls, password, user):
+        """Return the result of each configured Django password validator."""
+        if not password:
+            return {}
+
+        status = {}
+        for validator in password_validation.get_default_password_validators():
+            key = cls.get_password_requirement_key(validator)
+            status.setdefault(key, True)
+            try:
+                validator.validate(password, user)
+            except ValidationError:
+                status[key] = False
+
+        return status
+
+    def clean_new_password1(self):
+        password = self.cleaned_data.get('new_password1')
+        if password:
+            password_validation.validate_password(password, self.user)
+        return password
+
+    def clean_new_password2(self):
+        password1 = self.cleaned_data.get('new_password1')
+        password2 = self.cleaned_data.get('new_password2')
+
+        if password1 and password2 and password1 != password2:
+            raise ValidationError(
+                self.error_messages['password_mismatch'],
+                code='password_mismatch',
+            )
+
+        return password2
 
 
 class CustomLoginForm(AuthenticationForm):

@@ -1,16 +1,25 @@
-/* Extracted without changing parser execution order. */
+/* Password reset visibility toggles: crossed eye means concealed password. */
 (() => {
     document.querySelectorAll('[data-password-toggle]').forEach(function (button) {
         const input = document.getElementById(button.getAttribute('aria-controls'));
-        const fieldLabel = document.querySelector('label[for="' + input.id + '"]').textContent.toLowerCase();
+        if (!input) return;
 
-        button.addEventListener('click', function () {
-            const showPassword = input.type === 'password';
-            input.type = showPassword ? 'text' : 'password';
-            button.classList.toggle('visible', showPassword);
-            const action = (showPassword ? 'Hide ' : 'Show ') + fieldLabel;
+        const label = document.querySelector('label[for="' + input.id + '"]');
+        const fieldLabel = label ? label.textContent.trim().toLowerCase() : 'password';
+
+        const syncToggleState = function () {
+            const showing = input.type === 'text';
+            button.classList.toggle('is-hidden', !showing);
+            const action = (showing ? 'Hide ' : 'Show ') + fieldLabel;
             button.setAttribute('aria-label', action);
             button.setAttribute('title', action);
+            button.setAttribute('aria-pressed', String(showing));
+        };
+
+        syncToggleState();
+        button.addEventListener('click', function () {
+            input.type = input.type === 'password' ? 'text' : 'password';
+            syncToggleState();
         });
     });
 })();

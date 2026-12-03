@@ -68,7 +68,8 @@
                 id="password_toggle_button"
                 type="button"
 
-                class="password-toggle"
+                class="password-toggle is-hidden"
+                aria-pressed="false"
                 aria-label="Show password"
                 title="Show password"
             >
@@ -96,6 +97,6 @@
 </p>
 
 <!-- Password Visibility Toggle -->
-<script src="{% static 'js/auth/login.js' %}"></script>
+<script src="{% static 'js/auth/login.js' %}?v=20261203-eye-1"></script>
 
 {% endblock %}

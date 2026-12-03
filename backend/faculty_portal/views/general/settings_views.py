@@ -2,13 +2,12 @@ from django.shortcuts import render, redirect
 from django.views.decorators.http import require_http_methods
 from django.contrib import messages
 from django.contrib.auth import update_session_auth_hash
-from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.decorators import login_required
 
 from accounts.decorators import access_required
 from accounts.utils import get_or_create_preferences
 
-from accounts.forms import PreferencesForm
+from accounts.forms import AccountPasswordChangeForm, PreferencesForm
 from notifications.models import NotificationPreference
 from accounts.security import get_login_activity
 
@@ -81,16 +80,17 @@ def notification_channel_view(request):
 @require_http_methods(['GET', 'POST'])
 def account_and_security_view(request):
     if request.method == 'POST':
-        form = PasswordChangeForm(request.user, request.POST)
+        form = AccountPasswordChangeForm(request.user, request.POST)
         if form.is_valid():
             user = form.save()
             update_session_auth_hash(request, user)
             messages.success(request, 'Your password was successfully updated!')
             return redirect('faculty_portal:account_and_security')
-        else:
-            messages.error(request, 'We could not update your password. Please review the highlighted fields.')
+        # Validation errors are rendered beside their fields; password-policy
+        # failures are shown in the floating requirements panel. Avoid a duplicate
+        # global error toast here.
     else:
-        form = PasswordChangeForm(request.user)
+        form = AccountPasswordChangeForm(request.user)
         
     context = {
         'form': form,

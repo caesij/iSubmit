@@ -25,34 +25,47 @@
         <p>Manage your password, authentication, and account security settings.</p>
     </div>
 
-    <form method="POST" class="security-card security-section">
+    <form method="POST" class="security-card security-section" novalidate>
         {% csrf_token %}
         <div class="security-section-heading">
             <span class="security-icon"><img src="{% static 'images/Change Password.svg' %}" alt=""></span>
             <div><h2>Change Password</h2><p>Update your password to keep your account secure.</p></div>
         </div>
         <div class="security-fields">
-            <div class="security-field">
+            <div class="security-field{% if form.old_password.errors %} has-errors{% endif %}">
                 <label for="{{ form.old_password.id_for_label }}">Current Password</label>
-                <div class="password-input">
-                    {{ form.old_password }}
-                    <button type="button" class="password-toggle" aria-label="Show current password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button>
-                </div>
+                <div class="password-input">{{ form.old_password }}<button type="button" class="password-toggle is-hidden" aria-label="Show current password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button></div>
+                {% for error in form.old_password.errors %}<p class="security-field-error" role="alert">{{ error }}</p>{% endfor %}
             </div>
-            <div class="security-field">
+            <div class="security-field password-requirements-field" data-password-check-url="{% url 'accounts:password_requirements_check' %}">
                 <label for="{{ form.new_password1.id_for_label }}">New Password</label>
-                <div class="password-input">
-                    {{ form.new_password1 }}
-                    <button type="button" class="password-toggle" aria-label="Show new password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button>
+                <div class="password-input">{{ form.new_password1 }}<button type="button" class="password-toggle is-hidden" aria-label="Show new password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button></div>
+                <div class="password-requirements" id="password-requirements" data-password-requirements aria-label="Password requirements" aria-hidden="true">
+                    {% if form.new_password1.errors %}
+                        <div class="password-requirements-server-errors" data-password-server-errors role="status">
+                            {% for error in form.new_password1.errors %}<p>{{ error }}</p>{% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="password-requirements-heading">
+                        <div>
+                            <p class="password-requirements-title">Password requirements</p>
+                        </div>
+                    </div>
+                    <ul>
+                        {% for requirement in form.password_requirement_rules %}
+                            <li class="password-rule is-pending" data-password-rule="{{ requirement.key }}">
+                                <span class="password-rule-icon" aria-hidden="true">•</span>
+                                <span>{{ requirement.label }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <p class="password-requirements-status" data-password-requirements-status aria-live="polite">Start typing to check each requirement.</p>
                 </div>
-                <p class="password-help">Password must be 8 characters long.</p>
             </div>
-            <div class="security-field">
+            <div class="security-field{% if form.new_password2.errors %} has-errors{% endif %}">
                 <label for="{{ form.new_password2.id_for_label }}">Confirm New Password</label>
-                <div class="password-input">
-                    {{ form.new_password2 }}
-                    <button type="button" class="password-toggle" aria-label="Show confirmed password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button>
-                </div>
+                <div class="password-input">{{ form.new_password2 }}<button type="button" class="password-toggle is-hidden" aria-label="Show confirmed password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button></div>
+                {% for error in form.new_password2.errors %}<p class="security-field-error" role="alert">{{ error }}</p>{% endfor %}
             </div>
         </div>
         <div class="security-actions"><button type="submit">Update Password</button></div>
@@ -102,5 +115,5 @@
     </div>
 </div>
 
-<script src="{% static 'js/shared/account-security.js' %}"></script>
+<script src="{% static 'js/shared/account-security.js' %}?v=20261203-5"></script>
 {% endblock %}

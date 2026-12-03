@@ -77,3 +77,342 @@ html[data-portal="faculty"] .content-shell .activity-table-scroll th {
 :where([data-css~="account-security-page"]) .activity-actions { align-items: flex-start; flex-direction: column; }
 }
 
+/* Password-change guidance and actionable validation feedback. */
+:where([data-css~="account-security-page"]) .password-requirements {
+    margin-top: 8px;
+    padding: 9px 11px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+}
+:where([data-css~="account-security-page"]) .password-requirements-title {
+    margin: 0 0 4px;
+    color: #374151 !important;
+    font-size: 11px !important;
+    font-weight: 700;
+}
+:where([data-css~="account-security-page"]) .password-requirements ul {
+    margin: 0;
+    padding-left: 17px;
+    color: #6b7280;
+    font-size: 11px;
+    line-height: 1.55;
+}
+:where([data-css~="account-security-page"]) .security-field-error,
+:where([data-css~="account-security-page"]) .security-form-errors p {
+    margin: 6px 0 0;
+    color: #b42318 !important;
+    font-size: 11px !important;
+    line-height: 1.45;
+}
+:where([data-css~="account-security-page"]) .security-field.has-errors input {
+    border-color: #d92d20;
+}
+:where([data-css~="account-security-page"]) .security-form-errors {
+    margin-top: 14px;
+    padding: 9px 12px;
+    border: 1px solid #fecdca;
+    border-radius: 6px;
+    background: #fff7f6;
+}
+:where([data-css~="account-security-page"]) .security-form-errors p:first-child {
+    margin-top: 0;
+}
+:where([data-css~="account-security-page"]) .security-form-errors p:last-child {
+    margin-bottom: 0;
+}
+
+/* Password-change form: compact fields with an anchored live-requirements popover. */
+:where([data-css~="account-security-page"]) .security-section {
+    border-color: #e7eaf0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, .045);
+}
+:where([data-css~="account-security-page"]) .security-section-heading {
+    align-items: center;
+    gap: 12px;
+}
+:where([data-css~="account-security-page"]) .security-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #fff1f0;
+}
+:where([data-css~="account-security-page"]) .security-icon img {
+    width: 24px;
+    height: 24px;
+}
+:where([data-css~="account-security-page"]) .security-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+    margin-top: 22px;
+}
+:where([data-css~="account-security-page"]) .security-field {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+:where([data-css~="account-security-page"]) .security-field label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    margin-bottom: 7px;
+}
+:where([data-css~="account-security-page"]) .password-input input {
+    height: 42px;
+    padding: 9px 42px 9px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    background: #fff;
+    color: #101828;
+    font-size: 13px;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+:where([data-css~="account-security-page"]) .password-input input:focus {
+    outline: none;
+    border-color: #8098f9;
+    box-shadow: 0 0 0 3px rgba(128, 152, 249, .16);
+}
+:where([data-css~="account-security-page"]) .password-toggle {
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+}
+
+:where([data-css~="account-security-page"]) .password-toggle.is-hidden::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: #a60700;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    pointer-events: none;
+    animation: none;
+    transition: none;
+}
+:where([data-css~="account-security-page"]) .password-toggle img {
+    transition: none;
+    transform: none;
+}
+
+:where([data-css~="account-security-page"]) .password-toggle:hover {
+    background: #f2f4f7;
+}
+:where([data-css~="account-security-page"]) .security-actions {
+    margin-top: 22px;
+}
+:where([data-css~="account-security-page"]) .security-actions button {
+    min-height: 38px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    background: #a90000;
+    box-shadow: 0 2px 5px rgba(169, 0, 0, .15);
+    font-size: 12px;
+    transition: background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+:where([data-css~="account-security-page"]) .security-actions button:hover {
+    background: #8f0000;
+    box-shadow: 0 4px 9px rgba(169, 0, 0, .18);
+    transform: translateY(-1px);
+}
+:where([data-css~="account-security-page"]) .password-requirements-field {
+    z-index: 1;
+}
+:where([data-css~="account-security-page"]) .password-requirements-field.requirements-active {
+    z-index: 30;
+}
+:where([data-css~="account-security-page"]) .password-requirements {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    z-index: 40;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    max-height: min(340px, var(--password-requirements-available-height, calc(100dvh - 160px)));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    overflow-wrap: anywhere;
+    margin: 0;
+    padding: 15px 16px 12px;
+    border: 1px solid #e4e7ec;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .985);
+    box-shadow: 0 16px 38px rgba(16, 24, 40, .16), 0 3px 8px rgba(16, 24, 40, .06);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-5px);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+:where([data-css~="account-security-page"]) .password-requirements::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 22px;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid #e4e7ec;
+    border-left: 1px solid #e4e7ec;
+    background: #fff;
+    transform: rotate(45deg);
+}
+:where([data-css~="account-security-page"]) .password-requirements.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+/* Server-side password feedback stays inside the floating requirements panel. */
+:where([data-css~="account-security-page"]) .password-requirements-server-errors {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border: 1px solid #fecdca;
+    border-radius: 8px;
+    background: #fff8f7;
+    color: #912018;
+    font-size: 10px;
+    line-height: 1.45;
+}
+:where([data-css~="account-security-page"]) .password-requirements-server-errors p {
+    margin: 0 !important;
+    color: inherit !important;
+    font-size: inherit !important;
+}
+:where([data-css~="account-security-page"]) .password-requirements-server-errors p + p {
+    margin-top: 4px !important;
+}
+
+:where([data-css~="account-security-page"]) .password-requirements-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #f0f1f3;
+}
+:where([data-css~="account-security-page"]) .password-requirements-title {
+    margin: 0 !important;
+    color: #101828 !important;
+    font-size: 12px !important;
+    font-weight: 750;
+}
+:where([data-css~="account-security-page"]) .password-requirements ul {
+    display: grid;
+    gap: 6px;
+    margin: 11px 0 0;
+    padding: 0;
+    list-style: none;
+}
+:where([data-css~="account-security-page"]) .password-rule {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 9px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #667085;
+    font-size: 11px;
+    line-height: 1.4;
+    transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+:where([data-css~="account-security-page"]) .password-rule-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin-top: -1px;
+    border-radius: 50%;
+    background: #f2f4f7;
+    color: #98a2b3;
+    font-size: 11px;
+    font-weight: 800;
+}
+:where([data-css~="account-security-page"]) .password-rule.is-valid {
+    color: #28704b;
+    background: #f2fbf6;
+}
+:where([data-css~="account-security-page"]) .password-rule.is-valid .password-rule-icon {
+    background: #dcfce7;
+    color: #15803d;
+}
+:where([data-css~="account-security-page"]) .password-rule.is-invalid {
+    color: #b42318;
+    border-color: #fecdca;
+    background: #fff4f2;
+    animation: password-requirement-error-pulse 1.7s ease-in-out infinite;
+}
+:where([data-css~="account-security-page"]) .password-rule.is-invalid .password-rule-icon {
+    background: #fee4e2;
+    color: #b42318;
+}
+:where([data-css~="account-security-page"]) .password-requirements-status {
+    margin: 10px 0 0 !important;
+    padding-top: 9px;
+    border-top: 1px solid #f0f1f3;
+    color: #667085 !important;
+    font-size: 10px !important;
+    line-height: 1.4;
+}
+:where([data-css~="account-security-page"]) .security-field-error {
+    margin-top: 7px;
+    font-size: 11px !important;
+}
+@keyframes password-requirement-error-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(217, 45, 32, 0); }
+    50% { box-shadow: 0 0 0 3px rgba(217, 45, 32, .09); }
+}
+@media (max-width: 760px) {
+    :where([data-css~="account-security-page"]) .security-fields {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    :where([data-css~="account-security-page"]) .password-requirements {
+        width: 100%;
+        max-height: min(300px, var(--password-requirements-available-height, calc(100dvh - 140px)));
+        padding: 14px;
+    }
+    :where([data-css~="account-security-page"]) .password-rule {
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 8px 9px;
+    }
+}
+@media (max-width: 600px) {
+    :where([data-css~="account-security-page"]) .password-requirements {
+        max-height: min(280px, var(--password-requirements-available-height, calc(100dvh - 120px)));
+        padding: 12px;
+        border-radius: 11px;
+    }
+    :where([data-css~="account-security-page"]) .password-requirements-title {
+        font-size: 12px !important;
+    }
+    :where([data-css~="account-security-page"]) .password-requirements-status {
+        font-size: 11px !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    :where([data-css~="account-security-page"]) .password-requirements,
+    :where([data-css~="account-security-page"]) .password-input input,
+    :where([data-css~="account-security-page"]) .security-actions button,
+    :where([data-css~="account-security-page"]) .password-rule {
+        transition: none;
+    }
+    :where([data-css~="account-security-page"]) .password-rule.is-invalid {
+        animation: none;
+    }
+}
+
