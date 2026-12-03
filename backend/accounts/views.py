@@ -3,11 +3,12 @@ from django.contrib.auth import get_user_model, login, logout
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.http import Http404
+from django.http import Http404, JsonResponse
 from django.core.exceptions import PermissionDenied
 from django.views.decorators.cache import never_cache
+from django.views.decorators.http import require_POST
 
-from accounts.forms import CustomLoginForm
+from accounts.forms import AccountPasswordChangeForm, CustomLoginForm
 from role_management.models import Role
 
 from accounts.security import (
@@ -191,6 +192,19 @@ def account_security_redirect(user):
     if user.is_faculty:
         return redirect('faculty_portal:account_and_security')
     return redirect('admin_staff_portal:account_and_security')
+
+
+@login_required
+@require_POST
+@never_cache
+def password_requirements_check_view(request):
+    """Validate the typed password against the active Django validators."""
+    password = request.POST.get('password', '')
+    checks = AccountPasswordChangeForm.get_password_requirement_status(
+        password,
+        request.user,
+    )
+    return JsonResponse({'checks': checks})
 
 
 @login_required
