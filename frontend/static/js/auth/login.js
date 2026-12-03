@@ -1,24 +1,23 @@
-/* Extracted without changing parser execution order. */
+/* Password visibility toggle: crossed eye when hidden, plain eye when visible. */
 (() => {
-    function togglePassword() {
-        const input = document.getElementById('password');
-        const button = document.getElementById('password_toggle_button');
+    const input = document.getElementById('password');
+    const button = document.getElementById('password_toggle_button');
+    if (!input || !button) return;
 
-        const isPassword = input.type === 'password';
+    // Keep the initial icon synchronized with the actual input type.
+    button.classList.toggle('is-hidden', input.type === 'password');
+    button.setAttribute('aria-pressed', String(input.type === 'text'));
 
-        input.type = isPassword ? 'text' : 'password';
+    button.addEventListener('click', function () {
+        const showPassword = input.type === 'password';
+        input.type = showPassword ? 'text' : 'password';
 
-        button.classList.toggle('visible', isPassword);
+        // A strike-through means the password is currently concealed.
+        button.classList.toggle('is-hidden', !showPassword);
+        button.setAttribute('aria-pressed', String(showPassword));
 
-        button.setAttribute(
-            'aria-label',
-            isPassword ? 'Hide password' : 'Show password'
-        );
-
-        button.setAttribute(
-            'title',
-            isPassword ? 'Hide password' : 'Show password'
-        );
-    }
-    document.getElementById('password_toggle_button').addEventListener('click', togglePassword);
+        const action = showPassword ? 'Hide password' : 'Show password';
+        button.setAttribute('aria-label', action);
+        button.setAttribute('title', action);
+    });
 })();

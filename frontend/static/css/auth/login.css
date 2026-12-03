@@ -224,9 +224,6 @@ html:where([data-css~="auth-base-styles"]),
   background: transparent;
 }
 
-:where([data-css~="auth-base-styles"]) .password-toggle.visible {
-  background: transparent;
-}
 
 :where([data-css~="auth-base-styles"]) .back-to-login {
   display: block;
@@ -242,17 +239,6 @@ html:where([data-css~="auth-base-styles"]),
   text-decoration: underline;
 }
 
-:where([data-css~="auth-base-styles"]) .password-toggle.visible::after {
-  content: "";
-  position: absolute;
-  width: 20px;
-  height: 2px;
-  background: #b02828;
-  transform: translateY(-50%) rotate(-45deg);
-  top: 50%;
-  left: 50%;
-  margin-left: -10px;
-}
 
 :where([data-css~="auth-base-styles"]) .password-toggle:focus {
   outline: none;
@@ -263,16 +249,30 @@ html:where([data-css~="auth-base-styles"]),
   outline-offset: 2px;
 }
 
+:where([data-css~="auth-base-styles"]) .password-toggle.is-hidden::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 20px;
+  height: 2px;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  background: #a60700;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  pointer-events: none;
+  animation: none;
+  transition: none;
+}
+
 :where([data-css~="auth-base-styles"]) .eye-icon {
   width: 18px;
   height: 18px;
   display: block;
-  transition: filter 0.2s ease, transform 0.2s ease;
+  transition: none;
+  transform: none;
 }
 
-:where([data-css~="auth-base-styles"]) .password-toggle.visible .eye-icon {
-  transform: scale(1.05);
-}
 
 :where([data-css~="auth-base-styles"]) .auth-button-link,
 :where([data-css~="auth-base-styles"]) button[type="submit"] {

@@ -17,6 +17,7 @@ urlpatterns = [
     path('security/sessions/<int:record_id>/revoke/', views.revoke_session_view, name='revoke_session'),
     path('security/sessions/revoke-others/', views.revoke_other_sessions_view, name='revoke_other_sessions'),
     path('security/sessions/revoke-selected/', views.revoke_selected_sessions_view, name='revoke_selected_sessions'),
+    path('security/password-requirements/', views.password_requirements_check_view, name='password_requirements_check'),
 
     # Password Reset URLs
     path('reset_password/',
