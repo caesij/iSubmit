@@ -1,4 +1,5 @@
 from core.document_preview import document_preview_response
+from core.date_formatting import format_display_date, format_display_time
 from uuid import UUID
 
 from django.shortcuts import render, redirect, get_object_or_404
@@ -252,10 +253,27 @@ def mark_under_review_view(request, submission_id):
                     notification_type=NotificationPreference.NotificationType.SUBMISSION_UNDER_REVIEW,
                     title='Document Submission Under Review',
                     message=(
-                        f'Your submission for {submission.requirement.requirement_title} '
-                        f'is now under review.'
+                        f'Your submission for "{submission.requirement.requirement_title}" '
+                        'has been received by the review team and is currently marked '
+                        'as Under Review. No further action is required at this stage. '
+                        'Please monitor your iSubmit account for updates. You will be '
+                        'notified when the review is completed or when revisions are required.'
                     ),
                     link=reverse('faculty_portal:view_my_submitted_document', args=[submission.id]),
+                    email_subject='Your Document Submission Is Under Review',
+                    email_message=(
+                        f'Dear {submission.faculty.get_full_name() or submission.faculty.email},\n\n'
+                        'This is to inform you that your document submission has been '
+                        'received by the administrative personnel and is currently under review.\n\n'
+                        f'Requirement: {submission.requirement.requirement_title}\n'
+                        'Current status: Under Review\n\n'
+                        'No further action is required from you at this stage. Please '
+                        'monitor your iSubmit account for subsequent updates. You will '
+                        'be notified when the review is completed or if the submission '
+                        'requires revision.\n\n'
+                        'Best Regards,\n'
+                        'iSubmit Administration'
+                    ),
                 )
             )
         )
@@ -301,10 +319,28 @@ def mark_reviewed_view(request, submission_id):
                     notification_type=NotificationPreference.NotificationType.SUBMISSION_REVIEWED,
                     title='Document Submission Reviewed',
                     message=(
-                        f'Your submission for {submission.requirement.requirement_title} '
-                        f'has been reviewed and is now pending approval.'
+                        f'Your submission for "{submission.requirement.requirement_title}" '
+                        'has completed the initial review and is now awaiting approval. '
+                        'Its current status is Pending Approval. No resubmission is '
+                        'required at this time. Please monitor your iSubmit account '
+                        'for the final approval decision or any further instructions.'
                     ),
                     link=reverse('faculty_portal:view_my_submitted_document', args=[submission.id]),
+                    email_subject='Your Document Submission Has Been Reviewed',
+                    email_message=(
+                        f'Dear {submission.faculty.get_full_name() or submission.faculty.email},\n\n'
+                        'The review of your document submission has been completed. '
+                        'The submission has advanced to the approval stage and is '
+                        'currently awaiting an approval decision.\n\n'
+                        f'Requirement: {submission.requirement.requirement_title}\n'
+                        'Current status: Pending Approval\n'
+                        f'Reviewed by: {request.user.get_full_name() or request.user.email}\n\n'
+                        'No resubmission is required at this time. Please monitor your '
+                        'iSubmit account for the final approval decision or any further '
+                        'instructions.\n\n'
+                        'Best Regards,\n'
+                        'iSubmit Administration'
+                    ),
                 )
             )
         )
@@ -345,7 +381,9 @@ def mark_needs_revision_view(request, submission_id):
             
             return redirect('admin_staff_portal:review_submission', submission_id=submission_id)
 
-        form.save()
+        review_record = form.save()
+        reviewer_name = request.user.get_full_name() or request.user.email
+        review_remarks = (review_record.remarks or '').strip()
         submission.status = DocumentSubmission.SubmissionStatus.NEEDS_REVISION
         submission.reviewed_by = request.user
         submission.reviewed_at = timezone.now()
@@ -368,12 +406,35 @@ def mark_needs_revision_view(request, submission_id):
                 notify_user(
                     user=submission.faculty,
                     notification_type=NotificationPreference.NotificationType.SUBMISSION_NEEDS_REVISION,
-                    title='Document Submission Needs Revision',
+                    title='Document Submission Returned for Revision',
                     message=(
-                        f'Your submission for {submission.requirement.requirement_title} '
-                        f'needs revision. Please check the remarks provided by the reviewer.'
+                        f'Your submission for "{submission.requirement.requirement_title}" '
+                        'has been returned for revision following the review process. '
+                        'Please open the submission details and carefully review the '
+                        'reviewer remarks below. Address the items identified and '
+                        'upload a revised document through the Submission Bin.\n\n'
+                        f'Reviewer: {reviewer_name}\n'
+                        f'Reviewer remarks: {review_remarks}'
                     ),
-                    link=reverse('faculty_portal:view_my_submitted_document', args=[submission.id])
+                    link=reverse('faculty_portal:view_my_submitted_document', args=[submission.id]),
+                    email_subject='Action Required: Document Revision Requested',
+                    email_message=(
+                        f'Dear {submission.faculty.get_full_name() or submission.faculty.email},\n\n'
+                        'The review of your document submission has been completed. '
+                        'The reviewer has returned the document for revision because '
+                        'additional corrections or information are required.\n\n'
+                        f'Requirement: {submission.requirement.requirement_title}\n'
+                        f'Reviewer: {reviewer_name}\n'
+                        'Current status: Needs Revision\n\n'
+                        'Reviewer remarks:\n'
+                        f'{review_remarks}\n\n'
+                        'Please review each remark carefully, make the necessary '
+                        'corrections, and upload the revised document through the '
+                        'Submission Bin in your iSubmit account. The updated document '
+                        'will be returned to the review process after resubmission.\n\n'
+                        'Best Regards,\n'
+                        'iSubmit Administration'
+                    ),
                 )
             )
         )
@@ -474,15 +535,23 @@ def approve_selected_submissions_view(request, faculty_id):
                     .select_related(*TITLE_RELATED)
                 )
                 
+                approved_document_names = [
+                    submission.full_title
+                    for submission in approved_submissions
+                ]
                 email_subject, email_message = build_approval_email(
                     recipient=faculty_member,
-                    document_names=(
-                        submission.full_title
-                        for submission in approved_submissions
-                    ),
+                    document_names=approved_document_names,
                     approved_by=request.user,
                     approved_at=approval_time,
                 )
+                approved_document_lines = '\n'.join(
+                    f'- {document_name}'
+                    for document_name in approved_document_names
+                )
+                approver_name = request.user.get_full_name() or request.user.email
+                approval_date = format_display_date(approval_time, faculty_member)
+                approval_clock = format_display_time(approval_time, faculty_member)
 
                 notify_user(
                     user=faculty_member,
@@ -491,11 +560,16 @@ def approve_selected_submissions_view(request, faculty_id):
                     ),
                     title='Selected Document Submissions Approved',
                     message=(
-                        f'{approved_count} selected document(s) have been approved.'
+                        f'{approved_count} selected document(s) have been approved. '
+                        'The following submissions are now available in My Documents:\n'
+                        f'{approved_document_lines}\n\n'
+                        f'Approved by: {approver_name}\n'
+                        f'Approved on: {approval_date} at {approval_clock}\n\n'
+                        'You may open My Documents to access the approved files.'
                     ),
                     link=reverse('faculty_portal:my_submissions'),
                     email_subject=email_subject,
-                    email_message=email_message
+                    email_message=email_message,
                 )
 
             transaction.on_commit(publish_approval_updates)

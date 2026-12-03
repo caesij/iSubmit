@@ -24,12 +24,35 @@ NOTICES = {
     'created': (
         NotificationType.REQUIREMENTS_OPENED,
         'New Submission Requirements',
-        'Requirements for {period} are now open. Deadline: {deadline}.',
+        (
+            'The submission requirements for {period} are now available in iSubmit. '
+            'Please review the requirements assigned to your account and prepare '
+            'the necessary documents. The submission deadline is {deadline}. '
+            'Ensure that all required documents are uploaded through the Submission '
+            'Bin on or before the stated deadline.'
+        ),
+        (
+            'The submission requirements for {period} have been published and are '
+            'now available in your iSubmit account. Please review each assigned '
+            'requirement, prepare the corresponding documents, and submit them '
+            'through the Submission Bin before the stated deadline.'
+        ),
     ),
     'deadline_changed': (
         NotificationType.DEADLINE_CHANGED,
         'Submission Deadline Updated',
-        'The deadline for {period} is now {deadline}.',
+        (
+            'The submission deadline for {period} has been updated. The revised '
+            'deadline is {deadline}. Please use this updated date when planning '
+            'your submissions and ensure that all outstanding required documents '
+            'are submitted before the revised deadline.'
+        ),
+        (
+            'The submission deadline for {period} has been changed. The revised '
+            'deadline is provided below. Please update your submission schedule '
+            'accordingly and ensure that all outstanding required documents are '
+            'submitted before the revised deadline.'
+        ),
     ),
 }
 
@@ -94,18 +117,34 @@ def publish_updates(period=None, notice=None):
     if not notice_details or not faculty_members:
         return
 
-    notification_type, title, message_template = notice_details
+    notification_type, title, message_template, email_template = notice_details
+
+    def format_notice(template, faculty):
+        return template.format(
+            period=period,
+            deadline=format_display_date(period.deadline, faculty),
+        )
 
     try:
         notify_users(
             faculty_members,
             notification_type=notification_type,
             title=title,
-            message=lambda faculty: message_template.format(
-                period=period,
-                deadline=format_display_date(period.deadline, faculty),
-            ),
+            message=lambda faculty: format_notice(message_template, faculty),
             link=reverse('faculty_portal:upload_files'),
+            email_subject=title,
+            email_message=lambda faculty: (
+                f'Dear {faculty.get_full_name() or faculty.email},\n\n'
+                f'{format_notice(email_template, faculty)}\n\n'
+                f'Submission period: {period}\n'
+                f'Submission deadline: {format_display_date(period.deadline, faculty)}\n\n'
+                'Please sign in to your iSubmit account and open the Submission Bin '
+                'to review your assigned requirements and submission status. If you '
+                'require clarification about the requirements or deadline, please '
+                'contact the appropriate institutional office.\n\n'
+                'Best Regards,\n'
+                'iSubmit Administration'
+            ),
         )
     except Exception:
         logger.exception('Could not send requirement notifications.')

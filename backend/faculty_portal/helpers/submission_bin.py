@@ -602,12 +602,36 @@ def notify_if_faculty_completed_submissions(faculty_member, was_complete_before=
         return 0
 
     faculty_name = faculty_member.get_full_name() or faculty_member.email
+    title = 'Faculty Completed All Required Documents'
+    
+    message = (
+        f'{faculty_name} has submitted all currently active required documents '
+        'assigned to their account. The submitted records are now available in '
+        'the Faculty Submissions module. Please review the uploaded documents '
+        'and update their review status as appropriate.'
+    )
+    
+    email_message = (
+        'Dear iSubmit Administrator Team,\n\n'
+        'This is to inform you that a faculty member has completed the submission '
+        'of all currently active required documents assigned to their account.\n\n'
+        f'Faculty member: {faculty_name}\n'
+        f'Email address: {faculty_member.email}\n'
+        'Submission status: All currently active required documents submitted\n\n'
+        'The submitted records are available in the Faculty Submissions module. '
+        'Please review the uploaded documents and proceed with the applicable '
+        'review and approval activities.\n\n'
+        'Regards,\n'
+        'iSubmit Notification Service'
+    )
 
     return notify_role_subscribers(
         notification_type=NotificationPreference.NotificationType.ALL_REQUIREMENTS_COMPLETED,
-        title='Faculty Completed All Required Documents',
-        message=f'{faculty_name} has submitted all required documents.',
+        title=title,
+        message=message,
         link=reverse('admin_staff_portal:faculty_submissions_list'),
+        email_subject=title,
+        email_message=email_message,
     )
 
 
@@ -631,28 +655,74 @@ def _send_submission_updates(
 
     if new_submission_count:
         try:
+            document_label = (
+                'document' if new_submission_count == 1 else 'documents'
+            )
+            count_label = f'{new_submission_count} new {document_label}'
+            title = 'New Document Submission'
+            message = (
+                f'{faculty_name} has submitted {count_label} for review. '
+                'The new submission records are now available in the Faculty '
+                'Submissions module. Please open the submission list to examine '
+                'the uploaded files and their associated requirements.'
+            )
+            email_message = (
+                'Dear iSubmit Administrator Team,\n\n'
+                'New document submission(s) have been received through the iSubmit '
+                'Faculty Portal.\n\n'
+                f'Faculty member: {faculty_name}\n'
+                f'Email address: {faculty_member.email}\n'
+                f'New submissions: {count_label}\n\n'
+                'The submission records are available in the Faculty Submissions '
+                'module. Please review the uploaded files and verify that each '
+                'document corresponds to its assigned requirement.\n\n'
+                'Regards,\n'
+                'iSubmit Notification Service'
+            )
             notify_role_subscribers(
                 notification_type=NotificationPreference.NotificationType.NEW_DOCUMENT_SUBMITTED,
-                title='New Document Submission',
-                message=(
-                    f'{faculty_name} submitted {new_submission_count} '
-                    f'new document(s).'
-                ),
+                title=title,
+                message=message,
                 link=faculty_link,
+                email_subject=title,
+                email_message=email_message,
             )
         except Exception:
             logger.exception('Could not send new document submission notifications.')
 
     if resubmission_count:
         try:
+            document_label = ('document' if resubmission_count == 1 else 'documents')
+            count_label = f'{resubmission_count} revised {document_label}'
+            title = 'Document Resubmitted'
+            message = (
+                f'{faculty_name} has resubmitted {count_label} following a '
+                'request for revision. The updated submission records are now '
+                'available in the Faculty Submissions module. Please review the '
+                'latest uploaded versions and check whether the previous review '
+                'remarks have been addressed.'
+            )
+            email_message = (
+                'Dear iSubmit Administrator Team,\n\n'
+                f'{faculty_name} has submitted revised documents through the '
+                'iSubmit Portal.\n\n'
+                f'Faculty member: {faculty_name}\n'
+                f'Email address: {faculty_member.email}\n'
+                f'Resubmitted files: {count_label}\n\n'
+                'The updated submission records are available in the Faculty '
+                'Submissions module. Please examine the latest uploaded versions '
+                'and determine whether the previous review remarks have been '
+                'addressed.\n\n'
+                'Regards,\n'
+                'iSubmit Notification Service'
+            )
             notify_role_subscribers(
                 notification_type=NotificationPreference.NotificationType.DOCUMENT_RESUBMITTED,
-                title='Document Resubmitted',
-                message=(
-                    f'{faculty_name} resubmitted {resubmission_count} '
-                    f'document(s).'
-                ),
+                title=title,
+                message=message,
                 link=faculty_link,
+                email_subject=title,
+                email_message=email_message,
             )
         except Exception:
             logger.exception('Could not send document resubmission notifications.')

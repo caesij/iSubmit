@@ -172,10 +172,13 @@ def send_period_deadline_reminders(
 
         title = 'Submission Deadline Approaching'
 
+        period_label = (f'{period.academic_year_display} ({period.get_semester_display()})')
         message = (
-            f'The submission deadline for {period.academic_year_display} '
-            f'({period.get_semester_display()}) is {days_label}. '
-            f'Deadline: {deadline_text}. Please submit all required documents.'
+            f'The submission period for {period_label} is approaching its deadline, '
+            f'which is {days_label}. The deadline is {deadline_text}. Please review '
+            'your assigned requirements and submit any outstanding documents before '
+            'the deadline. Documents returned for revision must also be corrected '
+            'and resubmitted by this date.'
         )
 
         notified_user_ids = notify_users(
@@ -185,7 +188,22 @@ def send_period_deadline_reminders(
             message,
             link=reverse('faculty_portal:upload_files'),
             email_subject=title,
-            email_message=message,
+            email_message=lambda faculty: (
+                f'Dear {faculty.get_full_name() or faculty.email},\n\n'
+                f'This is a reminder that the submission deadline for '
+                f'{period_label} is {days_label}.\n\n'
+                f'Submission period: {period_label}\n'
+                f'Deadline: {deadline_text}\n\n'
+                'Our records indicate that one or more required submissions assigned '
+                'to your account remain outstanding or require revision. Please sign '
+                'in to iSubmit, review the requirements listed in your Submission Bin, '
+                'and upload any missing or corrected documents before the deadline. '
+                'Documents submitted after the stated deadline may be recorded as late, '
+                'in accordance with the applicable submission procedures.\n\n'
+                'For assistance, please contact the appropriate institutional office.\n\n'
+                'Best Regards,\n'
+                'iSubmit Administration'
+            ),
             return_user_ids=True,
         )
 

@@ -392,7 +392,7 @@ def build_approval_email(
         f'Approved by: {approver_name}\n'
         f'Approved on: {approved_date} at {approved_time}\n\n'
         'Your approved document is now available in My Documents.\n\n'
-        'Thank you,\n'
+        'Best Regards,\n'
         'iSubmit'
     )
     return subject, message
