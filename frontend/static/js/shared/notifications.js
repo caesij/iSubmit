@@ -157,6 +157,17 @@
             }
         );
 
+        document.addEventListener(
+            "notification-read",
+            function (event) {
+                if (event.detail && event.detail.unread_count !== undefined) {
+                    updateBadge(event.detail.unread_count);
+                }
+                loadNotificationDropdown();
+                loadNotificationList();
+            }
+        );
+
         loadNotificationDropdown();
     });
 })();
