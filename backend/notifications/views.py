@@ -243,6 +243,21 @@ def mark_notification_read_view(request, notification_id):
     notification.is_read = True
     notification.save(update_fields=['is_read'])
 
+    if request.headers.get('x-requested-with') == 'XMLHttpRequest':
+        unread_count = Notification.objects.filter(
+            user=request.user,
+            is_read=False,
+        ).count()
+        return JsonResponse({
+            'success': True,
+            'notification_id': notification.id,
+            'is_read': notification.is_read,
+            'unread_count': unread_count,
+        })
+
+    if request.POST.get('return_to_list') == '1':
+        return redirect('notifications:notification_list')
+
     if notification.link:
         return redirect(notification.link)
 

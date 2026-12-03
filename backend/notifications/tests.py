@@ -3,6 +3,7 @@ from unittest.mock import patch
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.test import TestCase
+from django.urls import reverse
 
 from notifications.models import (
     NOTIFICATION_TYPE_AUDIENCES,
@@ -262,4 +263,65 @@ class NotificationDeliveryTests(TestCase):
         self.assertFalse(Notification.objects.filter(user=faculty).exists())
         mock_send_to_user.assert_not_called()
         mock_send_mass_mail.assert_not_called()
+
+
+class NotificationReadViewTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        ensure_default_roles()
+        cls.faculty_role = Role.objects.get(
+            code=Role.Code.FACULTY,
+            is_default=True,
+        )
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email='notification-reader@example.com',
+            password='Test-password-123!',
+            role=self.faculty_role,
+            first_name='Notification',
+            middle_name='',
+            last_name='Reader',
+            employee_ID='NOTIF-READ-001',
+        )
+        self.client.force_login(self.user)
+
+    def create_notification(self):
+        return Notification.objects.create(
+            user=self.user,
+            notification_type=NotificationType.SYSTEM_ANNOUNCEMENT,
+            title='Test announcement',
+            message='This is a test notification.',
+            link='/notifications/',
+        )
+
+    def test_ajax_view_marks_notification_read_and_returns_unread_count(self):
+        notification = self.create_notification()
+
+        response = self.client.post(
+            reverse('notifications:mark_read', args=[notification.pk]),
+            HTTP_X_REQUESTED_WITH='XMLHttpRequest',
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {
+            'success': True,
+            'notification_id': notification.pk,
+            'is_read': True,
+            'unread_count': 0,
+        })
+        notification.refresh_from_db()
+        self.assertTrue(notification.is_read)
+
+    def test_manual_mark_as_read_returns_to_notification_list(self):
+        notification = self.create_notification()
+
+        response = self.client.post(
+            reverse('notifications:mark_read', args=[notification.pk]),
+            {'return_to_list': '1'},
+        )
+
+        self.assertRedirects(response, reverse('notifications:notification_list'))
+        notification.refresh_from_db()
+        self.assertTrue(notification.is_read)
 

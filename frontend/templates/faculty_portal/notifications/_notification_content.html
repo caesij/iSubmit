@@ -48,3 +48,47 @@
         {% include 'faculty_portal/notifications/_notifications_list.html' %}
     </div>
 </div>
+
+<dialog
+    class="notification-view-dialog"
+    id="notification-view-dialog"
+    aria-labelledby="notification-view-title"
+    aria-describedby="notification-view-message"
+>
+    <header class="notification-view-dialog-header">
+        <div class="notification-view-dialog-heading">
+            <span class="notification-view-dialog-eyebrow">NOTIFICATION DETAILS</span>
+            <span class="notification-view-dialog-type" id="notification-view-type"></span>
+            <h2 id="notification-view-title">Notification</h2>
+            <time id="notification-view-date"></time>
+        </div>
+        <button
+            type="button"
+            class="notification-view-dialog-close"
+            data-close-notification-dialog
+            aria-label="Close notification details"
+        >&times;</button>
+    </header>
+
+    <div class="notification-view-dialog-body">
+        <p id="notification-view-message"></p>
+    </div>
+
+    <footer class="notification-view-dialog-actions">
+        <a
+            class="notification-view-dialog-link"
+            id="notification-view-link"
+            href="#"
+            hidden
+        >
+            Open Related Page
+        </a>
+        <button
+            type="button"
+            class="notification-view-dialog-dismiss"
+            data-close-notification-dialog
+        >
+            Close
+        </button>
+    </footer>
+</dialog>
