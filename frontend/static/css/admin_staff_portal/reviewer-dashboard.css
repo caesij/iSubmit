@@ -91,7 +91,7 @@
     :where([data-css~="reviewer-dashboard-page"]) .stat-label {
         display: block;
         margin-top: 0;
-        font-size: 11px;
+        font-size: 13px;
         font-weight: 700;
         line-height: 1.15;
     }
@@ -117,12 +117,12 @@
     }
 
     :where([data-css~="reviewer-dashboard-page"]) .submitted-card .stat-number {
-        background: #FCFCE6;
-        color: #E5E200;
+        background: #FEF5E6;
+        color: #F09805;
     }
 
     :where([data-css~="reviewer-dashboard-page"]) .submitted-card .stat-label {
-        color: #E5E200;
+        color: #F09805;
     }
 
     :where([data-css~="reviewer-dashboard-page"]) .review-card .stat-number {
@@ -168,6 +168,7 @@
     :where([data-css~="reviewer-dashboard-page"]) .pending-card .card-header {
         position: relative;
         align-items: flex-start;
+        padding-top: 8px;
         margin-bottom: 12px;
     }
 
@@ -186,14 +187,14 @@
 
     :where([data-css~="reviewer-dashboard-page"]) .document-tabs {
         display: flex;
-        gap: 18px;
-        margin-top: 7px;
+        gap: 14px;
+        margin-top: 12px;
     }
 
     :where([data-css~="reviewer-dashboard-page"]) .document-tab {
         position: relative;
         z-index: 1;
-        padding: 0 0 8px;
+        padding: 0 14px 8px;
         border: 0;
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
@@ -201,6 +202,12 @@
         color: #777;
         cursor: pointer;
         font-size: 12px;
+    }
+
+    :where([data-css~="reviewer-dashboard-page"]) .pending-card .card-header h2 {
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.2;
     }
 
     :where([data-css~="reviewer-dashboard-page"]) .document-tab.active {

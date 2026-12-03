@@ -8,8 +8,8 @@
 {% block topbar_subtitle %}Submission details and review status{% endblock %}
 {% block content %}
 <div class="dfv-wrap file-view-page">
-  <a href="{% url 'faculty_portal:my_submissions' %}" class="dfv-back file-view-back">
-    <img src="{% static 'images/Back Arrow Left.svg' %}" alt=""> Back
+  <a href="{% url 'faculty_portal:my_submissions' %}" class="dfv-back file-view-back app-back-button">
+    Back
   </a>
   <div class="file-view-crumbs"><a href="{% url 'faculty_portal:my_submissions' %}">My Submissions</a><span class="sep">&rsaquo;</span><span class="current">{{ submitted_document.requirement.requirement_title }}</span></div>
   <div class="dfv-title-row file-view-title">

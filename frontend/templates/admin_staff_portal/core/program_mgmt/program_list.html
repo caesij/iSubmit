@@ -76,7 +76,7 @@
                             {% endif %}
                         </td>
 
-                        <td>
+                        <td data-mobile-label="Abbreviation">
                             {% if perms.accounts.manage_programs %}
                                 <span class="program-abbreviation" data-program-display="short_name" hidden>{{ program.short_name }}</span>
                                 <input name="short_name" value="{{ program.short_name }}" maxlength="20" required form="update-program-{{ program.id }}" hidden disabled>
@@ -85,7 +85,7 @@
                             {% endif %}
                         </td>
 
-                        <td>
+                        <td data-mobile-label="Duration">
                             {% if perms.accounts.manage_programs %}
                                 <span data-program-display="duration_years" hidden>{{ program.duration_years }} years</span>
                                 <input type="number" name="duration_years" value="{{ program.duration_years }}" min="1" max="10" required form="update-program-{{ program.id }}" hidden disabled>
@@ -94,9 +94,9 @@
                             {% endif %}
                         </td>
 
-                        <td>{{ program.section_count }}</td>
+                        <td data-mobile-label="Sections">{{ program.section_count }}</td>
 
-                        <td>{{ program.course_count }}</td>
+                        <td data-mobile-label="Courses">{{ program.course_count }}</td>
 
                         <td>
                             <div class="program-actions">
@@ -129,13 +129,7 @@
         <p class="program-search-empty" data-program-search-empty hidden>No programs match your search on this page.</p>
     </div>
 
-    {% if page_obj.has_other_pages %}
-        <nav aria-label="Program pages">
-            {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
-            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-            {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
-        </nav>
-    {% endif %}
+    {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='programs' %}
 </section>
 
 {% if perms.accounts.manage_programs %}

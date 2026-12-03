@@ -7,7 +7,7 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     {% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' shared-header-styles ' only %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-9">
+    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-10">
     <link rel="stylesheet" href="{% static 'css/shared/static-states.css' %}">
     <link id="runtime-values" rel="stylesheet" href="{% static 'css/shared/runtime-values.css' %}">
     <script src="{% static 'js/shared/runtime-values.js' %}"></script>
@@ -18,6 +18,7 @@
     <script src="{% static 'js/shared/auto-filter-forms.js' %}" defer></script>
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/shared/dropdowns.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
 </head>
 
 <body>

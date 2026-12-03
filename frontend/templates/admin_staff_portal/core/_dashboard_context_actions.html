@@ -1,0 +1,34 @@
+{% load static %}
+{% load static %}
+<div class="dashboard-context-actions">
+    <div class="dashboard-context-list" aria-label="Dashboard information">
+        <span class="dashboard-context-pill">
+            <img src="{% static 'images/Location.svg' %}" alt="">
+            <span>PUP Santa Rosa Campus</span>
+        </span>
+        <span class="dashboard-context-pill">
+            <img src="{% static 'images/Calendar.svg' %}" alt="">
+            <span>A.Y. {{ current_academic_year }}</span>
+        </span>
+        {% if current_period %}
+            <span class="dashboard-context-pill">
+                <img src="{% static 'images/Semester.svg' %}" alt="">
+                <span>{{ current_period.get_semester_display }}</span>
+            </span>
+        {% else %}
+            <span class="dashboard-context-pill">
+                <img src="{% static 'images/Semester.svg' %}" alt="">
+                <span>No active semester</span>
+            </span>
+        {% endif %}
+    </div>
+
+    {% if perms.accounts.access_compliance_reports and perms.accounts.generate_compliance_reports %}
+        <div class="dashboard-actions">
+            <a href="{% url 'admin_staff_portal:compliance_report' %}" class="action-button dashboard-report-button">
+                <img src="{% static 'images/Generate report.svg' %}" alt="" class="action-button-icon">
+                <span>Generate Report</span>
+            </a>
+        </div>
+    {% endif %}
+</div>

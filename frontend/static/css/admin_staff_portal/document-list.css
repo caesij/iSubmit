@@ -24,6 +24,50 @@
 :where([data-css~="document-list-page"]) .btn-clear { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
 :where([data-css~="document-list-page"]) .btn-search,
 :where([data-css~="document-list-page"]) .btn-action { border: 1px solid #7f1d1d; color: #fff; background: #7f1d1d; }
+html[data-css~="document-list-page"] .content-shell .bulk-actions .document-bulk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border-color: #a60700;
+    border-radius: 5px;
+    background: #a60700;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+:where([data-css~="document-list-page"]) .document-bulk-button img {
+    flex-shrink: 0;
+}
+html[data-css~="document-list-page"] .content-shell .bulk-actions .document-bulk-button.btn-restore-selected {
+    background: #fff;
+    color: #a60700;
+}
+html[data-css~="document-list-page"] .content-shell .bulk-actions .document-bulk-button.btn-restore-selected:hover:not(:disabled) {
+    background: #fff4f3;
+    color: #a60700;
+}
+:where([data-css~="document-list-page"]) .btn-delete-selected {
+    margin-inline-start: 16px;
+}
+@media (max-width: 600px) {
+    :where([data-css~="document-list-page"]) .bulk-actions { flex-wrap: wrap; }
+    :where([data-css~="document-list-page"]) .btn-delete-selected { margin-inline-start: 0; }
+    html[data-css~="document-list-page"] .docs-container .filter-inputs > .search-group {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+    html[data-css~="document-list-page"] .docs-container .search-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    html[data-css~="document-list-page"] .docs-container .filter-inputs .select-wrap select {
+        width: 100%;
+        min-width: 0;
+    }
+}
 :where([data-css~="document-list-page"]) .btn-clear { align-self: flex-start; margin-top: 21px; border: 1px solid #7f1d1d; color: #7f1d1d; background: #fff; text-decoration: none; white-space: nowrap; }
 :where([data-css~="document-list-page"]) .bulk-actions { display: flex; gap: 8px; align-items: center; padding: 12px 16px; border-bottom: 1px solid #f0f0f0; }
 :where([data-css~="document-list-page"]) .bulk-actions span { margin-right: auto; color: #6b7280; font-size: 12px; }

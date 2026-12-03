@@ -1,0 +1,43 @@
+/* Shared Back button, based on the Add User toolbar. */
+a.app-back-button,
+html[data-portal] .content-shell .app-back-button,
+html[data-portal] .content-shell .file-view-page .app-back-button {
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 9px 20px;
+    border: 1px solid #b40000;
+    border-radius: 4px;
+    background: #b40000;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+    text-decoration: none;
+}
+
+.app-back-button::before {
+    content: "";
+    flex: 0 0 16px;
+    height: 16px;
+    background: url("../../images/Back%20Arrow%20Left.svg") center / contain no-repeat;
+}
+
+a.app-back-button:hover,
+html[data-portal] .content-shell .app-back-button:hover,
+html[data-portal] .content-shell .file-view-page .app-back-button:hover {
+    background: #920000;
+    border-color: #920000;
+    color: #fff;
+    text-decoration: none;
+}
+
+a.app-back-button:focus-visible {
+    outline: 2px solid #920000;
+    outline-offset: 3px;
+}

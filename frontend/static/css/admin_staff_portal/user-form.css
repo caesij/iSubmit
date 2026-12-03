@@ -1,5 +1,6 @@
 /* Consolidated module: css/pages/user_form.css; enabled by user-editor-styles. */
 /* Scoped account editor: shared by Add User and Edit User. */
+:where([data-css~="user-editor-styles"]) .user-editor label .required-indicator { color: #b42318; }
 :where([data-css~="user-editor-styles"]) .user-editor { max-width: 1120px; margin: 0 auto; color: #222; }
 :where([data-css~="user-editor-styles"]) .user-editor *,
 :where([data-css~="user-editor-styles"]) .user-editor *::before,

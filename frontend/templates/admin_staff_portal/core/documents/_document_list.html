@@ -41,7 +41,10 @@
                     {% for value, label in faculty_type_choices %}<option value="{{ value }}" {% if selected_faculty_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
                 </select>
             </div>
-            <a href="{% if is_archive %}{% url 'admin_staff_portal:document_archive' %}{% else %}{% url 'admin_staff_portal:document_repo' %}{% endif %}" class="btn-clear">Reset Filters</a>
+            <a href="{% if is_archive %}{% url 'admin_staff_portal:document_archive' %}{% else %}{% url 'admin_staff_portal:document_repo' %}{% endif %}" class="btn-clear filter-clear-button" aria-label="Clear document filters">
+                <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                Clear
+            </a>
         </form>
     </div>
 
@@ -51,10 +54,19 @@
             <div class="bulk-actions">
                 <span><span data-selected-count>0</span> selected</span>
                 {% if is_archive %}
-                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_restore_documents' %}">Restore selected</button>
-                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_permanently_delete_documents' %}" data-confirm="Permanently delete selected documents and their files?">Delete permanently</button>
+                    <button type="submit" class="btn-action document-bulk-button btn-restore-selected" formaction="{% url 'admin_staff_portal:bulk_restore_documents' %}">
+                        <img src="{% static 'images/Restore Selected.svg' %}" alt="" width="24" height="24">
+                        Restore Selected
+                    </button>
+                    <button type="submit" class="btn-action document-bulk-button btn-delete-selected" formaction="{% url 'admin_staff_portal:bulk_permanently_delete_documents' %}" data-confirm="Permanently delete selected documents and their files?" aria-label="Delete selected documents permanently">
+                        <img src="{% static 'images/Trash bin.svg' %}" alt="" width="20" height="20">
+                        Delete
+                    </button>
                 {% else %}
-                    <button type="submit" class="btn-action" formaction="{% url 'admin_staff_portal:bulk_archive_documents' %}">Archive selected</button>
+                    <button type="submit" class="btn-action document-bulk-button" formaction="{% url 'admin_staff_portal:bulk_archive_documents' %}">
+                        <img src="{% static 'images/Archive Selected.svg' %}" alt="" width="24" height="24">
+                        Archive Selected
+                    </button>
                 {% endif %}
             </div>
         {% endif %}
@@ -64,7 +76,7 @@
                     {% if perms.accounts.manage_document_archive %}<th class="checkbox-cell"><input type="checkbox" data-select-all aria-label="Select all visible documents"></th>{% endif %}
                     <th>File Name</th>
                     <th>Faculty</th>
-                    <th>For</th>
+                    <th>Applies To</th>
                     <th>Academic Term</th>
                     <th>Approval Date</th>
                 </tr>

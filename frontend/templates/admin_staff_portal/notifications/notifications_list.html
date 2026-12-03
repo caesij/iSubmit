@@ -1,8 +1,8 @@
 {% extends 'admin_staff_portal/base.html' %}
-{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' notification-content-page shared-header-styles ' only %}{% endblock %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' notification-content-page create-notification-page shared-header-styles ' only %}{% endblock %}
 
 {% load static %}
-{% block css_modules %}notification-content-page{% endblock %}
+{% block css_modules %}notification-content-page create-notification-page{% endblock %}
 
 {% block title %}Notifications - iSubmit{% endblock %}
 
@@ -15,6 +15,12 @@ View and manage your notifications.
 {% block content %}
 
 {% include 'admin_staff_portal/notifications/_notification_content.html' %}
+{% if announcement_form %}
+    <dialog id="announcement-dialog" class="notification-form-card announcement-dialog" aria-labelledby="announcement-heading"{% if announcement_form.errors %} data-reopen-dialog{% endif %}>
+        {% include 'admin_staff_portal/notifications/_announcement_form.html' with form=announcement_form announcement_dialog=True %}
+    </dialog>
+    <script src="{% static 'js/shared/management-form-dialogs.js' %}" defer></script>
+{% endif %}
 <script src="{% static 'js/admin_staff_portal/deadline-update-button.js' %}" defer></script>
 
 {% endblock %}

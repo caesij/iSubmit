@@ -18,7 +18,7 @@
         <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="tab-link active">Faculty Submission</a>
     </div>
 
-    <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="back-link">&larr; Back</a>
+    <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="back-link app-back-button">Back</a>
     <div class="faculty-breadcrumb">Faculty Submission <span aria-hidden="true">&rsaquo;</span> {{ faculty_member.get_full_name }}</div>
 
     <div class="faculty-header">
@@ -54,8 +54,8 @@
                     </select>
                 </div>
 
-                <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="btn-clear">
-                    <img src="{% static 'images/Clear Filters.svg' %}" alt="">
+                <a href="{% url 'admin_staff_portal:faculty_submission_bins_view' faculty_member.id %}" class="btn-clear filter-clear-button" aria-label="Clear faculty submission filters">
+                    <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
                     Clear
                 </a>
             </div>

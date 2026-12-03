@@ -108,9 +108,11 @@
         <button type="submit" class="action-button user-search-submit">Search</button>
         <a
             href="{% url 'user_management:user_list' %}"
-            class="btn btn-ghost clear-button"
+            class="btn btn-ghost clear-button filter-clear-button"
+            aria-label="Clear user filters"
         >
-            Clear Filters
+            <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+            Clear
         </a>
     </form>
 

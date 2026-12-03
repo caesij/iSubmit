@@ -109,9 +109,11 @@ Monitor submission progress and document status
 
                 <a
                     href="{% url 'faculty_portal:my_submissions' %}"
-                    class="btn-reset submission-return-link"
+                    class="btn-reset submission-return-link filter-clear-button"
+                    aria-label="Clear submission filters"
                 >
-                    Reset Filters
+                    <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
+                    Clear
                 </a>
 
             </div>

@@ -9,6 +9,8 @@ from accounts.decorators import access_required
 from admin_staff_portal.services.management_dashboard import get_management_dashboard_data
 from admin_staff_portal.services.reviewer_dashboard import get_reviewer_dashboard_data
 from core.date_formatting import format_display_date
+from programs.forms import current_academic_year
+from submissions.helpers import get_current_active_period as _get_current_active_period
 
 
 def _has_selected_superuser_dashboard(user, dashboard):
@@ -96,6 +98,8 @@ def management_dashboard_view(request):
         return response
 
     context = get_management_dashboard_data()
+    context['current_academic_year'] = current_academic_year()
+    context['current_period'] = _get_current_active_period()
 
     return render(request, 'admin_staff_portal/core/management_dashboard.html', context)
     
@@ -162,5 +166,7 @@ def reviewer_dashboard_view(request):
         return response
 
     context = get_reviewer_dashboard_data()
+    context['current_academic_year'] = current_academic_year()
+    context['current_period'] = _get_current_active_period()
 
     return render(request, 'admin_staff_portal/core/reviewer_dashboard.html', context)

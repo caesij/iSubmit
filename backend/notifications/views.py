@@ -35,7 +35,7 @@ def can_send_deadline_reminders(user):
 
 @access_required('access_system_notifications', 'create_system_notifications',)
 @require_http_methods(['GET', 'POST'])
-def create_system_notification_view(request):
+def create_system_notification_view(request, *, in_dialog=False):
     if request.method == 'POST':
         form = SystemNotificationForm(request.POST)
 
@@ -52,7 +52,12 @@ def create_system_notification_view(request):
                 f'account{"s" if recipient_count != 1 else ""}.',
             )
 
+            if in_dialog:
+                return redirect(request.get_full_path())
             return redirect('notifications:notification_list')
+
+        if in_dialog:
+            return render_notification_list(request, announcement_form=form)
 
     else:
         form = SystemNotificationForm()
@@ -158,9 +163,21 @@ def notification_list_data_view(request):
 
 
 @login_required
-@require_http_methods(['GET'])
+@require_http_methods(['GET', 'POST'])
 def notification_list_view(request):
+    if request.method == 'POST':
+        if not (request.user.is_admin and request.user.is_superuser):
+            raise PermissionDenied
+        return create_system_notification_view(request, in_dialog=True)
+    return render_notification_list(request)
+
+
+def render_notification_list(request, announcement_form=None):
     context = get_role_based_notifications(request)
+    if request.user.is_admin and request.user.is_superuser:
+        context['announcement_form'] = (
+            announcement_form if announcement_form is not None else SystemNotificationForm()
+        )
 
     can_send_reminders = can_send_deadline_reminders(request.user)
 
