@@ -1,4 +1,5 @@
 {% extends 'faculty_portal/base.html' %}
+{% load static %}
 {% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' notification-content-page shared-header-styles ' only %}{% endblock %}
 
 {% block css_modules %}notification-content-page{% endblock %}
@@ -14,5 +15,6 @@ View and manage your notifications.
 {% block content %}
 
 {% include 'faculty_portal/notifications/_notification_content.html' %}
+<script src="{% static 'js/shared/notification-view-dialog.js' %}" defer></script>
 
 {% endblock %}

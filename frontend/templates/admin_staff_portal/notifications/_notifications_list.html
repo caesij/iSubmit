@@ -17,9 +17,10 @@
                     <form
                         method="post"
                         action="{% url 'notifications:mark_read' notification.id %}"
+                        class="notification-mark-read-form"
                     >
                         {% csrf_token %}
-
+                        <input type="hidden" name="return_to_list" value="1">
                         <button type="submit">
                             Mark as Read
                         </button>
@@ -27,15 +28,21 @@
                 {% endif %}
 
                 {% if notification.link %}
-                    <form
-                        method="post"
-                        action="{% url 'notifications:mark_read' notification.id %}"
+                    <button
+                        type="button"
+                        class="notification-view-button"
+                        data-open-notification
+                        data-notification-id="{{ notification.id }}"
+                        data-title="{{ notification.title }}"
+                        data-message="{{ notification.message }}"
+                        data-type="{{ notification.get_notification_type_display }}"
+                        data-created-at="{{ notification.created_at|display_date:request.user }} {{ notification.created_at|display_time:request.user }}"
+                        data-link="{{ notification.link }}"
+                        aria-haspopup="dialog"
+                        aria-controls="notification-view-dialog"
                     >
-                        {% csrf_token %}
-                        <button type="submit" class="notification-view-button">
-                            View
-                        </button>
-                    </form>
+                        View
+                    </button>
                 {% endif %}
             </div>
         </div>

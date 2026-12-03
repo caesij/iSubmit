@@ -273,3 +273,222 @@
     color: #6b7280;
 }
 
+/* Notification details dialog: uses the same centered native-dialog pattern as other portal popups. */
+:where([data-css~="notification-content-page"]) .notification-view-dialog {
+    box-sizing: border-box;
+    width: min(560px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    background: #fff;
+    color: #1a1a1a;
+    box-shadow: 0 20px 70px rgb(16 24 40 / 24%);
+    font-family: "Poppins", sans-serif;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog::backdrop {
+    background: rgb(16 24 40 / 52%);
+    backdrop-filter: blur(2px);
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid #eef0f2;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-heading {
+    min-width: 0;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #8b2020;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .09em;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-type {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog h2 {
+    margin: 0 0 7px;
+    color: #202124;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog time {
+    display: block;
+    color: #8a9099;
+    font-size: 11px;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-close {
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #737b86;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-close:hover {
+    background: #f8eeee;
+    color: #8b2020;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-body {
+    min-height: 90px;
+    padding: 22px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-body > p:first-child {
+    margin: 0;
+    color: #4b5563;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 24px 20px;
+    border-top: 1px solid #eef0f2;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-link,
+:where([data-css~="notification-content-page"]) .notification-view-dialog-dismiss {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border: 1px solid #7f1d1d;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-link {
+    background: #7f1d1d;
+    color: #fff;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-link:hover {
+    background: #681616;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-dismiss {
+    border-color: #d1d5db;
+    background: #fff;
+    color: #374151;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-dismiss:hover {
+    background: #f9fafb;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-dialog-link[hidden] {
+    display: none;
+}
+
+:where([data-css~="notification-content-page"]) .notification-view-error {
+    flex: 1 0 100%;
+    margin: 0;
+    color: #b42318;
+    font-size: 11px;
+    text-align: right;
+}
+
+body:has(.notification-view-dialog[open]) {
+    overflow: hidden;
+}
+
+@media (max-width: 640px) {
+    :where([data-css~="notification-content-page"]) .notification-view-dialog {
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 12px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-dialog-header {
+        gap: 12px;
+        padding: 19px 16px 15px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-dialog h2 {
+        font-size: 17px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-dialog-body {
+        padding: 18px 16px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-dialog-actions {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 14px 16px 16px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-dialog-link,
+    :where([data-css~="notification-content-page"]) .notification-view-dialog-dismiss {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-card-actions {
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    :where([data-css~="notification-content-page"]) .notification-view-error {
+        text-align: left;
+    }
+}
