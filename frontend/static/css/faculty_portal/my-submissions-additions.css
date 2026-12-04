@@ -236,23 +236,23 @@
 
 /* Column sizing */
 :where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(1) {
-    width: 38px;
-}
-
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(2) {
     width: 230px;
 }
 
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(3) {
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(2) {
     width: 130px;
 }
 
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(4) {
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(3) {
     width: 115px;
 }
 
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(5) {
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(4) {
     width: 150px;
+}
+
+:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(5) {
+    width: 145px;
 }
 
 :where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(6) {
@@ -264,21 +264,7 @@
 }
 
 :where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(8) {
-    width: 145px;
-}
-
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(9) {
     width: 125px;
-}
-
-:where([data-css~="submissions-list-page"]) .submission-table-scroll .data-table th:nth-child(10) {
-    width: 162px;
-}
-
-:where([data-css~="submissions-list-page"]) .submission-table-scroll input[type="checkbox"] {
-    width: 14px;
-    height: 14px;
-    accent-color: #7f1d1d;
 }
 
 /* Document cells */

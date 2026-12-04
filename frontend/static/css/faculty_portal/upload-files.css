@@ -159,3 +159,23 @@
             font-size: 13px;
         }
 
+:where([data-css~="upload-files-page"]) .upload-size-limit {
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    border: 1px solid #e9c879;
+    border-radius: 6px;
+    background: #fff5db;
+    color: #633c00;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.upload-size-error {
+    margin: 6px 0 0;
+    color: #a60700;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: normal;
+}

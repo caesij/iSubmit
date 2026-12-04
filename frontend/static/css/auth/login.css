@@ -387,6 +387,7 @@ html:where([data-css~="auth-base-styles"]),
 :where([data-css~="auth-success-styles"]) .login-success .auth-subtitle { margin-top: 12px; font-size: 1rem; }
 :where([data-css~="auth-success-styles"]) .success-account { display: flex; align-items: center; gap: 12px; padding: 18px 16px; margin: 30px 0 24px; border: 1px solid #eee4e4; border-radius: 10px; background: #fcf9f9; text-align: left; }
 :where([data-css~="auth-success-styles"]) .success-avatar { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 50%; background: #f2dada; color: #8a0d0d; font-weight: 600; }
+:where([data-css~="auth-success-styles"]) .success-avatar img { display: block; width: 42px; height: 42px; object-fit: cover; border-radius: 50%; }
 :where([data-css~="auth-success-styles"]) .success-identity { flex: 1; min-width: 0; }
 :where([data-css~="auth-success-styles"]) .success-identity strong,
 :where([data-css~="auth-success-styles"]) .success-identity span { display: block; overflow-wrap: anywhere; font-size: .875rem; }

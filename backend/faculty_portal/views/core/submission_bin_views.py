@@ -6,6 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
+from submissions.forms import MAX_UPLOAD_SIZE
 from submissions.querysets import active_document_queryset
 
 from faculty_portal.helpers.submission_bin import (
@@ -52,7 +53,7 @@ def submission_bins_view(request):
             raise PermissionDenied('You do not have permission to submit documents.')
         return process_submission(request)
 
-    context = {'rows': load_upload_rows(request.user)}
+    context = {'rows': load_upload_rows(request.user), 'max_upload_size': MAX_UPLOAD_SIZE}
 
     return render(request, f'{TEMPLATE_DIR}/upload_files.html', context)
 

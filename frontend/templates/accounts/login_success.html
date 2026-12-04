@@ -17,7 +17,13 @@
     <h2 id="success-title">Welcome back{% if user.first_name %}, {{ user.first_name }}{% endif %}.</h2>
     <p class="auth-subtitle">You're all set. Your workspace is ready.</p>
     <div class="success-account">
-        <span class="success-avatar" aria-hidden="true">{{ user.first_name|first|upper|default:'U' }}</span>
+        <span class="success-avatar" aria-hidden="true">
+            {% if user.profile_picture %}
+                <img src="{{ user.profile_picture.url }}" alt="" width="42" height="42">
+            {% else %}
+                {{ user.first_name|first|upper|default:'U' }}
+            {% endif %}
+        </span>
         <div class="success-identity">
             <strong>{{ user.get_full_name|default:user.email }}</strong>
             <span>{{ user.email }}</span>

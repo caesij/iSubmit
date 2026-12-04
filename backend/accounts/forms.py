@@ -1,13 +1,14 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth import get_user_model, password_validation
+from django.core.exceptions import ValidationError
+
 from django.contrib.auth.password_validation import (
     CommonPasswordValidator,
     MinimumLengthValidator,
     NumericPasswordValidator,
     UserAttributeSimilarityValidator,
 )
-from django.core.exceptions import ValidationError
 
 User = get_user_model()
 
@@ -28,7 +29,6 @@ class AccountPasswordChangeForm(PasswordChangeForm):
             'placeholder': 'Confirm your new password',
         })
         self.password_requirement_rules = self.get_password_requirement_rules()
-        # Keep the text-only attribute available for any existing template consumers.
         self.password_requirements = [rule['label'] for rule in self.password_requirement_rules]
 
     @staticmethod
@@ -44,12 +44,48 @@ class AccountPasswordChangeForm(PasswordChangeForm):
         return 'additional-security'
 
     @classmethod
-    def get_password_requirement_rules(cls):
-        rules = []
+    def get_required_minimum_length(cls):
+        configured_lengths = [
+            validator.min_length
+            for validator in password_validation.get_default_password_validators()
+            if isinstance(validator, MinimumLengthValidator)
+        ]
+        return max([8, *configured_lengths])
 
-        for validator in password_validation.get_default_password_validators():
+    @classmethod
+    def get_required_password_checks(cls, password):
+        if password is None:
+            password = ''
+
+        return {
+            'minimum-length': len(password) >= cls.get_required_minimum_length(),
+            'uppercase-letter': any(character.isupper() for character in password),
+            'lowercase-letter': any(character.islower() for character in password),
+            'number': any(character.isdigit() for character in password),
+            'special-character': any(
+                not character.isalnum() and not character.isspace()
+                for character in password
+            ),
+        }
+
+    @classmethod
+    def get_password_requirement_rules(cls):
+        validators = password_validation.get_default_password_validators()
+        minimum_length = cls.get_required_minimum_length()
+        rules = [
+            {'key': 'minimum-length', 'label': f'Use at least {minimum_length} characters.'},
+            {'key': 'uppercase-letter', 'label': 'Include at least one uppercase letter.'},
+            {'key': 'lowercase-letter', 'label': 'Include at least one lowercase letter.'},
+            {'key': 'number', 'label': 'Include at least one number.'},
+            {
+                'key': 'special-character',
+                'label': 'Include at least one special character (for example, !, @, #, or $).',
+            },
+        ]
+
+        for validator in validators:
             if isinstance(validator, MinimumLengthValidator):
-                label = f'Use at least {validator.min_length} characters.'
+                continue
             elif isinstance(validator, UserAttributeSimilarityValidator):
                 label = 'Avoid passwords that are too similar to your name, email, or account details.'
             elif isinstance(validator, CommonPasswordValidator):
@@ -65,7 +101,6 @@ class AccountPasswordChangeForm(PasswordChangeForm):
 
     @classmethod
     def get_password_requirement_status(cls, password, user):
-        """Return the result of each configured Django password validator."""
         if not password:
             return {}
 
@@ -78,12 +113,27 @@ class AccountPasswordChangeForm(PasswordChangeForm):
             except ValidationError:
                 status[key] = False
 
+        status.update(cls.get_required_password_checks(password))
         return status
 
     def clean_new_password1(self):
         password = self.cleaned_data.get('new_password1')
         if password:
             password_validation.validate_password(password, self.user)
+
+            failed_checks = [
+                key for key, passed in self.get_required_password_checks(password).items()
+                if not passed
+            ]
+            if failed_checks:
+                labels = {
+                    'minimum-length': 'This password must contain at least eight characters.',
+                    'uppercase-letter': 'This password must contain at least one uppercase letter.',
+                    'lowercase-letter': 'This password must contain at least one lowercase letter.',
+                    'number': 'This password must contain at least one number.',
+                    'special-character': 'This password must contain at least one special character.',
+                }
+                raise ValidationError([labels[key] for key in failed_checks])
         return password
 
     def clean_new_password2(self):
