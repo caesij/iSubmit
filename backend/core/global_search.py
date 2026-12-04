@@ -49,6 +49,8 @@ _NAVIGATION_ITEMS = (
     ('Preferences', 'admin_staff_portal:preferences', ('settings', 'preferences'), 'access_preferences', 'admin'),
     ('Notification Settings', 'admin_staff_portal:notification_settings', ('notification settings',), 'access_preferences', 'admin'),
     ('Account & Security', 'admin_staff_portal:account_and_security', ('account security', 'accounts and security', 'password'), 'access_account_security', 'admin'),
+    ('Change Password', 'admin_staff_portal:account_and_security', ('change password', 'password change', 'update password', 'change my password'), 'access_account_security', 'admin', 'change-password'),
+    ('Login Activity', 'admin_staff_portal:account_and_security', ('login activity', 'recent logins', 'active sessions', 'login sessions', 'device activity'), 'access_account_security', 'admin', 'login-activity'),
     ('Profile', 'admin_staff_portal:profile', ('profile', 'my profile'), 'access_profile', 'admin'),
     
     # Superuser-only module
@@ -64,6 +66,8 @@ _NAVIGATION_ITEMS = (
     ('Notification Settings', 'faculty_portal:notification_settings', ('notification settings',), 'access_preferences', 'faculty'),
     ('Notification Channels', 'faculty_portal:notification_channel', ('notification channels',), 'access_preferences', 'faculty'),
     ('Account & Security', 'faculty_portal:account_and_security', ('account security', 'accounts and security', 'password'), 'access_account_security', 'faculty'),
+    ('Change Password', 'faculty_portal:account_and_security', ('change password', 'password change', 'update password', 'change my password'), 'access_account_security', 'faculty', 'change-password'),
+    ('Login Activity', 'faculty_portal:account_and_security', ('login activity', 'recent logins', 'active sessions', 'login sessions', 'device activity'), 'access_account_security', 'faculty', 'login-activity'),
     ('Profile', 'faculty_portal:profile', ('profile', 'my profile'), 'access_profile', 'faculty'),
 )
 
@@ -182,7 +186,10 @@ def _navigation_results(user, query):
     selected_dashboard = dashboard_url_for(user)
     matches = []
 
-    for position, (label, route_name, keywords, permission, audience) in enumerate(_NAVIGATION_ITEMS):
+    for position, navigation_item in enumerate(_NAVIGATION_ITEMS):
+        label, route_name, keywords, permission, audience = navigation_item[:5]
+        anchor = navigation_item[5] if len(navigation_item) > 5 else ''
+
         # Portal visibility
         if audience == 'faculty' and not faculty_user:
             continue
@@ -219,7 +226,11 @@ def _navigation_results(user, query):
         else:
             relevance = 3
 
-        matches.append((relevance, position, {'label': label, 'category': 'Pages', 'url': reverse(route_name)}))
+        destination = reverse(route_name)
+        if anchor:
+            destination = f'{destination}#{anchor}'
+
+        matches.append((relevance, position, {'label': label, 'category': 'Pages', 'url': destination}))
 
     matches.sort(key=lambda item: (item[0], item[1]))
     return [result for _relevance, _position, result in matches]
