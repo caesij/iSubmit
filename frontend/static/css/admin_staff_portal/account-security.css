@@ -70,7 +70,6 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
 :where([data-css~="account-security-page"]) .activity-selection { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 :where([data-css~="account-security-page"]) .activity-selection { margin-left: 56px; margin-right: 56px; }
 :where([data-css~="account-security-page"]) .activity-actions { display: flex; align-items: center; gap: 18px; }
-:where([data-css~="account-security-page"]) .activity-actions #logout-selected { display: none; }
 :where([data-css~="account-security-page"]) .activity-selection button { border: 0; background: none; color: #b91c1c; cursor: pointer; font-size: 11px; font-weight: 700; }
 :where([data-css~="account-security-page"]) .activity-actions .logout-all { background: #a90000; color: #fff; }
 :where([data-css~="account-security-page"]) .activity-selection button:disabled { color: #9ca3af; cursor: not-allowed; }
@@ -178,11 +177,6 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
     font-size: 13px;
     transition: border-color .16s ease, box-shadow .16s ease;
 }
-:where([data-css~="account-security-page"]) .password-input input:focus {
-    outline: none;
-    border-color: #8098f9;
-    box-shadow: 0 0 0 3px rgba(128, 152, 249, .16);
-}
 :where([data-css~="account-security-page"]) .password-toggle {
     right: 10px;
     width: 24px;
@@ -230,59 +224,6 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
     box-shadow: 0 4px 9px rgba(169, 0, 0, .18);
     transform: translateY(-1px);
 }
-:where([data-css~="account-security-page"]) .password-requirements-field {
-    z-index: 1;
-}
-:where([data-css~="account-security-page"]) .password-requirements-field.requirements-active {
-    z-index: 30;
-}
-:where([data-css~="account-security-page"]) .password-requirements {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    z-index: 40;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-    max-height: min(340px, var(--password-requirements-available-height, calc(100dvh - 160px)));
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    overflow-wrap: anywhere;
-    margin: 0;
-    padding: 15px 16px 12px;
-    border: 1px solid #e4e7ec;
-    border-radius: 13px;
-    background: rgba(255, 255, 255, .985);
-    box-shadow: 0 16px 38px rgba(16, 24, 40, .16), 0 3px 8px rgba(16, 24, 40, .06);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateY(-5px);
-    transition: opacity .16s ease, transform .16s ease, visibility .16s ease;
-}
-:where([data-css~="account-security-page"]) .password-requirements::before {
-    content: "";
-    position: absolute;
-    top: -6px;
-    left: 22px;
-    width: 10px;
-    height: 10px;
-    border-top: 1px solid #e4e7ec;
-    border-left: 1px solid #e4e7ec;
-    background: #fff;
-    transform: rotate(45deg);
-}
-:where([data-css~="account-security-page"]) .password-requirements.is-open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateY(0);
-}
-/* Server-side password feedback stays inside the floating requirements panel. */
 :where([data-css~="account-security-page"]) .password-requirements-server-errors {
     margin: 0 0 10px;
     padding: 8px 10px;
@@ -386,11 +327,6 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
     }
-    :where([data-css~="account-security-page"]) .password-requirements {
-        width: 100%;
-        max-height: min(300px, var(--password-requirements-available-height, calc(100dvh - 140px)));
-        padding: 14px;
-    }
     :where([data-css~="account-security-page"]) .password-rule {
         font-size: 12px;
         line-height: 1.45;
@@ -398,11 +334,6 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
     }
 }
 @media (max-width: 600px) {
-    :where([data-css~="account-security-page"]) .password-requirements {
-        max-height: min(280px, var(--password-requirements-available-height, calc(100dvh - 120px)));
-        padding: 12px;
-        border-radius: 11px;
-    }
     :where([data-css~="account-security-page"]) .password-requirements-title {
         font-size: 12px !important;
     }

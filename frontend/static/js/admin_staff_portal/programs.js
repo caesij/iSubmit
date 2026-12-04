@@ -57,7 +57,9 @@
                 manage.hidden = editing;
                 deletion.hidden = editing;
                 save.hidden = !editing;
+                save.disabled = !editing;
                 cancel.hidden = !editing;
+                cancel.disabled = !editing;
             }
             edit.addEventListener('click', () => { setEditing(true); fields[0].focus(); });
             cancel.addEventListener('click', () => {

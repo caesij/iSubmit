@@ -1,0 +1,123 @@
+@media screen and (max-width: 600px) {
+    :is(.content-shell, .report) :has(> table.mobile-card-table[data-mobile-cards-ready]) {
+        max-width: 100%;
+        max-height: none;
+        min-width: 0;
+        overflow: visible;
+        contain: none;
+        scrollbar-gutter: auto;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        margin-inline: 0;
+        border: 0;
+    }
+
+    /* Keep column headers available to assistive technology. */
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] thead th:not(.mobile-card-select-all) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .mobile-card-table[data-mobile-cards-ready] thead,
+    .mobile-card-table[data-mobile-cards-ready] thead tr {
+        display: block;
+    }
+
+    .mobile-card-table[data-mobile-cards-ready].mobile-card-empty thead {
+        display: none;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] thead th.mobile-card-select-all {
+        position: static;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: auto;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 13px;
+    }
+
+    .mobile-card-select-all::after {
+        content: "Select all";
+    }
+
+    .mobile-card-table[data-mobile-cards-ready] tbody {
+        display: grid;
+        gap: 10px;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] tbody tr:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+        padding: 12px;
+        min-width: 0;
+        border: 1px solid #e4e7ec;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] tbody :is(td, th) {
+        display: block;
+        width: auto !important; /* Reset desktop column widths on grid items. */
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: 13px;
+        line-height: 1.4;
+        text-align: start;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-card-table[data-mobile-cards-ready] :is(.mobile-card-wide, td[colspan]) {
+        grid-column: 1 / -1;
+    }
+
+    .mobile-card-table[data-mobile-cards-ready] td[data-mobile-label]::before {
+        content: attr(data-mobile-label);
+        display: block;
+        margin-bottom: 2px;
+        color: #475467;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] td.mobile-card-selection {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] td.mobile-card-selection:not(:has(input)) {
+        display: none;
+    }
+
+    html:root :is(.content-shell, .report) table.mobile-card-table[data-mobile-cards-ready] td[colspan] {
+        padding: 4px 0;
+        text-align: center;
+    }
+
+    .mobile-card-table[data-mobile-cards-ready] :is(.file-actions, .faculty-cell, .program-actions, .course-actions) {
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+}

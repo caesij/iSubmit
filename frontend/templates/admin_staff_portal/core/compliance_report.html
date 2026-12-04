@@ -7,6 +7,8 @@
     <title>Faculty Compliance Report - iSubmit</title>
     <link rel="stylesheet" href="{% static 'css/admin_staff_portal/compliance-report.css' %}">
     <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/mobile-table-cards.css' %}">
+    <script src="{% static 'js/shared/mobile-table-cards.js' %}" defer></script>
 </head>
 <body>
 <main class="report">
@@ -35,7 +37,7 @@
     <section class="report-section">
         <h2>Faculty Compliance Status</h2>
         <div class="report-table-scroll" role="region" aria-label="Scrollable compliance data" tabindex="0">
-        <table>
+        <table class="mobile-card-table">
             <thead>
                 <tr>
                     <th>Status</th>
@@ -71,7 +73,7 @@
     <section class="report-section">
         <h2>Assigned Requirement Progress</h2>
         <div class="report-table-scroll" role="region" aria-label="Scrollable compliance data" tabindex="0">
-        <table>
+        <table class="mobile-card-table">
             <tbody>
                 <tr><th>Active Required Requirements</th><td>{{ active_required_requirement_count }}</td></tr>
                 <tr><th>Total Required Upload Slots</th><td>{{ total_required_slots }}</td></tr>
@@ -85,7 +87,7 @@
     <section class="report-section">
         <h2>Compliance by Program</h2>
         <div class="report-table-scroll" role="region" aria-label="Scrollable compliance data" tabindex="0">
-        <table>
+        <table class="mobile-card-table">
             <thead>
                 <tr>
                     <th>Program</th>
@@ -117,7 +119,7 @@
     <section class="report-section">
         <h2>Faculty-Level Compliance Details</h2>
         <div class="report-table-scroll" role="region" aria-label="Scrollable compliance data" tabindex="0">
-        <table>
+        <table class="mobile-card-table">
             <thead>
                 <tr>
                     <th>Employee ID</th>

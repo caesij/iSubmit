@@ -106,13 +106,10 @@ Upload and manage academic documents
 
     <div class="table-card">
 
-        <table class="data-table">
+        <table class="data-table mobile-card-table">
 
             <thead>
                 <tr>
-                    <th>
-                        <input type="checkbox" aria-label="Select all submitted files">
-                    </th>
                     <th>File</th>
                     <th>For</th>
                     <th>Deadline</th>
@@ -129,10 +126,6 @@ Upload and manage academic documents
                 {% for doc in submitted_documents %}
 
                     <tr>
-
-                        <td>
-                            <input type="checkbox" aria-label="Select {{ doc.requirement.requirement_title }}">
-                        </td>
 
                         <td>
 
@@ -214,24 +207,13 @@ Upload and manage academic documents
 
                             {% if doc.document_file %}
 
-                                <details class="action-menu">
-                                    <summary aria-label="Actions for {{ doc.requirement.requirement_title }}">&#8942;</summary>
-                                    <div class="action-menu-panel">
-                                        <a href="{% url 'faculty_portal:view_my_submitted_document' doc.id %}">
-                                            View File
-                                        </a>
-                                    </div>
-                                </details>
+                                <a href="{% url 'faculty_portal:view_my_submitted_document' doc.id %}" class="document-view-button">
+                                    View
+                                </a>
 
                             {% else %}
 
-                                <button
-                                    type="button"
-                                    class="row-menu-btn"
-                                    disabled
-                                >
-                                    &#8942;
-                                </button>
+                                <span aria-label="No file available">&mdash;</span>
 
                             {% endif %}
 
@@ -244,7 +226,7 @@ Upload and manage academic documents
                     <tr>
 
                         <td
-                            colspan="7"
+                            colspan="6"
                             class="text-center py-4"
                         >
                             No submitted documents to show.

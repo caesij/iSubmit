@@ -35,33 +35,33 @@
             <div class="security-field password-requirements-field" data-password-check-url="{% url 'accounts:password_requirements_check' %}">
                 <label for="{{ form.new_password1.id_for_label }}">New Password</label>
                 <div class="password-input">{{ form.new_password1 }}<button type="button" class="password-toggle is-hidden" aria-label="Show new password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button></div>
-                <div class="password-requirements" id="password-requirements" data-password-requirements aria-label="Password requirements" aria-hidden="true">
-                    {% if form.new_password1.errors %}
-                        <div class="password-requirements-server-errors" data-password-server-errors role="status">
-                            {% for error in form.new_password1.errors %}<p>{{ error }}</p>{% endfor %}
-                        </div>
-                    {% endif %}
-                    <div class="password-requirements-heading">
-                        <div>
-                            <p class="password-requirements-title">Password requirements</p>
-                        </div>
-                    </div>
-                    <ul>
-                        {% for requirement in form.password_requirement_rules %}
-                            <li class="password-rule is-pending" data-password-rule="{{ requirement.key }}">
-                                <span class="password-rule-icon" aria-hidden="true">•</span>
-                                <span>{{ requirement.label }}</span>
-                            </li>
-                        {% endfor %}
-                    </ul>
-                    <p class="password-requirements-status" data-password-requirements-status aria-live="polite">Start typing to check each requirement.</p>
-                </div>
             </div>
             <div class="security-field{% if form.new_password2.errors %} has-errors{% endif %}">
                 <label for="{{ form.new_password2.id_for_label }}">Confirm New Password</label>
                 <div class="password-input">{{ form.new_password2 }}<button type="button" class="password-toggle is-hidden" aria-label="Show confirmed password" aria-pressed="false"><img src="{% static 'images/eye.svg' %}" alt=""></button></div>
                 {% for error in form.new_password2.errors %}<p class="security-field-error" role="alert">{{ error }}</p>{% endfor %}
             </div>
+        </div>
+        <div class="password-requirements" id="password-requirements" data-password-requirements aria-label="Password requirements">
+            {% if form.new_password1.errors %}
+                <div class="password-requirements-server-errors" data-password-server-errors role="status">
+                    {% for error in form.new_password1.errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+            {% endif %}
+            <div class="password-requirements-heading">
+                <div>
+                    <p class="password-requirements-title">Password requirements</p>
+                </div>
+            </div>
+            <ul>
+                {% for requirement in form.password_requirement_rules %}
+                    <li class="password-rule is-pending" data-password-rule="{{ requirement.key }}">
+                        <span class="password-rule-icon" aria-hidden="true">•</span>
+                        <span>{{ requirement.label }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <p class="password-requirements-status" data-password-requirements-status aria-live="polite">Start typing to check each requirement.</p>
         </div>
         <div class="security-actions"><button type="submit">Update Password</button></div>
     </form>
@@ -90,7 +90,6 @@
         </table>
         </div>
         <div class="activity-selection">
-            <span>Log out selected sessions</span>
             <div class="activity-actions">
                 <button type="submit" form="session-selection-form" id="logout-selected" disabled>Log out selected sessions</button>
                 {% if login_activity|length > 1 %}

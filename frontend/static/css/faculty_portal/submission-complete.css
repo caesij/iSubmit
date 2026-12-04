@@ -59,20 +59,17 @@
             white-space: nowrap;
         }
         :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:first-child {
-            width: 42px;
+            width: 27%;
+            text-align: left;
+            padding-inline-start: 42px;
         }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(2) { width: 27%; }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(3) { width: 18%; }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(4) { width: 15%; }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(5) { width: 18%; }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(6) { width: 13%; }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(7) { width: 9%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(2) { width: 18%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(3) { width: 15%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(4) { width: 18%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(5) { width: 13%; }
+        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table th:nth-child(6) { width: 9%; }
         :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table td {
             height: 56px;
-        }
-        :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table input[type="checkbox"] {
-            width: 14px;
-            height: 14px;
         }
         :where([data-css~="submission-complete-page"]) .submission-complete-page .data-table .pill-complete {
             min-width: 80px;
