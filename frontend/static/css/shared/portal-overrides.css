@@ -2003,7 +2003,7 @@ html[data-portal] .content-shell .notifications-page .notification-pagination .p
     background: transparent;
     box-shadow: none;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link) {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
@@ -2023,12 +2023,12 @@ html[data-portal] .content-shell .notifications-page .notification-pagination .p
     text-decoration: none;
     color: #596273;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a:is(.active, .is-active, [aria-current="page"]) {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link):is(.active, .is-active, [aria-current="page"]) {
     color: var(--ui-brand, #a60700);
     border-bottom-color: var(--ui-brand, #a60700);
     background: transparent;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a::after {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link)::after {
     content: none;
 }
 [data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a:hover {
