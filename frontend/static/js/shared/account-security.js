@@ -30,55 +30,19 @@
         if (!field) return;
 
         const input = field.querySelector('input');
-        const panel = field.querySelector('[data-password-requirements]') || field.querySelector('.password-requirements');
-        const status = field.querySelector('[data-password-requirements-status]');
         const form = field.closest('form');
+        const panel = form?.querySelector('[data-password-requirements]');
+        const status = panel?.querySelector('[data-password-requirements-status]');
         const csrfToken = form && form.querySelector('input[name="csrfmiddlewaretoken"]');
         if (!input || !panel || !status || !csrfToken) return;
 
         let debounceTimer = null;
         let activeRequest = null;
         let requestVersion = 0;
-        let panelHeightFrame = null;
 
         const rules = Array.from(panel.querySelectorAll('[data-password-rule]'));
 
-        // Keep the requirements panel anchored below the field at all times.
-        // Only its available height changes for small screens/soft keyboards; it never flips above.
-        const updatePanelAvailableHeight = function () {
-            if (!panel.classList.contains('is-open')) return;
-
-            const fieldRect = field.getBoundingClientRect();
-            const visualViewport = window.visualViewport;
-            const visibleTop = visualViewport ? visualViewport.offsetTop : 0;
-            const visibleBottom = visibleTop + (visualViewport ? visualViewport.height : window.innerHeight);
-            const availableBelow = Math.max(96, Math.floor(visibleBottom - fieldRect.bottom - 22));
-            panel.style.setProperty('--password-requirements-available-height', availableBelow + 'px');
-        };
-        const schedulePanelHeightUpdate = function () {
-            if (panelHeightFrame !== null) window.cancelAnimationFrame(panelHeightFrame);
-            panelHeightFrame = window.requestAnimationFrame(function () {
-                panelHeightFrame = null;
-                updatePanelAvailableHeight();
-            });
-        };
-        const setPanelOpen = function (open) {
-            field.classList.toggle('requirements-active', open);
-            panel.classList.toggle('is-open', open);
-            panel.setAttribute('aria-hidden', String(!open));
-            if (open) {
-                schedulePanelHeightUpdate();
-            }
-        };
-
-        // Resize/scroll events may reduce the visible space below the input, especially
-        // when the mobile keyboard opens. Restrict the panel height without changing sides.
-        window.addEventListener('resize', schedulePanelHeightUpdate, { passive: true });
-        window.addEventListener('scroll', schedulePanelHeightUpdate, { passive: true, capture: true });
-        if (window.visualViewport) {
-            window.visualViewport.addEventListener('resize', schedulePanelHeightUpdate, { passive: true });
-            window.visualViewport.addEventListener('scroll', schedulePanelHeightUpdate, { passive: true });
-        }
+        input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), panel.id].filter(Boolean).join(' '));
 
         const resetRuleStates = function () {
             rules.forEach(function (rule) {
@@ -163,20 +127,11 @@
             }, 220);
         };
 
-        input.addEventListener('focus', function () {
-            setPanelOpen(true);
-            validatePassword();
-        });
+        input.addEventListener('focus', validatePassword);
         input.addEventListener('input', function () {
-            setPanelOpen(true);
             const serverErrors = panel.querySelector('[data-password-server-errors]');
             if (serverErrors) serverErrors.remove();
             validatePassword();
-        });
-        input.addEventListener('blur', function () {
-            window.setTimeout(function () {
-                if (!field.contains(document.activeElement)) setPanelOpen(false);
-            }, 0);
         });
 
     }

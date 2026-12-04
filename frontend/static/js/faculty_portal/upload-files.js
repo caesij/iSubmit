@@ -85,6 +85,7 @@
                     return checkbox.checked;
                 }).length;
 
+                selectAll.disabled = checkboxes.length === 0;
                 selectAll.checked = checkboxes.length > 0 && selectedCount === checkboxes.length;
                 selectAll.indeterminate = selectedCount > 0 && selectedCount < checkboxes.length;
             }
@@ -180,12 +181,6 @@
                 return;
             }
 
-            const selectedValues = new Set(
-                getCheckboxes()
-                    .filter(function (checkbox) { return checkbox.checked; })
-                    .map(function (checkbox) { return checkbox.value; })
-            );
-
             if (refreshController) refreshController.abort();
             refreshController = new AbortController();
 
@@ -202,6 +197,12 @@
                 if (!response.ok) throw new Error("We couldn't refresh your submission list.");
 
                 const html = await response.text();
+                // Read selections after the request so clicks during refresh are preserved.
+                const selectedValues = new Set(
+                    getCheckboxes()
+                        .filter(function (checkbox) { return checkbox.checked; })
+                        .map(function (checkbox) { return checkbox.value; })
+                );
                 const refreshedBody = document.createElement("tbody");
                 refreshedBody.innerHTML = html;
                 const refreshedRows = new Map(
@@ -219,10 +220,12 @@
                         return input.files && input.files.length > 0;
                     });
                     const hasFocusedControl = row.contains(document.activeElement);
+                    const hasUploadError = row.querySelector(".upload-size-error");
                     if (
                         refreshedRow &&
                         !hasActiveFile &&
                         !hasFocusedControl &&
+                        !hasUploadError &&
                         row !== activeUploadRow &&
                         !row.querySelector("details[open]")
                     ) {

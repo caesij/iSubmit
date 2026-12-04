@@ -2402,11 +2402,6 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-se
     border: 0;
     background: transparent;
 }
-html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search:focus-within {
-    outline: 2px solid var(--ui-brand, #a60700);
-    outline-offset: 2px;
-}
-
 /* Override the shared form-control border inside this composite search field. */
 html[data-portal="admin-staff"] #faculty-submission-search {
     appearance: none;
@@ -2418,21 +2413,21 @@ html[data-portal="admin-staff"] #faculty-submission-search {
     padding: 9px 12px;
     box-shadow: none;
 }
-html[data-portal="admin-staff"] #faculty-submission-search:focus-visible {
-    outline: none;
-    box-shadow: none;
-}
 
 
 
 /* Faculty Submission Bin header styling. */
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th,
+html[data-css~="submission-complete-page"] .content-shell .submission-complete-page .data-table thead th {
+    border-bottom: 1px solid #e5cccc;
+    background: #f3dada;
+    color: #111;
+}
+
 html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th {
     height: 60px;
     box-sizing: border-box;
     padding: 18px 12px;
-    border-bottom: 1px solid #e5cccc;
-    background: #f3dada;
-    color: #111;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.4;
@@ -2459,6 +2454,35 @@ html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:fi
 }
 html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:last-child {
     border-top-right-radius: 7px;
+}
+
+/* In-flow password checklist shared by both portals. */
+html[data-css~="account-security-page"] .password-requirements {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border: 1px solid #e4e7ec;
+    border-radius: 8px;
+    background: #fafbfc;
+}
+html[data-css~="account-security-page"] .password-requirements ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 12px;
+}
+html[data-css~="account-security-page"] .password-requirements .password-rule {
+    padding: 4px 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    animation: none;
+}
+@media (max-width: 600px) {
+    html[data-css~="account-security-page"] .password-requirements ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+html[data-css~="account-security-page"] .activity-selection .activity-actions {
+    width: 100%;
+    justify-content: space-between;
 }
 
 /* Mobile login activity cards for both portals. */
@@ -2505,12 +2529,6 @@ html[data-css~="upload-files-page"] .upload-table-scroll .data-table thead th:la
     }
     html[data-portal][data-css~="account-security-page"] .activity-selection {
         margin-inline: 0;
-    }
-    html[data-portal][data-css~="account-security-page"] .activity-selection > span {
-        display: none;
-    }
-    html[data-portal][data-css~="account-security-page"] .activity-actions #logout-selected {
-        display: inline-flex;
     }
     html[data-portal][data-css~="account-security-page"] .activity-actions {
         gap: 8px;
@@ -2840,10 +2858,6 @@ html[data-portal="faculty"] .content-shell .my-submissions-container table.admin
 html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table tbody tr:is(:hover, :focus-within) {
     background: #fff;
     box-shadow: none;
-}
-html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table :is(th, td):first-child {
-    width: 40px;
-    padding: 14px 10px;
 }
 html[data-portal="faculty"] .content-shell .my-submissions-container table.admin-data-table .file-name {
     font-size: 15px;

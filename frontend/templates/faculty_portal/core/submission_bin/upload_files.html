@@ -3,7 +3,7 @@
 
 {% block css_modules %}submissions upload-files-page{% endblock %}
 
-{% load static %}
+{% load static l10n %}
 
 {% block title %}Submission Bin - iSubmit{% endblock %}
 
@@ -79,8 +79,10 @@
     <h2 class="section-title">Step 1. Upload Files</h2>
 
     <p class="section-desc">
-        Upload your documents. You can upload one or more files.
+        Upload a file first, then select its checkbox to include it in your submission.
     </p>
+
+    <p class="upload-size-limit"><strong>File size limit:</strong> 10 MB per file.</p>
 
     <form
         id="selection-form"
@@ -99,11 +101,12 @@
 
         <div
             class="upload-table-scroll"
+            data-max-upload-bytes="{{ max_upload_size|unlocalize }}"
             role="region"
             aria-label="Upload requirements"
             tabindex="0"
         >
-            <table class="data-table">
+            <table class="data-table mobile-card-table">
 
             <thead>
                 <tr>

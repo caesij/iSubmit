@@ -344,12 +344,6 @@ html:where([data-portal="admin-staff"]),
     color: #8a8f98;
 }
 
-:where([data-portal="admin-staff"]) .global-search > input[data-global-search-input]:focus {
-    outline: none;
-    border-color: var(--portal-red-700);
-    box-shadow: 0 0 0 3px rgba(175, 23, 23, 0.12), 0 3px 8px rgba(28, 28, 28, 0.08);
-}
-
 /* Search icon */
 :where([data-portal="admin-staff"]) .global-search > .icon {
     position: absolute;
