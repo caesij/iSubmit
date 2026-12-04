@@ -25,7 +25,7 @@
         <p>Manage your password, authentication, and account security settings.</p>
     </div>
 
-    <form method="POST" class="security-card security-section" novalidate>
+    <form id="change-password" method="POST" class="security-card security-section" novalidate>
         {% csrf_token %}
         <div class="security-section-heading">
             <span class="security-icon"><img src="{% static 'images/Change Password.svg' %}" alt=""></span>
@@ -71,7 +71,7 @@
         <div class="security-actions"><button type="submit">Update Password</button></div>
     </form>
 
-    <div class="security-card security-section">
+    <div id="login-activity" class="security-card security-section">
         <div class="activity-heading">
             <div class="security-section-heading">
                 <span class="security-icon login-icon"><img src="{% static 'images/Login Activity.svg' %}" alt=""></span>

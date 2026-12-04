@@ -422,3 +422,14 @@ html[data-portal="admin-staff"] .content-shell .activity-table-scroll table.acti
     }
 }
 
+/* Global-search deep links: keep the target section clear of the sticky portal header. */
+:where([data-css~="account-security-page"]) #change-password,
+:where([data-css~="account-security-page"]) #login-activity {
+    scroll-margin-top: 118px;
+}
+@media (max-width: 820px) {
+    :where([data-css~="account-security-page"]) #change-password,
+    :where([data-css~="account-security-page"]) #login-activity {
+        scroll-margin-top: 172px;
+    }
+}
