@@ -7,7 +7,7 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     {% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' shared-header-styles ' only %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-10">
+    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-11">
     <link rel="stylesheet" href="{% static 'css/shared/static-states.css' %}">
     <link id="runtime-values" rel="stylesheet" href="{% static 'css/shared/runtime-values.css' %}">
     <script src="{% static 'js/shared/runtime-values.js' %}"></script>
@@ -131,12 +131,15 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:logout' %}">
-                            <span class="icon">
-                                <img src="{% static 'images/logout.svg' %}" alt="Logout icon">
-                            </span>
-                            <span>Logout</span>
-                        </a>
+                        <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link logout-button">
+                                <span class="icon">
+                                    <img src="{% static 'images/logout.svg' %}" alt="">
+                                </span>
+                                <span>Logout</span>
+                            </button>
+                        </form>
                     </li>
                 </ul>
             </nav>

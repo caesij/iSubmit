@@ -131,46 +131,71 @@ def bulk_permanently_delete_document_view(request):
         messages.warning(request, 'Select at least one document to delete.')
         return _document_redirect(True)
 
+    storage = DocumentSubmission._meta.get_field('document_file').storage
+
     with transaction.atomic():
-        documents = list(DocumentSubmission.objects.select_for_update().filter(
-            id__in=document_ids,
-            status=DocumentSubmission.SubmissionStatus.APPROVED,
-            is_archived=True,
-        ))
-        
-        faculty_ids = [document.faculty_id for document in documents]
-        storage = DocumentSubmission._meta.get_field('document_file').storage
-        file_names = [document.document_file.name for document in documents]
-
-        try:
-            for file_name in filter(None, file_names):
-                storage.delete(file_name)
-        except Exception:
-            logger.exception('Could not delete selected archived document files.')
-            messages.error(
-                request,
-                'One or more cloud files could not be deleted. No records were removed.',
+        documents = list(
+            DocumentSubmission.objects.select_for_update()
+            .filter(
+                id__in=document_ids,
+                status=DocumentSubmission.SubmissionStatus.APPROVED,
+                is_archived=True,
             )
-            return _document_redirect(True)
+            .values_list('id', 'faculty_id', 'document_file')
+        )
 
-        if documents:
+        selected_ids = [document_id for document_id, _faculty_id, _file_name in documents]
+        faculty_ids = {faculty_id for _document_id, faculty_id, _file_name in documents}
+        file_names = {
+            file_name
+            for _document_id, _faculty_id, file_name in documents
+            if file_name
+        }
+        deleted_count = len(documents)
+
+        if deleted_count:
             record_audit_event(
                 action=AuditEvent.Action.DOCUMENT_DELETE,
-                description=f'Permanently deleted {len(documents)} archived document(s).',
+                description=f'Permanently deleted {deleted_count} archived document(s).',
                 request=request,
                 target_type='submissions.DocumentSubmission',
-                target_label=f'{len(documents)} document(s)',
-                metadata={'count': len(documents)},
+                target_label=f'{deleted_count} document(s)',
+                metadata={'count': deleted_count},
             )
-        DocumentSubmission.objects.filter(id__in=[document.id for document in documents]).delete()
+            DocumentSubmission.objects.filter(pk__in=selected_ids).delete()
 
-        for faculty in User.objects.filter(pk__in=set(faculty_ids)):
+    failed_file_count = 0
+    for file_name in file_names:
+        try:
+            storage.delete(file_name)
+        except Exception:
+            failed_file_count += 1
+            logger.exception(
+                'Could not delete cloud file %s after its document record was removed.',
+                file_name,
+            )
+
+    try:
+        for faculty in User.objects.filter(pk__in=faculty_ids).only('pk').iterator():
             refresh_faculty_submission_bin(faculty)
+    except Exception:
+        logger.exception('Could not refresh faculty submission bins after document deletion.')
 
-    refresh_document_surfaces(faculty_ids)
+    try:
+        refresh_document_surfaces(faculty_ids)
+    except Exception:
+        logger.exception('Could not refresh document surfaces after permanent deletion.')
 
-    messages.success(request, f'{len(documents)} document(s) permanently deleted.')
-    
+    if failed_file_count:
+        messages.warning(
+            request,
+            f'{deleted_count} document(s) were permanently deleted, but '
+            f'{failed_file_count} cloud file(s) could not be removed. '
+            'Please contact the system administrator for cleanup.',
+        )
+    else:
+        messages.success(request, f'{deleted_count} document(s) permanently deleted.')
+
     return _document_redirect(True)
 
 
