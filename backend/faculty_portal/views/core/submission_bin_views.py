@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
-from submissions.forms import MAX_UPLOAD_SIZE
+from submissions.forms import MAX_UPLOAD_SIZE, MAX_UPLOAD_SIZE_ERROR_MESSAGE
 from submissions.querysets import active_document_queryset
 
 from faculty_portal.helpers.submission_bin import (
@@ -53,7 +53,11 @@ def submission_bins_view(request):
             raise PermissionDenied('You do not have permission to submit documents.')
         return process_submission(request)
 
-    context = {'rows': load_upload_rows(request.user), 'max_upload_size': MAX_UPLOAD_SIZE}
+    context = {
+        'rows': load_upload_rows(request.user),
+        'max_upload_size': MAX_UPLOAD_SIZE,
+        'max_upload_size_error_message': MAX_UPLOAD_SIZE_ERROR_MESSAGE,
+    }
 
     return render(request, f'{TEMPLATE_DIR}/upload_files.html', context)
 
@@ -76,7 +80,6 @@ def attach_document(request, slot_id):
         request,
         draft,
         success_message='File attached successfully.',
-        error_message='We could not attach that file. Please check the file type and size, then try again.'
     )
 
 
@@ -93,7 +96,6 @@ def replace_document(request, document_id):
         request,
         draft,
         success_message='File replaced successfully.',
-        error_message='We could not replace that file. Please check the file type and size, then try again.',
     )
 
 
@@ -181,7 +183,6 @@ def resubmit_document(request, submission_id):
         request,
         draft,
         success_message='Replacement file uploaded. Select it and submit it when ready.',
-        error_message='We could not replace that file. Please check the file type and size, then try again.'
     )
 
 

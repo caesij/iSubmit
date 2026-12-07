@@ -215,12 +215,15 @@
                     {% endif %}
                     <!-- Logout -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'accounts:logout' %}">
-                            <span class="icon">
-                                <img src="{% static 'images/logout.svg' %}" alt="Logout icon">
-                            </span>
-                            <span>Logout</span>
-                        </a>
+                        <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="nav-link logout-button">
+                                <span class="icon">
+                                    <img src="{% static 'images/logout.svg' %}" alt="">
+                                </span>
+                                <span>Logout</span>
+                            </button>
+                        </form>
                     </li>
 
                 </ul>

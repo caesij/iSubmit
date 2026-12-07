@@ -798,10 +798,14 @@ def process_submission(request):
 # Saving an uploaded draft
 # ---------------------------------------------------------------------------
 
-def save_draft_form(request, draft, success_message, error_message):
+def save_draft_form(request, draft, success_message):
     form = DraftUploadForm(request.POST, request.FILES, instance=draft)
     if not form.is_valid():
-        messages.error(request, error_message)
+        file_errors = form.errors.get('draft_file')
+        messages.error(
+            request,
+            file_errors[0] if file_errors else 'Please select a valid document file.',
+        )
         return redirect(UPLOAD_PAGE)
 
     uploaded_file = request.FILES.get('draft_file')

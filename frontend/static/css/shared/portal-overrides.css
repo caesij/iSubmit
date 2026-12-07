@@ -54,6 +54,26 @@
     color: var(--ui-muted);
 }
 
+/* Sidebar logout remains link-like while submitting securely with POST. */
+:where([data-portal]) .logout-form {
+    margin: 0;
+}
+
+:where([data-portal]) .logout-button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+:where([data-portal]) .logout-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
 /* Shared form controls. */
 :where([data-portal]) .content-shell :is(
     input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),

@@ -220,12 +220,10 @@
                         return input.files && input.files.length > 0;
                     });
                     const hasFocusedControl = row.contains(document.activeElement);
-                    const hasUploadError = row.querySelector(".upload-size-error");
                     if (
                         refreshedRow &&
                         !hasActiveFile &&
                         !hasFocusedControl &&
-                        !hasUploadError &&
                         row !== activeUploadRow &&
                         !row.querySelector("details[open]")
                     ) {

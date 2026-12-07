@@ -119,9 +119,9 @@ DATABASES = {'default': DATABASE_CONFIG,}
 
 
 # File storage
-# Production defaults to R2 for backwards compatibility. Local development can
-# select Supabase Storage through STORAGE_PROVIDER=supabase in its .env file.
-STORAGE_PROVIDER = os.getenv('STORAGE_PROVIDER', 'r2').strip().lower()
+STORAGE_PROVIDER = os.getenv('STORAGE_PROVIDER', '').strip().lower()
+if not STORAGE_PROVIDER:
+    raise ImproperlyConfigured('STORAGE_PROVIDER must be explicitly set to either "r2" or "supabase".')
 
 
 def require_storage_env(name):
@@ -192,10 +192,12 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# Static and local development media files
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR.parent / 'frontend' / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Auth

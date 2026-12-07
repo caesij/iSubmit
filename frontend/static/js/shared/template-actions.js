@@ -4,15 +4,11 @@ document.addEventListener('change', event => {
     const input = event.target;
     if (!input.matches('[data-auto-upload]')) return;
 
-    const limit = Number(input.closest('[data-max-upload-bytes]')?.dataset.maxUploadBytes);
-    input.form.querySelector('.upload-size-error')?.remove();
+    const uploadArea = input.closest('[data-max-upload-bytes]');
+    const limit = Number(uploadArea?.dataset.maxUploadBytes);
     if (limit > 0 && Array.from(input.files).some(file => file.size > limit)) {
         input.value = '';
-        const error = document.createElement('p');
-        error.className = 'upload-size-error';
-        error.setAttribute('role', 'alert');
-        error.textContent = 'This file exceeds the 10 MB limit. Choose a smaller file.';
-        input.form.append(error);
+        window.showPortalMessage(uploadArea.dataset.uploadSizeErrorMessage, 'error');
         event.stopImmediatePropagation();
         return;
     }

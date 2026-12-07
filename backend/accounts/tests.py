@@ -1,3 +1,4 @@
+import hashlib
 from datetime import timedelta
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -219,3 +220,32 @@ class TrustedDeviceRecognitionTests(TestCase):
         next_request = self._request(first_login['device_token'])
         next_login = assess_login_security(next_request, self.user)
         self.assertTrue(next_login['should_alert'])
+
+    def test_logout_requires_post_and_preserves_trusted_browser(self):
+        device_token = 'trusted-browser-token-' + ('x' * 40)
+        self.client.force_login(self.user)
+        session_key = self.client.session.session_key
+        record = SecurityLoginRecord.objects.create(
+            user=self.user,
+            device_token_hash=hashlib.sha256(device_token.encode()).hexdigest(),
+            session_key=session_key,
+            user_agent='Trusted device test browser',
+            expires_at=timezone.now() + timedelta(days=30),
+        )
+        self.client.cookies[DEVICE_COOKIE_NAME] = device_token
+
+        get_response = self.client.get(reverse('accounts:logout'))
+        self.assertEqual(get_response.status_code, 405)
+        record.refresh_from_db()
+        self.assertEqual(record.session_key, session_key)
+
+        post_response = self.client.post(reverse('accounts:logout'))
+        self.assertEqual(post_response.status_code, 302)
+        self.assertEqual(self.client.cookies[DEVICE_COOKIE_NAME].value, device_token)
+
+        record.refresh_from_db()
+        self.assertIsNone(record.session_key)
+        self.assertGreater(record.expires_at, timezone.now())
+
+        next_login = assess_login_security(self._request(device_token), self.user)
+        self.assertFalse(next_login['should_alert'])
