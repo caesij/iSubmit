@@ -1,4 +1,3 @@
-"""Private file previews, called only after the viewer checks document access."""
 import hashlib
 import logging
 import os

@@ -16,7 +16,6 @@ def _delete_replaced_picture(storage, file_name):
 
 
 def save_profile_form(form):
-    """Save a valid profile form and clean up an obsolete picture after commit."""
     if not form.is_valid():
         raise ValueError("Cannot save an invalid profile form.")
 

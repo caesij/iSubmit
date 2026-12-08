@@ -3,7 +3,6 @@ from django.db.models import Q
 
 
 def normalize_existing_course_classifications(apps, schema_editor):
-    """Keep OJT as the winner for legacy rows that have both flags enabled."""
     Course = apps.get_model('submissions', 'Course')
     Course.objects.filter(is_ojt=True, has_lab=True).update(has_lab=False)
 
