@@ -78,7 +78,6 @@ def get_allowed_notification_types(user):
 
 
 def ensure_default_user_security_notification_preferences():
-    """Create the default unfamiliar-login preference for all existing users."""
     existing_user_ids = NotificationPreference.objects.filter(
         notification_type=NotificationType.NEW_LOGIN,
     ).values('user_id')
@@ -100,7 +99,6 @@ def ensure_default_user_security_notification_preferences():
 
 
 def ensure_default_user_security_notification_preferences():
-    """Create the default unfamiliar-login preference for all existing users."""
     existing_user_ids = NotificationPreference.objects.filter(
         notification_type=NotificationType.NEW_LOGIN,
     ).values('user_id')
