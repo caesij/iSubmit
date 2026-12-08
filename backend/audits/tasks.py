@@ -11,7 +11,6 @@ from audits.models import AuditEvent
 
 @shared_task(name='audits.purge_expired_security_ip_data')
 def purge_expired_security_ip_data():
-    """Anonymize old audit IP data and remove expired Axes records."""
     retention_days = max(1, int(settings.SECURITY_IP_RETENTION_DAYS))
     cutoff = timezone.now() - timedelta(days=retention_days)
 
@@ -20,8 +19,7 @@ def purge_expired_security_ip_data():
             created_at__lt=cutoff,
             ip_address__isnull=False,
         ).update(ip_address=None)
-
-        # Remove IPs copied into older access-attempt reset audit entries by prior code.
+        
         old_reset_events = AuditEvent.objects.filter(
             action=AuditEvent.Action.ACCESS_ATTEMPT_RESET,
             created_at__lt=cutoff,
