@@ -2,7 +2,6 @@ import ipaddress
 
 
 def mask_ip_address(value):
-    """Return a subnet-level representation suitable for the general Audit Trail."""
     if not value:
         return ''
 
