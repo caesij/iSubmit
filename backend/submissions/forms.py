@@ -1,26 +1,115 @@
 import os
+import zipfile
+import zlib
+from collections import Counter
+from xml.etree import ElementTree
+
 from django import forms
+from django.core.exceptions import ValidationError
 from django.forms import BaseFormSet, formset_factory
 from django.utils import timezone
-from django.core.exceptions import ValidationError
-from django.contrib.auth import get_user_model
-from collections import Counter
 
-from submissions.models import SubmissionPeriod, DraftUpload, DocumentReview
-
-User = get_user_model()
+from submissions.models import (
+    DraftUpload,
+    DocumentReview,
+    Requirement,
+    SubmissionPeriod,
+)
 
 ALLOWED_EXTENSIONS = {'.pdf', '.docx', '.xlsx'}
 MAX_UPLOAD_SIZE = 10 * 1024 * 1024
+MAX_UPLOAD_SIZE_ERROR_MESSAGE = 'The file must not exceed 10 MB.'
+MAX_PACKAGE_METADATA_SIZE = 1024 * 1024
+MAX_OFFICE_XML_SIZE = 64 * 1024 * 1024
 
-from collections import Counter
+OFFICE_DOCUMENT_PARTS = {
+    '.docx': (
+        'word/document.xml',
+        '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}document',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml',
+    ),
+    '.xlsx': (
+        'xl/workbook.xml',
+        '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}workbook',
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml',
+    ),
+}
 
-from django import forms
-from django.core.exceptions import ValidationError
-from django.forms import BaseFormSet, formset_factory
-from django.utils import timezone
 
-from submissions.models import Requirement, SubmissionPeriod
+def _validate_pdf_content(uploaded_file):
+    import fitz
+
+    try:
+        with fitz.open(stream=uploaded_file.read(), filetype='pdf') as document:
+            if document.needs_pass or not document.page_count:
+                raise ValidationError('The PDF is password-protected or contains no readable pages.')
+            document.load_page(0)
+    except ValidationError:
+        raise
+    except Exception as exc:
+        raise ValidationError('The uploaded PDF is invalid or corrupted.') from exc
+
+
+def _validate_office_content(uploaded_file, extension):
+    document_part, expected_root, expected_content_type = OFFICE_DOCUMENT_PARTS[extension]
+
+    try:
+        with zipfile.ZipFile(uploaded_file) as package:
+            content_types_info = package.getinfo('[Content_Types].xml')
+            if content_types_info.file_size > MAX_PACKAGE_METADATA_SIZE:
+                raise ValidationError('The uploaded document has invalid package metadata.')
+
+            content_types = ElementTree.fromstring(package.read('[Content_Types].xml'))
+            has_expected_type = any(
+                item.attrib.get('PartName') == f'/{document_part}'
+                and item.attrib.get('ContentType') == expected_content_type
+                for item in content_types
+            )
+            if not has_expected_type:
+                raise ValidationError('The file contents do not match the selected DOCX or XLSX format.')
+
+            document_info = package.getinfo(document_part)
+            if document_info.file_size > MAX_OFFICE_XML_SIZE:
+                raise ValidationError('The uploaded document contains an oversized document component.')
+
+            document_root = ElementTree.fromstring(package.read(document_part))
+            if document_root.tag != expected_root:
+                raise ValidationError('The uploaded document has an invalid document structure.')
+    except ValidationError:
+        raise
+    except (
+        zipfile.BadZipFile,
+        zipfile.LargeZipFile,
+        KeyError,
+        OSError,
+        EOFError,
+        RuntimeError,
+        NotImplementedError,
+        ElementTree.ParseError,
+        ValueError,
+        zlib.error,
+    ) as exc:
+        raise ValidationError('The uploaded document is invalid or corrupted.') from exc
+
+
+def validate_submission_file(uploaded_file):
+    extension = os.path.splitext(uploaded_file.name)[1].lower()
+    if extension not in ALLOWED_EXTENSIONS:
+        raise ValidationError('This file type is not supported. Please upload a PDF, DOCX, or XLSX file.')
+    if uploaded_file.size > MAX_UPLOAD_SIZE:
+        raise ValidationError(MAX_UPLOAD_SIZE_ERROR_MESSAGE)
+
+    try:
+        uploaded_file.seek(0)
+        if extension == '.pdf':
+            _validate_pdf_content(uploaded_file)
+        else:
+            _validate_office_content(uploaded_file, extension)
+    finally:
+        uploaded_file.seek(0)
+
+    return uploaded_file
+
 
 LOCKED_FIELDS = ('unit', 'applies_to', 'text_extraction_enabled', 'validation_enabled', 'validation_instructions')
 
@@ -162,32 +251,13 @@ class DraftUploadForm(forms.ModelForm):
         fields = ['draft_file']
 
     def clean_draft_file(self):
-        file = self.cleaned_data['draft_file']
-        ext = os.path.splitext(file.name)[1].lower()
-        if ext not in ALLOWED_EXTENSIONS:
-            raise ValidationError(
-                'This file type is not supported. Please upload a PDF, DOCX, or XLSX file.'
-            )
-        if file.size > MAX_UPLOAD_SIZE:
-            raise ValidationError('Please choose a file smaller than 10 MB.')
-        return file
+        return validate_submission_file(self.cleaned_data['draft_file'])
 
 class DocumentRevisionForm(forms.Form):
     file = forms.FileField()
 
     def clean_file(self):
-        file = self.cleaned_data['file']
-        ext = os.path.splitext(file.name)[1].lower()
-
-        if ext not in ALLOWED_EXTENSIONS:
-            raise ValidationError(
-                'This file type is not supported. Please upload a PDF, DOCX, or XLSX file.'
-            )
-
-        if file.size > MAX_UPLOAD_SIZE:
-            raise ValidationError('Please choose a file smaller than 10 MB.')
-
-        return file
+        return validate_submission_file(self.cleaned_data['file'])
 
 class DocumentReviewForm(forms.ModelForm):
     class Meta:

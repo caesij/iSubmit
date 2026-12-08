@@ -184,6 +184,7 @@ def login_success_view(request):
     })
 
 
+@require_POST
 def logout_view(request):
     if request.user.is_authenticated:
         revoke_current_login(
@@ -204,7 +205,6 @@ def account_security_redirect(user):
 @require_POST
 @never_cache
 def password_requirements_check_view(request):
-    """Validate the typed password against the active Django validators."""
     password = request.POST.get('password', '')
     checks = AccountPasswordChangeForm.get_password_requirement_status(
         password,
