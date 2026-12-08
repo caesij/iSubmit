@@ -22,11 +22,6 @@ NotificationType = NotificationPreference.NotificationType
 
 def _outstanding_required_slots(period=None):
     # Return active required slots that are missing or need revision.
-
-    """
-    This intentionally mirrors the compliance calculation: a slot is complete
-    once it has a submission whose status is not NEEDS_REVISION.
-    """
     slots = (
         UploadSlot.objects.active()
         .required()

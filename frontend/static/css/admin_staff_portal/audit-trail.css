@@ -329,4 +329,109 @@ html[data-css~="access-attempts-page"] .audit-empty-state p {
     html[data-css~="audit-layout"] .audit-pagination .pagination-controls { justify-self: center; }
 }
 
+/* Access Attempts sizing and responsive behavior. Keep the Audit Trail table unchanged. */
+html[data-css~="access-attempts-page"] .audit-page .access-table {
+    min-width: 940px;
+    table-layout: fixed;
+}
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(1) { width: 16%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(2) { width: 17%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(3) { width: 12%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(4) { width: 9%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(5) { width: 11%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(6) { width: 18%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table th:nth-child(7) { width: 17%; }
+html[data-css~="access-attempts-page"] .audit-page .access-table td:last-child > form {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+html[data-css~="access-attempts-page"] .audit-page .access-table .reset-button {
+    width: 100%;
+    max-width: 140px;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #a60700;
+    border-radius: 5px;
+    background: #a60700;
+    color: #fff;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+html[data-css~="access-attempts-page"] .audit-page .access-table .reset-button:hover {
+    border-color: #850d08;
+    background: #850d08;
+}
+html[data-css~="access-attempts-page"] .audit-page .access-table .reset-button:focus-visible {
+    outline: 3px solid #a6070033;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    html[data-css~="access-attempts-page"] .audit-page .audit-table-wrap {
+        max-height: none;
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-css~="access-attempts-page"] .audit-page .audit-table-wrap {
+        max-height: none;
+        overflow: visible;
+        border: 0;
+        background: transparent;
+    }
+    html[data-css~="access-attempts-page"] .audit-page .audit-table-wrap > .responsive-table-scroll {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow: visible;
+    }
+    html[data-css~="access-attempts-page"] .audit-page .access-table {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        table-layout: auto;
+    }
+    html[data-css~="access-attempts-page"] .audit-page .access-table td:last-child > form {
+        width: 100%;
+    }
+    html[data-css~="access-attempts-page"] .audit-page .access-table .reset-button {
+        width: 100%;
+        max-width: none;
+        min-height: 44px;
+    }
+    html[data-css~="access-attempts-page"] .audit-filter-form.access-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 4px 14px 14px;
+    }
+    html[data-css~="access-attempts-page"] .audit-search-group {
+        width: 100%;
+        max-width: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    html[data-css~="access-attempts-page"] .audit-search-group .audit-search-field {
+        width: 100%;
+        min-width: 0;
+    }
+    html[data-css~="access-attempts-page"] .audit-search-group .audit-search-submit,
+    html[data-css~="access-attempts-page"] .audit-filter-actions .audit-button {
+        width: 100%;
+        min-height: 44px;
+    }
+    html[data-css~="access-attempts-page"] .audit-filter-actions {
+        width: 100%;
+    }
+    html[data-css~="access-attempts-page"] .audit-page .audit-axes-note {
+        align-items: flex-start;
+        margin-block: 0;
+        padding-inline: 14px;
+    }
+}
 

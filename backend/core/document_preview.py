@@ -1,4 +1,3 @@
-"""Private file previews, called only after the viewer checks document access."""
 import hashlib
 import logging
 import os
@@ -22,7 +21,6 @@ def document_preview_response(request, document_file):
         if suffix == '.pdf':
             response = FileResponse(document_file.open('rb'), content_type='application/pdf')
         elif suffix in OFFICE_TYPES:
-            # Work with storage streams: S3-backed files do not have a local .path.
             cache_dir = Path(getattr(settings, 'DOCUMENT_PREVIEW_CACHE_DIR',
                                      Path(tempfile.gettempdir()) / 'isubmit-document-previews'))
             cache_dir.mkdir(parents=True, exist_ok=True)
