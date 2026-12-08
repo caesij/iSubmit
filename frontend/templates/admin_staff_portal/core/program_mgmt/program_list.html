@@ -129,7 +129,7 @@
         <p class="program-search-empty" data-program-search-empty hidden>No programs match your search on this page.</p>
     </div>
 
-    {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='programs' %}
+    {% include 'admin_staff_portal/core/shared/_pagination.html' with show_single_page=True pagination_item_label='programs' %}
 </section>
 
 {% if perms.accounts.manage_programs %}

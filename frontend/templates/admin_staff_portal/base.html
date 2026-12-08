@@ -148,17 +148,17 @@
                         </li>
                     {% endif %}
 
-                    <!-- Audit Trail & Access Attempts -->
-                    {% if perms.accounts.access_audit_trail %}
+                    <!-- Access Attempts -->
+                    {% if perms.accounts.access_attempts_module %}
                         <li class="nav-item">
                             <a
-                                href="{% url 'audits:audit_trail' %}"
-                                class="nav-link {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
+                                href="{% url 'access_attempts:access_attempts' %}"
+                                class="nav-link {% if current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}active{% endif %}"
                             >
                                 <span class="icon">
-                                    <img src="{% static 'images/Audit Trail.svg' %}" alt="" aria-hidden="true">
+                                    <img src="{% static 'images/Access Attempts.svg' %}" alt="" aria-hidden="true">
                                 </span>
-                                <span>Audit Trail</span>
+                                <span>Access Attempts</span>
                             </a>
                         </li>
                     {% endif %}
@@ -242,9 +242,9 @@
 
                 <div>
                     <div class="topbar-title-wrap">
-                        {% if current_url == 'audit_trail' or current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}
+                        {% if current_url == 'access_attempts' or current_url == 'reset_access_attempt' %}
                             <span class="page-icon">
-                                <img src="{% static 'images/Audit Trail.svg' %}" alt="Audit Trail icon">
+                                <img src="{% static 'images/Access Attempts.svg' %}" alt="Access Attempts icon">
                             </span>
                         {% else %}
                         {% if current_url == 'management_dashboard' or current_url == 'reviewer_dashboard' %}

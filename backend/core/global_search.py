@@ -38,8 +38,7 @@ _NAVIGATION_ITEMS = (
     
     # Reports and monitoring
     ('Compliance Reports', 'admin_staff_portal:compliance_report', ('compliance', 'compliance reports', 'reports'), 'access_compliance_reports', 'admin'),
-    ('Audit Trail', 'audits:audit_trail', ('audit trail', 'audit logs', 'activity logs', 'administrative activity'), 'access_audit_trail', 'admin'),
-    ('Access Attempts', 'audits:access_attempts', ('access attempts', 'login attempts', 'failed login attempts', 'failed logins', 'sign-in attempts', 'django axes', 'axes attempts'), 'access_audit_trail', 'admin'),
+    ('Access Attempts', 'access_attempts:access_attempts', ('access attempts', 'login attempts', 'failed login attempts', 'failed logins', 'sign-in attempts', 'django axes', 'axes attempts'), 'access_attempts_module', 'admin'),
     
     # Notifications
     ('System Notifications', 'notifications:create_system_notification', ('system notifications', 'announcements', 'create announcement'), 'create_system_notifications', 'admin'),

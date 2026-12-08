@@ -1,5 +1,5 @@
 {% if page_obj.paginator.num_pages > 1 or show_single_page %}
-    <nav class="pagination-footer audit-pagination" aria-label="Pagination"{% if live_container %} data-live-container="{{ live_container }}"{% endif %}>
+    <nav class="pagination-footer pagination-footer" aria-label="Pagination"{% if live_container %} data-live-container="{{ live_container }}"{% endif %}>
         <span class="pagination-info">
             Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} {{ pagination_item_label|default:"records" }}
         </span>
@@ -9,7 +9,7 @@
             {% else %}
                 <span class="page-btn page-btn-disabled" aria-disabled="true" aria-label="Previous page">&lsaquo;</span>
             {% endif %}
-            <span class="audit-page-current" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            <span class="pagination-current" aria-current="page">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
                 <a class="page-btn" href="{% if live_container %}{% querystring page=page_obj.next_page_number %}{% else %}?{% if pagination_query %}{{ pagination_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}{% endif %}" aria-label="Next page">&rsaquo;</a>
             {% else %}

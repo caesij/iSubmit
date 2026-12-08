@@ -189,7 +189,7 @@
         <p class="course-search-empty" data-course-search-empty hidden>No courses match your search on this page.</p>
     </section>
 
-    {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='courses' %}
+    {% include 'admin_staff_portal/core/shared/_pagination.html' with show_single_page=True pagination_item_label='courses' %}
 </section>
 
 {% if perms.accounts.manage_programs %}

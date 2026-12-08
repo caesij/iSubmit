@@ -141,7 +141,7 @@
     </div>
 
     {% if page_obj %}
-        {% include 'admin_staff_portal/core/audits/_pagination.html' with show_single_page=True pagination_item_label='faculty members' live_container='faculty-overview-pagination' %}
+        {% include 'admin_staff_portal/core/shared/_pagination.html' with show_single_page=True pagination_item_label='faculty members' live_container='faculty-overview-pagination' %}
     {% endif %}
 </div>
 {% endblock %}

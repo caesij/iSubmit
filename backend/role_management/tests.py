@@ -32,9 +32,7 @@ class CombinedPermissionSaveTests(SimpleTestCase):
                 stack.enter_context(patch.object(views.messages, 'success'))
                 stack.enter_context(patch.object(views, 'get_user_management_target_roles', return_value=[SimpleNamespace(pk=9)]))
                 save = stack.enter_context(patch.object(views.RoleUserManagementRule.objects, 'update_or_create'))
-                audit_event = stack.enter_context(patch.object(views, 'record_audit_event'))
                 self.assertEqual(views.role_management_view(request).status_code, 302)
-                audit_event.assert_called_once()
                 if included and not faculty:
                     self.assertEqual(save.call_args.kwargs['defaults'], {
                         'can_add': True, 'can_edit': False,

@@ -11,8 +11,6 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required, access_any_required
-from audits.models import AuditEvent
-from audits.services import record_audit_event
 from submissions.models import DocumentMetadata, DocumentSubmission
 from submissions.helpers import get_submission_return_remarks
 from admin_staff_portal.realtime import refresh_document_surfaces
@@ -69,15 +67,6 @@ def bulk_archive_document_view(request):
         archived_at=now,
         archive_expires_at=now + timedelta(days=30),
     )
-    if updated:
-        record_audit_event(
-            action=AuditEvent.Action.DOCUMENT_ARCHIVE,
-            description=f'Archived {updated} approved document(s).',
-            request=request,
-            target_type='submissions.DocumentSubmission',
-            target_label=f'{updated} document(s)',
-            metadata={'count': updated},
-        )
 
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) archived.')
@@ -107,15 +96,6 @@ def bulk_restore_document_view(request):
         archived_at=None,
         archive_expires_at=None,
     )
-    if updated:
-        record_audit_event(
-            action=AuditEvent.Action.DOCUMENT_RESTORE,
-            description=f'Restored {updated} archived document(s).',
-            request=request,
-            target_type='submissions.DocumentSubmission',
-            target_label=f'{updated} document(s)',
-            metadata={'count': updated},
-        )
 
     refresh_document_surfaces(faculty_ids)
     messages.success(request, f'{updated} document(s) restored.')
@@ -154,14 +134,6 @@ def bulk_permanently_delete_document_view(request):
         deleted_count = len(documents)
 
         if deleted_count:
-            record_audit_event(
-                action=AuditEvent.Action.DOCUMENT_DELETE,
-                description=f'Permanently deleted {deleted_count} archived document(s).',
-                request=request,
-                target_type='submissions.DocumentSubmission',
-                target_label=f'{deleted_count} document(s)',
-                metadata={'count': deleted_count},
-            )
             DocumentSubmission.objects.filter(pk__in=selected_ids).delete()
 
     failed_file_count = 0

@@ -115,8 +115,8 @@
     .course-create-card,
     .course-table-card,
     .detail-card,
-    .audit-card,
-    .audit-stat-card,
+    .access-attempts-card,
+    .access-attempts-stat-card,
     .settings-card,
     .user-form-card,
     .user-list-card,
@@ -167,7 +167,7 @@
 }
 
 /* Shared tables: neutral headers keep status colors reserved for actual statuses. */
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -175,7 +175,7 @@
     font-size: 14px;
 }
 
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) thead th {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) thead th {
     padding: 14px 16px;
     border-bottom: 1px solid var(--ui-border);
     background: #F7F8FA;
@@ -189,22 +189,22 @@
     white-space: nowrap;
 }
 
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) tbody td {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) tbody td {
     padding: 14px 16px;
     border-bottom: 1px solid #EEF0F3;
     color: #344054;
     vertical-align: middle;
 }
 
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) tbody tr:last-child td {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) tbody tr:last-child td {
     border-bottom: 0;
 }
 
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) tbody tr:hover {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) tbody tr:hover {
     background: #FAFBFC;
 }
 
-:where([data-portal]) .content-shell :is(.data-table, .audit-table, .detail-table, .course-table, .program-table) :is(th, td) {
+:where([data-portal]) .content-shell :is(.data-table, .access-attempts-table, .detail-table, .course-table, .program-table) :is(th, td) {
     overflow-wrap: anywhere;
 }
 
@@ -218,7 +218,7 @@
     .course-back,
     .course-add-button,
     .program-add-button,
-    .audit-button.primary,
+    .access-attempts-button.primary,
     .notification-filter-button,
     .create-notification-button,
     .program-confirm-delete
@@ -251,7 +251,7 @@
     .course-back,
     .course-add-button,
     .program-add-button,
-    .audit-button.primary,
+    .access-attempts-button.primary,
     .notification-filter-button,
     .create-notification-button,
     .program-confirm-delete
@@ -272,7 +272,7 @@
     opacity: 0.68;
 }
 
-:where([data-portal]) .content-shell :is(.btn-cancel, .detail-secondary, .program-action-button, .course-pagination a, .audit-button.secondary) {
+:where([data-portal]) .content-shell :is(.btn-cancel, .detail-secondary, .program-action-button, .course-pagination a, .access-attempts-button.secondary) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -291,7 +291,7 @@
     cursor: pointer;
 }
 
-:where([data-portal]) .content-shell :is(.btn-cancel, .detail-secondary, .program-action-button, .course-pagination a, .audit-button.secondary):hover {
+:where([data-portal]) .content-shell :is(.btn-cancel, .detail-secondary, .program-action-button, .course-pagination a, .access-attempts-button.secondary):hover {
     border-color: #BFC5CF;
     background: #F8F9FB;
     color: #20242A;
@@ -1622,7 +1622,7 @@ html:where([data-portal]) .content-shell .notifications-page .notification-filte
     gap: 6px;
     margin: 0 0 1px;
 }
-html:where([data-portal]) .content-shell .notifications-page .notification-reset-button {
+html:where([data-portal]) .content-shell .notifications-page .notification-access-attempts-reset-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1641,12 +1641,12 @@ html:where([data-portal]) .content-shell .notifications-page .notification-reset
     text-decoration: none;
     white-space: nowrap;
 }
-html:where([data-portal]) .content-shell .notifications-page .notification-reset-button:hover {
+html:where([data-portal]) .content-shell .notifications-page .notification-access-attempts-reset-button:hover {
     border-color: #C9CDD4;
     background: #F9FAFB;
     color: #667085;
 }
-html:where([data-portal]) .content-shell .notifications-page .notification-reset-button span {
+html:where([data-portal]) .content-shell .notifications-page .notification-access-attempts-reset-button span {
     font-size: 13px;
     line-height: 1;
 }
@@ -2011,7 +2011,7 @@ html[data-portal] .content-shell .notifications-page .notification-pagination .p
 }
 
 /* Shared page navigation across the admin and staff portal. */
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs) {
     display: flex;
     align-items: stretch;
     flex-wrap: wrap;
@@ -2023,7 +2023,7 @@ html[data-portal] .content-shell .notifications-page .notification-pagination .p
     background: transparent;
     box-shadow: none;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link) {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs) > :is(a, .tab-link) {
     display: inline-flex;
     align-items: center;
     box-sizing: border-box;
@@ -2043,15 +2043,15 @@ html[data-portal] .content-shell .notifications-page .notification-pagination .p
     text-decoration: none;
     color: #596273;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link):is(.active, .is-active, [aria-current="page"]) {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs) > :is(a, .tab-link):is(.active, .is-active, [aria-current="page"]) {
     color: var(--ui-brand, #a60700);
     border-bottom-color: var(--ui-brand, #a60700);
     background: transparent;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > :is(a, .tab-link)::after {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs) > :is(a, .tab-link)::after {
     content: none;
 }
-[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs) > a:hover {
+[data-portal="admin-staff"] .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs) > a:hover {
     color: var(--ui-brand, #a60700);
     background: #f8f9fb;
 }
@@ -3045,8 +3045,8 @@ html[data-portal="faculty"] .content-shell .fdv-panel .validation-results-card {
 }
 @keyframes profile-upload-spin { to { transform: rotate(360deg); } }
 
-/* Audit and access-attempt pagination. */
-:where([data-css~="audit-module-styles"]) .audit-pagination {
+/* Access Attempts pagination. */
+:where([data-css~="access-attempts-styles"]) .pagination-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -3056,16 +3056,16 @@ html[data-portal="faculty"] .content-shell .fdv-panel .validation-results-card {
     padding-top: 14px;
     border-top: 1px solid #EAECF0;
 }
-:where([data-css~="audit-module-styles"]) .audit-pagination-info {
+:where([data-css~="access-attempts-styles"]) .pagination-footer-info {
     color: #667085;
     font-size: 12px;
 }
-:where([data-css~="audit-module-styles"]) .audit-pagination-controls {
+:where([data-css~="access-attempts-styles"]) .pagination-footer-controls {
     display: inline-flex;
     align-items: center;
     gap: 9px;
 }
-:where([data-css~="audit-module-styles"]) .audit-page-link {
+:where([data-css~="access-attempts-styles"]) .pagination-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3079,23 +3079,23 @@ html[data-portal="faculty"] .content-shell .fdv-panel .validation-results-card {
     font-weight: 650;
     text-decoration: none;
 }
-:where([data-css~="audit-module-styles"]) a.audit-page-link:hover {
+:where([data-css~="access-attempts-styles"]) a.pagination-link:hover {
     border-color: var(--ui-brand, #A60700);
     color: var(--ui-brand, #A60700);
 }
-:where([data-css~="audit-module-styles"]) .audit-page-link.disabled {
+:where([data-css~="access-attempts-styles"]) .pagination-link.disabled {
     background: #F9FAFB;
     color: #98A2B3;
     cursor: not-allowed;
 }
-:where([data-css~="audit-module-styles"]) .audit-page-current {
+:where([data-css~="access-attempts-styles"]) .pagination-current {
     color: #475467;
     font-size: 12px;
     font-weight: 650;
     white-space: nowrap;
 }
 @media (max-width: 600px) {
-    :where([data-css~="audit-module-styles"]) .audit-pagination { align-items: flex-start; flex-direction: column; }
+    :where([data-css~="access-attempts-styles"]) .pagination-footer { align-items: flex-start; flex-direction: column; }
 }
 
 
@@ -3156,7 +3156,7 @@ html[data-portal="faculty"] .sidebar {
     background: var(--ui-brand-hover);
     border-color: var(--ui-brand-hover);
 }
-:where([data-portal]) .content-shell .audit-pagination.pagination-footer {
+:where([data-portal]) .content-shell .pagination-footer.pagination-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
@@ -3169,12 +3169,12 @@ html[data-portal="faculty"] .sidebar {
     color: var(--ui-muted);
     font-size: 13px;
 }
-:where([data-portal]) .content-shell .audit-pagination .pagination-info {
+:where([data-portal]) .content-shell .pagination-footer .pagination-info {
     grid-column: 1;
     min-width: 0;
     padding-left: 10px;
 }
-:where([data-portal]) .content-shell .audit-pagination .pagination-controls {
+:where([data-portal]) .content-shell .pagination-footer .pagination-controls {
     display: flex;
     grid-column: 2;
     align-items: center;
@@ -3182,7 +3182,7 @@ html[data-portal="faculty"] .sidebar {
     flex-wrap: wrap;
     gap: 8px;
 }
-:where([data-portal]) .content-shell .audit-pagination .page-btn {
+:where([data-portal]) .content-shell .pagination-footer .page-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3198,29 +3198,29 @@ html[data-portal="faculty"] .sidebar {
     line-height: 1;
     text-decoration: none;
 }
-:where([data-portal]) .content-shell .audit-pagination .page-btn:hover {
+:where([data-portal]) .content-shell .pagination-footer .page-btn:hover {
     border-color: var(--ui-brand);
     color: var(--ui-brand);
     background: #fff;
 }
-:where([data-portal]) .content-shell .audit-pagination .page-btn.active {
+:where([data-portal]) .content-shell .pagination-footer .page-btn.active {
     border-color: var(--ui-brand);
     background: var(--ui-brand);
     color: #fff;
 }
-:where([data-portal]) .content-shell .audit-pagination .page-btn-disabled {
+:where([data-portal]) .content-shell .pagination-footer .page-btn-disabled {
     background: #F9FAFB;
     color: #98A2B3;
     cursor: not-allowed;
 }
-.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination.pagination-footer {
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .pagination-footer.pagination-footer {
     border-top: 0;
     font-size: 12px;
 }
-.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination .pagination-controls {
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .pagination-footer .pagination-controls {
     gap: 7px;
 }
-.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-pagination .page-btn {
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .pagination-footer .page-btn {
     box-sizing: border-box;
     width: 26px;
     min-width: 26px;
@@ -3229,21 +3229,21 @@ html[data-portal="faculty"] .sidebar {
     padding: 0;
     border-radius: 4px;
 }
-.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .audit-page-current {
+.content-shell :is(.faculty-overview-page, .program-list-page, .course-page) .pagination-current {
     color: #344054;
     font-weight: 700;
     white-space: nowrap;
 }
 @media (max-width: 600px) {
-    :where([data-portal]) .content-shell .audit-pagination.pagination-footer {
+    :where([data-portal]) .content-shell .pagination-footer.pagination-footer {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
         flex-direction: row;
     }
-    :where([data-portal]) .content-shell .audit-pagination .pagination-info { flex: 1 1 100%; text-align: center; }
-    :where([data-portal]) .content-shell .audit-pagination .pagination-controls { justify-content: center; }
+    :where([data-portal]) .content-shell .pagination-footer .pagination-info { flex: 1 1 100%; text-align: center; }
+    :where([data-portal]) .content-shell .pagination-footer .pagination-controls { justify-content: center; }
     :where([data-portal]) .content-shell :is(.program-search-controls, .course-search-controls, .submission-search-controls) { flex-wrap: wrap; }
 }
 
@@ -3593,7 +3593,7 @@ html[data-portal] .content-shell .file-view-page .file-view-preview {
 
 /* Keep module navigation tabs neutral on hover; sidebar navigation is intentionally excluded. */
 :where([data-portal]) .content-shell :is(.tab-link, .docs-tab, .settings-tab):hover,
-:where([data-portal]) .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .audit-tabs, .rs-tabs, .settings-tabs, .role-list) > a:hover {
+:where([data-portal]) .content-shell :is(.docs-tabs, .tab-nav, .section-tabs, .rs-tabs, .settings-tabs, .role-list) > a:hover {
     background-color: transparent !important;
 }
 

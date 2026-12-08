@@ -52,7 +52,7 @@ INSTALLED_APPS = [
     'axes',
     'anymail',
     'accounts',
-    'audits.apps.AuditsConfig',
+    'access_attempts.apps.AccessAttemptsConfig',
     'role_management.apps.RoleManagementConfig',
     'user_management',
     'programs',
@@ -289,8 +289,8 @@ CELERY_BEAT_SCHEDULE = {
         'schedule': crontab(hour=8, minute=0),
     },
 
-    'purge-expired-security-ip-data-daily': {
-        'task': 'audits.purge_expired_security_ip_data',
+    'purge-expired-access-attempts-daily': {
+        'task': 'access_attempts.purge_expired_security_ip_data',
         'schedule': crontab(hour=3, minute=30),
     },
 }

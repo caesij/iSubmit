@@ -1,64 +1,62 @@
 {% extends 'admin_staff_portal/base.html' %}
-{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' audit-module-styles audit-layout access-attempts-page shared-header-styles ' only %}{% endblock %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' access-attempts-styles access-attempts-layout access-attempts-page shared-header-styles ' only %}{% endblock %}
 
 {% load static %}
 
-{% block css_modules %}audit-module-styles audit-layout access-attempts-page{% endblock %}
+{% block css_modules %}access-attempts-styles access-attempts-layout access-attempts-page{% endblock %}
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/admin_staff_portal/audit-trail.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'css/admin_staff_portal/access-attempts.css' %}?v=7">
 {% endblock %}
 {% block title %}Access Attempts - iSubmit{% endblock %}
 {% block subtitle %}Monitor failed sign-in attempts.{% endblock %}
 
 {% block content %}
-<section class="audit-page">
-    {% include 'admin_staff_portal/core/audits/_tabs.html' with active_tab='attempts' %}
+<section class="access-attempts-page">
 
-
-    <div class="audit-intro">
+    <div class="access-attempts-intro">
         <div>
             <h2>Failed Sign-in Attempts</h2>
             <p>Review access attempts of users and clear an account lockout when appropriate.</p>
         </div>
     </div>
 
-    <div class="audit-stat-grid">
-        <article class="audit-stat-card">
-            <span class="audit-stat-label">Tracked Records</span>
+    <div class="access-attempts-stat-grid">
+        <article class="access-attempts-stat-card">
+            <span class="access-attempts-stat-label">Tracked Records</span>
             <strong>{{ statistics.total_records|default:0 }}</strong>
-            <span class="audit-stat-foot">Email and IP tracking entries</span>
+            <span class="access-attempts-stat-foot">Email and IP tracking entries</span>
         </article>
-        <article class="audit-stat-card">
-            <span class="audit-stat-label">Currently locked</span>
+        <article class="access-attempts-stat-card">
+            <span class="access-attempts-stat-label">Currently locked</span>
             <strong>{{ statistics.locked_records|default:0 }}</strong>
-            <span class="audit-stat-foot">Currently locked accounts that exceeded {{failure_limit}} failures</span>
+            <span class="access-attempts-stat-foot">Currently locked accounts that exceeded {{failure_limit}} failures</span>
         </article>
-        <article class="audit-stat-card">
-            <span class="audit-stat-label">Failed sign-ins</span>
+        <article class="access-attempts-stat-card">
+            <span class="access-attempts-stat-label">Failed sign-ins</span>
             <strong>{{ statistics.total_failures|default:0 }}</strong>
-            <span class="audit-stat-foot">Total failures across tracked records</span>
+            <span class="access-attempts-stat-foot">Total failures across tracked records</span>
         </article>
     </div>
 
-    <section class="audit-card">
-        <div class="audit-card-heading">
+    <section class="access-attempts-card">
+        <div class="access-attempts-card-heading">
             <div>
                 <h3>Access attempts</h3>
                 <p>Groups repeated failures by the configured email, IP address, and client tracking rules.</p>
             </div>
-            <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
+            <span class="access-attempts-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
         </div>
 
-        <form method="get" class="audit-filter-form access-filter-form">
-            <div class="audit-search-group">
-                <label class="audit-search-field">
-                    <span class="audit-search-label">Search access attempts</span>
-                    <span class="audit-search-input">
+        <form method="get" class="access-attempts-filter-form">
+            <div class="access-attempts-search-group">
+                <label class="access-attempts-search-field">
+                    <span class="access-attempts-search-label">Search access attempts</span>
+                    <span class="access-attempts-search-input">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
                         <input type="search" name="q" value="{{ search_query }}" placeholder="Email, IP address, browser, or path...">
                     </span>
                 </label>
-                <button type="submit" class="audit-button primary audit-search-submit">Search</button>
+                <button type="submit" class="access-attempts-button primary access-attempts-search-submit">Search</button>
             </div>
             <label>
                 <span>Lockout Status</span>
@@ -68,8 +66,8 @@
                     <option value="unlocked" {% if selected_state == 'unlocked' %}selected{% endif %}>Not locked</option>
                 </select>
             </label>
-            <div class="audit-filter-actions">
-                <a href="{% url 'audits:access_attempts' %}" class="audit-button secondary filter-clear-button" aria-label="Clear access attempt filters">
+            <div class="access-attempts-filter-actions">
+                <a href="{% url 'access_attempts:access_attempts' %}" class="access-attempts-button secondary filter-clear-button" aria-label="Clear access attempt filters">
                     <img src="{% static 'images/X.svg' %}" alt="" aria-hidden="true">
                     Clear
                 </a>
@@ -77,13 +75,13 @@
         </form>
     </section>
 
-        <div class="audit-axes-note">
-            <span class="audit-note-icon" aria-hidden="true">i</span>
+        <div class="access-attempts-axes-note">
+            <span class="access-attempts-note-icon" aria-hidden="true">i</span>
             <p>Clearing an entry resets the account-level lock flag for a matching email address. A future failed sign-in can create a new record.</p>
         </div>
 
-        <div class="audit-table-wrap" role="region" aria-label="Scrollable access attempt records" tabindex="0">
-            <table class="audit-table access-table mobile-card-table">
+        <div class="access-attempts-table-wrap" role="region" aria-label="Scrollable access attempt records" tabindex="0">
+            <table class="access-attempts-table mobile-card-table">
                 <thead>
                     <tr>
                         <th scope="col">Last Attempt</th>
@@ -98,36 +96,36 @@
                 <tbody>
                     {% for attempt in attempts %}
                         <tr>
-                            <td class="audit-date-cell">
+                            <td class="access-attempts-date-cell">
                                 <strong>{{ attempt.attempt_time|date:'F j, Y' }}</strong>
                                 <span>{{ attempt.attempt_time|date:'h:i A' }}</span>
                             </td>
-                            <td><strong class="audit-primary-text">{{ attempt.username|default:'Unknown email' }}</strong></td>
+                            <td><strong class="access-attempts-primary-text">{{ attempt.username|default:'Unknown email' }}</strong></td>
                             <td>{{ attempt.ip_address|default:'—' }}</td>
-                            <td><span class="audit-failure-count">{{ attempt.failures_since_start }}</span></td>
+                            <td><span class="access-attempts-failure-count">{{ attempt.failures_since_start }}</span></td>
                             <td>
                                 {% if attempt.is_locked %}
-                                    <span class="audit-status locked">Locked</span>
+                                    <span class="access-attempts-status locked">Locked</span>
                                 {% else %}
-                                    <span class="audit-status clear">Not locked</span>
+                                    <span class="access-attempts-status clear">Not locked</span>
                                 {% endif %}
                             </td>
-                            <td class="audit-client-cell">
+                            <td class="access-attempts-client-cell">
                                 <span>{{ attempt.path_info|default:'Login endpoint' }}</span>
                                 <small title="{{ attempt.user_agent }}">{{ attempt.user_agent|default:'Browser details unavailable'|truncatechars:64 }}</small>
                             </td>
                             <td>
-                                <form method="post" action="{% url 'audits:reset_access_attempt' attempt.pk %}" data-confirm-access-reset>
+                                <form method="post" class="access-attempts-action-form" action="{% url 'access_attempts:reset_access_attempt' attempt.pk %}" data-confirm-access-reset>
                                     {% csrf_token %}
-                                    <button type="submit" class="audit-button reset-button">Clear attempts</button>
+                                    <button type="submit" class="access-attempts-button access-attempts-reset-button" aria-label="Clear attempts for {{ attempt.username|default:'unknown user' }}">Clear attempts</button>
                                 </form>
                             </td>
                         </tr>
                     {% empty %}
                         <tr>
-                            <td colspan="7" class="access-empty-cell">
-                                <div class="audit-empty-state">
-                                    <span class="audit-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6.5 12h11"/></svg></span>
+                            <td colspan="7" class="access-attempts-empty-cell">
+                                <div class="access-attempts-empty-state">
+                                    <span class="access-attempts-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6.5 12h11"/></svg></span>
                                     <strong>No access-attempt records found</strong>
                                     <p>There are no matching failed sign-in records for the selected filters.</p>
                                 </div>
@@ -138,7 +136,7 @@
             </table>
         </div>
 
-        {% include 'admin_staff_portal/core/audits/_pagination.html' %}
+        {% include 'admin_staff_portal/core/shared/_pagination.html' %}
 
 </section>
 <script src="{% static 'js/shared/template-actions.js' %}"></script>

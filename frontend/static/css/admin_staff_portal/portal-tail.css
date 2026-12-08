@@ -22,105 +22,86 @@ html:where([data-css~="shared-header-styles"])[data-portal] .user-badge-meta { d
     html:where([data-css~="shared-header-styles"])[data-portal] .topbar-controls .user-badge { width: 180px; }
 }
 
-/* Audit Trail & Access Attempts module. Enabled by audit-module-styles. */
-:where([data-css~="audit-module-styles"]) .audit-page { display: grid; gap: 20px; min-width: 0; color: #292929; }
-:where([data-css~="audit-module-styles"]) .audit-tabs { display: flex; align-items: center; gap: 26px; padding: 0 2px; border-bottom: 1px solid #dedede; }
-:where([data-css~="audit-module-styles"]) .audit-tab { position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; color: #666; font-size: 14px; font-weight: 600; text-decoration: none; }
-:where([data-css~="audit-module-styles"]) .audit-tab:hover { color: #8f1010; }
-:where([data-css~="audit-module-styles"]) .audit-tab.is-active { color: #991010; }
-:where([data-css~="audit-module-styles"]) .audit-tab.is-active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; border-radius: 4px 4px 0 0; background: #a51414; content: ""; }
-:where([data-css~="audit-module-styles"]) .audit-tab-mark { display: inline-grid; width: 23px; height: 23px; place-items: center; border-radius: 6px; background: #f7eded; color: #9b1616; font-size: 17px; line-height: 1; }
-:where([data-css~="audit-module-styles"]) .audit-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
-:where([data-css~="audit-module-styles"]) .audit-intro h2 { margin: 0 0 5px; color: #282828; font-size: 21px; font-weight: 700; line-height: 1.35; }
-:where([data-css~="audit-module-styles"]) .audit-intro p { margin: 0; color: #6c6c6c; font-size: 13px; line-height: 1.6; }
-:where([data-css~="audit-module-styles"]) .audit-readonly-note,
-:where([data-css~="audit-module-styles"]) .audit-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-:where([data-css~="audit-module-styles"]) .audit-stat-card { display: flex; min-width: 0; flex-direction: column; gap: 4px; padding: 17px 18px; border: 1px solid #e1dddd; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px #00000008; }
-:where([data-css~="audit-module-styles"]) .audit-stat-card.warning { border-color: #ead7c5; background: #fffdfa; }
-:where([data-css~="audit-module-styles"]) .audit-stat-label { color: #666; font-size: 12px; font-weight: 500; }
-:where([data-css~="audit-module-styles"]) .audit-stat-card strong { color: #282828; font-size: 27px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
-:where([data-css~="audit-module-styles"]) .audit-stat-card.warning strong { color: #9a5318; }
-:where([data-css~="audit-module-styles"]) .audit-stat-foot { color: #858585; font-size: 10px; line-height: 1.45; }
-:where([data-css~="audit-module-styles"]) .audit-card { min-width: 0; overflow: hidden; border: 1px solid #dfdada; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px #00000008; }
-:where([data-css~="audit-module-styles"]) .audit-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 14px; }
-:where([data-css~="audit-module-styles"]) .audit-card-heading h3 { margin: 0 0 4px; color: #303030; font-size: 16px; font-weight: 700; }
-:where([data-css~="audit-module-styles"]) .audit-card-heading p { margin: 0; color: #777; font-size: 11px; line-height: 1.5; }
-:where([data-css~="audit-module-styles"]) .audit-result-count { flex-shrink: 0; color: #777; font-size: 11px; }
-:where([data-css~="audit-module-styles"]) .audit-filter-form { display: grid; grid-template-columns: minmax(190px, 1.5fr) minmax(160px, 1fr) minmax(130px, .7fr) minmax(130px, .7fr) auto; align-items: end; gap: 12px; padding: 15px 20px 18px; border-top: 1px solid #eee9e9; border-bottom: 1px solid #eee9e9; background: #fcfbfb; }
-:where([data-css~="audit-module-styles"]) .audit-trail-filter-form { grid-template-columns: minmax(270px, 1.7fr) minmax(160px, 1fr) minmax(130px, .7fr) minmax(130px, .7fr) auto; }
-:where([data-css~="audit-module-styles"]) .audit-search-group { display: flex; min-width: 0; align-items: flex-end; gap: 8px; }
-:where([data-css~="audit-module-styles"]) .audit-search-group .audit-search-field { flex: 1 1 auto; min-width: 0; }
-:where([data-css~="audit-module-styles"]) .audit-search-group .audit-search-submit { flex: 0 0 auto; min-height: 39px; }
-:where([data-css~="audit-module-styles"]) .audit-filter-form label { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #555; font-size: 11px; font-weight: 600; }
-:where([data-css~="audit-module-styles"]) .audit-filter-form input,
-:where([data-css~="audit-module-styles"]) .audit-filter-form select { width: 100%; min-width: 0; min-height: 39px; padding: 8px 10px; border: 1px solid #d6d1d1; border-radius: 5px; outline: none; background: #fff; color: #303030; font: inherit; font-size: 12px; }
-:where([data-css~="audit-module-styles"]) .audit-filter-form input:focus,
-:where([data-css~="audit-module-styles"]) .audit-filter-form select:focus { border-color: #a51414; box-shadow: 0 0 0 2px #a5141414; }
-:where([data-css~="audit-module-styles"]) .audit-filter-actions { display: flex; align-items: center; gap: 7px; }
-:where([data-css~="audit-module-styles"]) .audit-filter-form.access-filter-form { grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) auto; }
-:where([data-css~="audit-module-styles"]) .audit-button { display: inline-flex; align-items: center; justify-content: center; min-height: 37px; padding: 8px 12px; border: 1px solid transparent; border-radius: 5px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
-:where([data-css~="audit-module-styles"]) .audit-button.primary { border-color: #a51414; background: #a51414; color: #fff; }
-:where([data-css~="audit-module-styles"]) .audit-button.primary:hover { border-color: #850d0d; background: #850d0d; }
-:where([data-css~="audit-module-styles"]) .audit-button.secondary { border-color: #d8d2d2; background: #fff; color: #555; }
-:where([data-css~="audit-module-styles"]) .audit-button.secondary:hover { background: #f6f3f3; }
-:where([data-css~="audit-module-styles"]) .audit-table-wrap { width: 100%; max-height: clamp(300px, 54vh, 540px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c9b5b5 #f8f5f5; }
-:where([data-css~="audit-module-styles"]) .audit-table { width: 100%; min-width: 940px; border-collapse: separate; border-spacing: 0; text-align: left; }
-:where([data-css~="audit-module-styles"]) .audit-table th { position: sticky; top: 0; z-index: 2; padding: 12px 13px; border-bottom: 1px solid #ded8d8; background: #f7f2f2; color: #5b4b4b; font-size: 10px; font-weight: 700; letter-spacing: .025em; white-space: nowrap; }
-:where([data-css~="audit-module-styles"]) .audit-table td { padding: 13px; border-bottom: 1px solid #eeeaea; color: #555; font-size: 11px; vertical-align: middle; }
-:where([data-css~="audit-module-styles"]) .audit-table tbody tr:last-child td { border-bottom: 0; }
-:where([data-css~="audit-module-styles"]) .audit-table tbody tr:hover { background: #fdfbfb; }
-:where([data-css~="audit-module-styles"]) .audit-date-cell { min-width: 105px; }
-:where([data-css~="audit-module-styles"]) .audit-date-cell strong,
-:where([data-css~="audit-module-styles"]) .audit-date-cell span,
-:where([data-css~="audit-module-styles"]) .audit-primary-text,
-:where([data-css~="audit-module-styles"]) .audit-secondary-text { display: block; }
-:where([data-css~="audit-module-styles"]) .audit-date-cell strong,
-:where([data-css~="audit-module-styles"]) .audit-primary-text { color: #343434; font-size: 11px; font-weight: 600; }
-:where([data-css~="audit-module-styles"]) .audit-date-cell span,
-:where([data-css~="audit-module-styles"]) .audit-secondary-text { margin-top: 3px; color: #858080; font-size: 10px; }
-:where([data-css~="audit-module-styles"]) .audit-action-tag { display: inline-block; padding: 5px 8px; border: 1px solid #e8c9c7; border-radius: 4px; background: #f7eaea; color: #a60700; font-size: 10px; font-weight: 600; white-space: nowrap; }
-:where([data-css~="audit-module-styles"]) .audit-description-cell { min-width: 230px; max-width: 380px; line-height: 1.55; }
-:where([data-css~="audit-module-styles"]) .audit-failure-count { display: inline-flex; min-width: 28px; min-height: 25px; align-items: center; justify-content: center; padding: 3px 7px; border-radius: 5px; background: #f4eeee; color: #7d2828; font-weight: 700; font-variant-numeric: tabular-nums; }
-:where([data-css~="audit-module-styles"]) .audit-status { display: inline-flex; align-items: center; padding: 5px 8px; border: 1px solid transparent; border-radius: 4px; font-size: 10px; font-weight: 600; white-space: nowrap; }
-:where([data-css~="audit-module-styles"]) .audit-status.locked { border-color: #e8c2c0; background: #f2dad9; color: #a60700; }
-:where([data-css~="audit-module-styles"]) .audit-status.clear { border-color: #e5dddd; background: #f7f4f4; color: #625858; }
-:where([data-css~="audit-module-styles"]) .audit-client-cell { min-width: 190px; max-width: 260px; }
-:where([data-css~="audit-module-styles"]) .audit-client-cell span,
-:where([data-css~="audit-module-styles"]) .audit-client-cell small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-:where([data-css~="audit-module-styles"]) .audit-client-cell span { color: #444; }
-:where([data-css~="audit-module-styles"]) .audit-client-cell small { margin-top: 4px; color: #888; font-size: 9px; }
-:where([data-css~="audit-module-styles"]) .reset-button { min-height: 32px; padding: 6px 9px; border-color: #dfcaca; background: #fff; color: #943333; }
-:where([data-css~="audit-module-styles"]) .reset-button:hover { background: #fbf0f0; border-color: #cfa7a7; }
-:where([data-css~="audit-module-styles"]) .audit-empty-state { display: grid; justify-items: center; gap: 7px; padding: 42px 18px; text-align: center; }
-:where([data-css~="audit-module-styles"]) .audit-empty-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #f7eeee; color: #9b2828; font-size: 20px; }
-:where([data-css~="audit-module-styles"]) .audit-empty-state strong { color: #404040; font-size: 13px; }
-:where([data-css~="audit-module-styles"]) .audit-empty-state p { margin: 0; color: #888; font-size: 11px; }
-:where([data-css~="audit-module-styles"]) .audit-axes-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; border-bottom: 1px solid #eee9e9; background: #fcfbfb; }
-:where([data-css~="audit-module-styles"]) .audit-note-icon { display: inline-grid; width: 18px; height: 18px; flex-shrink: 0; place-items: center; border: 1px solid #d9c3c3; border-radius: 50%; color: #8a3838; font-size: 11px; font-weight: 700; }
-:where([data-css~="audit-module-styles"]) .audit-axes-note p { margin: 0; color: #767070; font-size: 10px; line-height: 1.55; }
-:where([data-css~="audit-module-styles"]) .audit-messages { display: grid; gap: 7px; }
-:where([data-css~="audit-module-styles"]) .audit-message { padding: 10px 13px; border: 1px solid #ddd; border-radius: 5px; background: #fff; color: #444; font-size: 12px; }
-:where([data-css~="audit-module-styles"]) .audit-message.success { border-color: #c8dfce; background: #f4faf5; color: #285f37; }
-:where([data-css~="audit-module-styles"]) .audit-message.error { border-color: #e3c4c4; background: #fff7f7; color: #8d2929; }
+/* Access Attempts module. Enabled by access-attempts-styles. */
+:where([data-css~="access-attempts-styles"]) .access-attempts-page { display: grid; gap: 20px; min-width: 0; color: #292929; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-intro h2 { margin: 0 0 5px; color: #282828; font-size: 21px; font-weight: 700; line-height: 1.35; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-intro p { margin: 0; color: #6c6c6c; font-size: 13px; line-height: 1.6; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-readonly-note,
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-card { display: flex; min-width: 0; flex-direction: column; gap: 4px; padding: 17px 18px; border: 1px solid #e1dddd; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px #00000008; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-card.warning { border-color: #ead7c5; background: #fffdfa; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-label { color: #666; font-size: 12px; font-weight: 500; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-card strong { color: #282828; font-size: 27px; font-weight: 700; line-height: 1.3; font-variant-numeric: tabular-nums; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-card.warning strong { color: #9a5318; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-stat-foot { color: #858585; font-size: 10px; line-height: 1.45; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-card { min-width: 0; overflow: hidden; border: 1px solid #dfdada; border-radius: 9px; background: #fff; box-shadow: 0 1px 4px #00000008; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 20px 14px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-card-heading h3 { margin: 0 0 4px; color: #303030; font-size: 16px; font-weight: 700; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-card-heading p { margin: 0; color: #777; font-size: 11px; line-height: 1.5; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-result-count { flex-shrink: 0; color: #777; font-size: 11px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { display: grid; grid-template-columns: minmax(190px, 1.5fr) minmax(160px, 1fr) minmax(130px, .7fr) minmax(130px, .7fr) auto; align-items: end; gap: 12px; padding: 15px 20px 18px; border-top: 1px solid #eee9e9; border-bottom: 1px solid #eee9e9; background: #fcfbfb; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-search-group { display: flex; min-width: 0; align-items: flex-end; gap: 8px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-search-group .access-attempts-search-field { flex: 1 1 auto; min-width: 0; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-search-group .access-attempts-search-submit { flex: 0 0 auto; min-height: 39px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form label { display: flex; min-width: 0; flex-direction: column; gap: 6px; color: #555; font-size: 11px; font-weight: 600; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form input,
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form select { width: 100%; min-width: 0; min-height: 39px; padding: 8px 10px; border: 1px solid #d6d1d1; border-radius: 5px; outline: none; background: #fff; color: #303030; font: inherit; font-size: 12px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form input:focus,
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form select:focus { border-color: #a51414; box-shadow: 0 0 0 2px #a5141414; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-actions { display: flex; align-items: center; gap: 7px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { grid-template-columns: minmax(220px, 1.5fr) minmax(180px, 1fr) auto; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-button { display: inline-flex; align-items: center; justify-content: center; min-height: 37px; padding: 8px 12px; border: 1px solid transparent; border-radius: 5px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .15s ease, border-color .15s ease; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-button.primary { border-color: #a51414; background: #a51414; color: #fff; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-button.primary:hover { border-color: #850d0d; background: #850d0d; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-button.secondary { border-color: #d8d2d2; background: #fff; color: #555; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-button.secondary:hover { background: #f6f3f3; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-date-cell { min-width: 105px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-date-cell strong,
+:where([data-css~="access-attempts-styles"]) .access-attempts-date-cell span,
+:where([data-css~="access-attempts-styles"]) .access-attempts-primary-text,
+:where([data-css~="access-attempts-styles"]) .access-attempts-secondary-text { display: block; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-date-cell strong,
+:where([data-css~="access-attempts-styles"]) .access-attempts-primary-text { color: #343434; font-size: 11px; font-weight: 600; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-date-cell span,
+:where([data-css~="access-attempts-styles"]) .access-attempts-secondary-text { margin-top: 3px; color: #858080; font-size: 10px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-action-tag { display: inline-block; padding: 5px 8px; border: 1px solid #e8c9c7; border-radius: 4px; background: #f7eaea; color: #a60700; font-size: 10px; font-weight: 600; white-space: nowrap; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-description-cell { min-width: 230px; max-width: 380px; line-height: 1.55; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-failure-count { display: inline-flex; min-width: 28px; min-height: 25px; align-items: center; justify-content: center; padding: 3px 7px; border-radius: 5px; background: #f4eeee; color: #7d2828; font-weight: 700; font-variant-numeric: tabular-nums; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-status { display: inline-flex; align-items: center; padding: 5px 8px; border: 1px solid transparent; border-radius: 4px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-status.locked { border-color: #e8c2c0; background: #f2dad9; color: #a60700; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-status.clear { border-color: #e5dddd; background: #f7f4f4; color: #625858; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-client-cell { min-width: 190px; max-width: 260px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-client-cell span,
+:where([data-css~="access-attempts-styles"]) .access-attempts-client-cell small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-client-cell span { color: #444; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-client-cell small { margin-top: 4px; color: #888; font-size: 9px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-reset-button { min-height: 32px; padding: 6px 9px; border-color: #dfcaca; background: #fff; color: #943333; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-reset-button:hover { background: #fbf0f0; border-color: #cfa7a7; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-empty-state { display: grid; justify-items: center; gap: 7px; padding: 42px 18px; text-align: center; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-empty-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #f7eeee; color: #9b2828; font-size: 20px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-empty-state strong { color: #404040; font-size: 13px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-empty-state p { margin: 0; color: #888; font-size: 11px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-axes-note { display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; border-bottom: 1px solid #eee9e9; background: #fcfbfb; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-note-icon { display: inline-grid; width: 18px; height: 18px; flex-shrink: 0; place-items: center; border: 1px solid #d9c3c3; border-radius: 50%; color: #8a3838; font-size: 11px; font-weight: 700; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-axes-note p { margin: 0; color: #767070; font-size: 10px; line-height: 1.55; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-messages { display: grid; gap: 7px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-message { padding: 10px 13px; border: 1px solid #ddd; border-radius: 5px; background: #fff; color: #444; font-size: 12px; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-message.success { border-color: #c8dfce; background: #f4faf5; color: #285f37; }
+:where([data-css~="access-attempts-styles"]) .access-attempts-message.error { border-color: #e3c4c4; background: #fff7f7; color: #8d2929; }
 @media (max-width: 1100px) {
-  :where([data-css~="audit-module-styles"]) .audit-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :where([data-css~="audit-module-styles"]) .audit-filter-form.access-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :where([data-css~="audit-module-styles"]) .audit-trail-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  :where([data-css~="audit-module-styles"]) .audit-trail-filter-form .audit-search-group { grid-column: 1 / -1; }
-  :where([data-css~="audit-module-styles"]) .audit-search-field { grid-column: 1 / -1; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-search-field { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
-  :where([data-css~="audit-module-styles"]) .audit-stat-grid { grid-template-columns: 1fr; }
-  :where([data-css~="audit-module-styles"]) .audit-intro { flex-direction: column; }
-  :where([data-css~="audit-module-styles"]) .audit-filter-form { grid-template-columns: 1fr; padding: 13px; }
-  :where([data-css~="audit-module-styles"]) .audit-filter-form.access-filter-form { grid-template-columns: 1fr; }
-  :where([data-css~="audit-module-styles"]) .audit-trail-filter-form { grid-template-columns: 1fr; }
-  :where([data-css~="audit-module-styles"]) .audit-trail-filter-form .audit-search-group { grid-column: auto; }
-  :where([data-css~="audit-module-styles"]) .audit-search-field { grid-column: auto; }
-  :where([data-css~="audit-module-styles"]) .audit-filter-actions { flex-wrap: wrap; }
-  :where([data-css~="audit-module-styles"]) .audit-card-heading { align-items: flex-start; flex-direction: column; padding: 16px 14px 12px; }
-  :where([data-css~="audit-module-styles"]) .audit-tabs { gap: 18px; }
-  :where([data-css~="audit-module-styles"]) .audit-tab { font-size: 12px; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-stat-grid { grid-template-columns: 1fr; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-intro { flex-direction: column; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { grid-template-columns: 1fr; padding: 13px; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-filter-form { grid-template-columns: 1fr; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-search-field { grid-column: auto; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-filter-actions { flex-wrap: wrap; }
+  :where([data-css~="access-attempts-styles"]) .access-attempts-card-heading { align-items: flex-start; flex-direction: column; padding: 16px 14px 12px; }
 }
 
 /* Shared marker for submissions received after their deadline. */
@@ -367,8 +348,8 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
 }
 
 
-/* Audit Trail pagination only. */
-:where([data-css~="audit-module-styles"]) .audit-pagination {
+/* Access Attempts pagination. */
+:where([data-css~="access-attempts-styles"]) .pagination-footer {
     display: flex;
     width: 100%;
     min-width: 0;
@@ -379,7 +360,7 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     padding: 10px 14px;
     border-top: 1px solid #ece8e8;
 }
-:where([data-css~="audit-module-styles"]) .audit-pagination-info {
+:where([data-css~="access-attempts-styles"]) .pagination-footer-info {
     display: flex;
     flex: 1 1 auto;
     align-items: center;
@@ -388,7 +369,7 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     margin: 0;
     line-height: 1.35;
 }
-:where([data-css~="audit-module-styles"]) .audit-pagination-controls {
+:where([data-css~="access-attempts-styles"]) .pagination-footer-controls {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
@@ -397,8 +378,8 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     min-height: 36px;
     margin-left: auto;
 }
-:where([data-css~="audit-module-styles"]) .audit-pagination-controls > *,
-:where([data-css~="audit-module-styles"]) .audit-page-link {
+:where([data-css~="access-attempts-styles"]) .pagination-footer-controls > *,
+:where([data-css~="access-attempts-styles"]) .pagination-link {
     display: inline-flex;
     box-sizing: border-box;
     align-items: center;
@@ -419,18 +400,18 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     white-space: nowrap;
     flex-shrink: 0;
 }
-:where([data-css~="audit-module-styles"]) a.audit-page-link:hover {
+:where([data-css~="access-attempts-styles"]) a.pagination-link:hover {
     border-color: #c9a3a3;
     background: #fbf5f5;
     color: #8f1010;
     text-decoration: none;
 }
-:where([data-css~="audit-module-styles"]) .audit-page-link.disabled {
+:where([data-css~="access-attempts-styles"]) .pagination-link.disabled {
     background: #f8fafc;
     color: #a0a8b4;
     cursor: default;
 }
-:where([data-css~="audit-module-styles"]) .audit-page-current {
+:where([data-css~="access-attempts-styles"]) .pagination-current {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -443,14 +424,14 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     white-space: nowrap;
 }
 @media (max-width: 600px) {
-    :where([data-css~="audit-module-styles"]) .audit-pagination {
+    :where([data-css~="access-attempts-styles"]) .pagination-footer {
         align-items: flex-start;
         flex-direction: column;
         gap: 6px;
         padding: 10px 12px;
     }
-    :where([data-css~="audit-module-styles"]) .audit-pagination-info { min-height: 28px; }
-    :where([data-css~="audit-module-styles"]) .audit-pagination-controls {
+    :where([data-css~="access-attempts-styles"]) .pagination-footer-info { min-height: 28px; }
+    :where([data-css~="access-attempts-styles"]) .pagination-footer-controls {
         width: 100%;
         min-height: 36px;
         justify-content: flex-start;
@@ -1039,25 +1020,4 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
     .period-detail-page .period-requirements-card {
         max-height: 65vh;
     }
-}
-
-
-/* Confirmation dialog for the Audit Trail retention action. */
-:where([data-css~="audit-module-styles"]) .audit-card-heading-actions { display: flex; align-items: center; gap: 12px; }
-:where([data-css~="audit-module-styles"]) .audit-button.danger { border-color: var(--portal-red-700); background: var(--portal-red-700); color: #fff; }
-:where([data-css~="audit-module-styles"]) .audit-button.danger:hover { border-color: var(--portal-red-800); background: var(--portal-red-800); }
-:where([data-css~="audit-module-styles"]) .audit-delete-modal[hidden] { display: none; }
-:where([data-css~="audit-module-styles"]) .audit-delete-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
-:where([data-css~="audit-module-styles"]) .audit-delete-backdrop { position: absolute; inset: 0; background: rgba(31, 25, 25, .58); }
-:where([data-css~="audit-module-styles"]) .audit-delete-dialog { position: relative; width: min(430px, 100%); padding: 28px 30px 24px; border: 1px solid #e4d4d4; border-radius: 12px; background: #fff; box-shadow: 0 20px 50px rgba(35, 18, 18, .25); text-align: center; }
-:where([data-css~="audit-module-styles"]) .audit-delete-icon { display: grid; width: 46px; height: 46px; margin: 0 auto 14px; place-items: center; border: 4px solid #f7d8d8; border-radius: 50%; background: #b91c1c; color: #fff; font-size: 1.35rem; font-weight: 700; }
-:where([data-css~="audit-module-styles"]) .audit-delete-dialog h2 { margin: 0; color: #2b2020; font-size: 1.25rem; }
-:where([data-css~="audit-module-styles"]) .audit-delete-dialog p { max-width: 340px; margin: 9px auto 22px; color: #656060; font-size: .86rem; line-height: 1.55; }
-:where([data-css~="audit-module-styles"]) .audit-delete-actions { display: flex; justify-content: center; gap: 10px; }
-:where([data-css~="audit-module-styles"]) .audit-delete-actions form { margin: 0; }
-:where([data-css~="audit-module-styles"]) body.audit-delete-open { overflow: hidden; }
-@media (max-width: 700px) {
-  :where([data-css~="audit-module-styles"]) .audit-card-heading-actions { flex-wrap: wrap; }
-  :where([data-css~="audit-module-styles"]) .audit-delete-dialog { padding: 24px 20px 20px; }
-  :where([data-css~="audit-module-styles"]) .audit-delete-actions { flex-wrap: wrap; }
 }

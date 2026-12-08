@@ -239,11 +239,13 @@ def ensure_default_roles():
         if group_created:
             group.permissions.set(permissions.filter(codename__in=DEFAULT_ROLE_PERMISSIONS[role_code]))
 
-    # Keep the new Audit Trail page available to every built-in Admin role,
-    # including installations where the Admin group already existed.
-    audit_permission = permissions.filter(codename='access_audit_trail').first()
-    if audit_permission:
-        groups['ADMIN'].permissions.add(audit_permission)
+    access_attempts_permission = permissions.filter(codename='access_attempts_module').first()
+
+    if access_attempts_permission:
+        if access_attempts_permission.name != 'Access Attempts':
+            access_attempts_permission.name = 'Access Attempts'
+            access_attempts_permission.save(update_fields=['name'])
+        groups['ADMIN'].permissions.add(access_attempts_permission)
 
     ensure_default_user_management_rules()
     return groups

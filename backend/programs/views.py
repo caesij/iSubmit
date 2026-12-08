@@ -10,8 +10,6 @@ from django.views.decorators.http import require_http_methods
 
 
 from accounts.decorators import access_required
-from audits.models import AuditEvent
-from audits.services import record_audit_event
 from programs.models import Program, ProgramSection, ProgramCourse
 from submissions.models import ClassAssignment, Course
 from programs.forms import (
@@ -55,12 +53,6 @@ def add_program(request):
 
     if form.is_valid():
         program = form.save()
-        record_audit_event(
-            action=AuditEvent.Action.PROGRAM_CREATE,
-            description=f'Created program {program.program_name}.',
-            request=request,
-            target=program,
-        )
         messages.success(request, 'Program added successfully.')
     else:
         messages.error(request, form.errors.as_text())
@@ -77,12 +69,6 @@ def update_program(request, program_id):
 
     if form.is_valid():
         program = form.save()
-        record_audit_event(
-            action=AuditEvent.Action.PROGRAM_UPDATE,
-            description=f'Updated program {program.program_name}.',
-            request=request,
-            target=program,
-        )
         messages.success(request, 'Program updated successfully.')
     else:
         messages.error(request, form.errors.as_text())
@@ -103,12 +89,6 @@ def delete_program(request, program_id):
             'This program cannot be deleted because requirements are assigned to faculty members.'
         )
     else:
-        record_audit_event(
-            action=AuditEvent.Action.PROGRAM_DELETE,
-            description=f'Deleted program {program.program_name}.',
-            request=request,
-            target=program,
-        )
         program.delete()
         messages.success(request, 'Program deleted successfully.')
 
@@ -165,12 +145,6 @@ def add_program_section(request, program_id):
         section = form.save(commit=False)
         section.program = program
         section.save()
-        record_audit_event(
-            action=AuditEvent.Action.SECTION_CREATE,
-            description=f'Added Year {section.year_level}, Section {section.section} to {program.program_name}.',
-            request=request,
-            target=section,
-        )
 
         academic_year = form.cleaned_data['academic_year']
 
@@ -192,12 +166,6 @@ def update_program_section(request, program_id, section_id):
 
     if form.is_valid():
         section = form.save()
-        record_audit_event(
-            action=AuditEvent.Action.SECTION_UPDATE,
-            description=f'Updated a section in {program.program_name}.',
-            request=request,
-            target=section,
-        )
         messages.success(request, 'Section updated successfully.')
     else:
         messages.error(request, form.errors.as_text())
@@ -221,12 +189,6 @@ def delete_program_section(request, program_id, section_id):
     if in_use:
         messages.error(request, 'This section cannot be deleted because requirements are assigned to faculty members.')
     else:
-        record_audit_event(
-            action=AuditEvent.Action.SECTION_DELETE,
-            description=f'Deleted a section from {program.program_name}.',
-            request=request,
-            target=section,
-        )
         section.delete()
         messages.success(request, 'Section deleted successfully.')
 
@@ -245,12 +207,6 @@ def attach_program_course(request, program_id):
         program_course = form.save(commit=False)
         program_course.program = program
         program_course.save()
-        record_audit_event(
-            action=AuditEvent.Action.PROGRAM_COURSE_ATTACH,
-            description=f'Added {program_course.course.code} to {program.program_name}.',
-            request=request,
-            target=program_course,
-        )
 
         messages.success(request, 'Course added to program successfully.')
     else:
@@ -270,12 +226,6 @@ def remove_program_course(request, program_id, program_course_id):
     if in_use:
         messages.error(request, 'This course cannot be removed because requirements are assigned to faculty members.')
     else:
-        record_audit_event(
-            action=AuditEvent.Action.PROGRAM_COURSE_REMOVE,
-            description=f'Removed {program_course.course.code} from {program.program_name}.',
-            request=request,
-            target=program_course,
-        )
         program_course.delete()
         messages.success(request, 'Course removed from program successfully.')
 
@@ -310,12 +260,6 @@ def add_course(request):
 
     if form.is_valid():
         course = form.save()
-        record_audit_event(
-            action=AuditEvent.Action.COURSE_CREATE,
-            description=f'Created course {course.code}.',
-            request=request,
-            target=course,
-        )
         messages.success(request, 'Course added successfully.')
     else:
         messages.error(request, form.errors.as_text())
@@ -332,12 +276,6 @@ def update_course(request, course_id):
 
     if form.is_valid():
         course = form.save()
-        record_audit_event(
-            action=AuditEvent.Action.COURSE_UPDATE,
-            description=f'Updated course {course.code}.',
-            request=request,
-            target=course,
-        )
 
         new_classification = (course.is_ojt, course.has_lab)
 
@@ -365,12 +303,6 @@ def delete_course(request, course_id):
             'This course cannot be deleted because it is used by a program or faculty assignment.'
         )
     else:
-        record_audit_event(
-            action=AuditEvent.Action.COURSE_DELETE,
-            description=f'Deleted course {course.code}.',
-            request=request,
-            target=course,
-        )
         course.delete()
         messages.success(request, 'Course deleted successfully.')
 
