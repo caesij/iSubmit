@@ -127,6 +127,7 @@ def _build_metadata_values(draft, uploaded_file=None):
         'validation_result': {},
         'validation_error': '',
         'validation_completed_at': None,
+        'faculty_reviewed_at': None,
     }
 
 
@@ -206,9 +207,10 @@ def ensure_document_metadata(draft, uploaded_file=None, force_reset=False, metad
         metadata.validation_result = {}
         metadata.validation_error = ''
         metadata.validation_completed_at = None
+        metadata.faculty_reviewed_at = None
         metadata.save(update_fields=[
             'validation_status', 'validation_result', 'validation_error',
-            'validation_completed_at', 'updated_at',
+            'validation_completed_at', 'faculty_reviewed_at', 'updated_at',
         ])
 
     return metadata, False
@@ -437,26 +439,60 @@ def build_rows(user, slots, include_history=True):
     for slot in slots:
         draft = drafts.get(slot.id)
         submission = returned.get(slot.id)
-        rows.append({
+        metadata = metadata_by_draft.get(draft.pk) if draft else None
+        row = {
             'slot': slot,
             'requirement': slot.requirement,
             'draft': draft,
-            'metadata': metadata_by_draft.get(draft.pk) if draft else None,
+            'metadata': metadata,
             'submission': submission,
             'needs_revision_submission': submission,
             'is_resubmission': submission is not None,
             'is_ready': bool(draft and draft.draft_file),
+            'needs_faculty_review': bool(
+                slot.requirement.validation_enabled
+                and metadata
+                and metadata.text_extraction_status == TextExtraction.COMPLETED
+                and metadata.validation_status == ValidationStatus.COMPLETED
+                and metadata.faculty_reviewed_at is None
+            ),
+            'is_processing': bool(
+                draft
+                and draft.draft_file
+                and (
+                    slot.requirement.text_extraction_enabled
+                    or slot.requirement.validation_enabled
+                )
+                and (
+                    metadata is None
+                    or metadata.text_extraction_status in (
+                        TextExtraction.PENDING,
+                        TextExtraction.PROCESSING,
+                    )
+                    or (
+                        slot.requirement.validation_enabled
+                        and metadata.validation_status in (
+                            ValidationStatus.PENDING,
+                            ValidationStatus.PROCESSING,
+                        )
+                    )
+                )
+            ),
             'can_retry_extraction': bool(
                 draft
                 and draft.draft_file
-                and metadata_by_draft.get(draft.pk)
+                and metadata
                 and (
-                    metadata_by_draft[draft.pk].text_extraction_status
-                    == TextExtraction.FAILED
-                    or is_extraction_stale(metadata_by_draft[draft.pk])
+                    metadata.text_extraction_status == TextExtraction.FAILED
+                    or metadata.validation_status == ValidationStatus.FAILED
+                    or is_extraction_stale(metadata)
                 )
-            )
-        })
+            ),
+        }
+        row['can_submit'] = bool(
+            row['is_ready'] and _submission_block_reason(row) is None
+        )
+        rows.append(row)
         
     return rows
  
@@ -472,6 +508,31 @@ def load_upload_rows(user):
 def _submission_block_reason(row):
     requirement = row['requirement']
     metadata = row['metadata']
+
+    if requirement.validation_enabled:
+        if metadata is None:
+            return 'This document is still being prepared. Please wait for NLP processing to finish.'
+
+        if metadata.text_extraction_status in (TextExtraction.PENDING, TextExtraction.PROCESSING):
+            return 'This document is still being prepared. Please wait for NLP processing to finish.'
+
+        if metadata.text_extraction_status != TextExtraction.COMPLETED:
+            return metadata.text_extraction_error or (
+                'Text extraction could not be completed. Replace the file or retry processing.'
+            )
+
+        if metadata.validation_status in (ValidationStatus.PENDING, ValidationStatus.PROCESSING):
+            return 'NLP processing is still in progress. Please wait before reviewing or submitting this document.'
+
+        if metadata.validation_status != ValidationStatus.COMPLETED:
+            return metadata.validation_error or (
+                'NLP processing could not be completed. Please retry processing before submitting.'
+            )
+
+        if metadata.faculty_reviewed_at is None:
+            return 'Please review this document and select Mark as Reviewed before submitting.'
+
+        return None
 
     if not requirement.text_extraction_enabled:
         return None
@@ -738,39 +799,33 @@ def _send_submission_updates(
 
 def process_submission(request):
     user = request.user
- 
-    posted_ids = {
-        int(value)
-        for value in request.POST.getlist('selected_slots')
-        if value.isdecimal()
-    }
- 
-    slots = get_available_slots(user, slot_ids=posted_ids)
- 
+
+    slot_id = request.POST.get('slot_id', '').strip()
+    if not slot_id.isdecimal():
+        messages.error(request, 'The selected requirement is not available for submission.')
+        return redirect(UPLOAD_PAGE)
+
+    slots = get_available_slots(user, slot_ids={int(slot_id)})
     if not slots:
-        messages.error(request, 'Please select at least one document to submit.')
-        
+        messages.error(request, 'This requirement is no longer available for submission.')
         return redirect(UPLOAD_PAGE)
- 
-    rows = build_rows(user, slots, include_history=False)
- 
-    if not all(row['is_ready'] for row in rows):
-        messages.error(request, 'All selected documents must have an attached file.')
-        
+
+    row = build_rows(user, slots, include_history=False)[0]
+    if not row['is_ready']:
+        messages.error(request, 'Upload a document before submitting this requirement.')
         return redirect(UPLOAD_PAGE)
- 
-    block_reason = next(filter(None, map(_submission_block_reason, rows)), None)
-    
+
+    block_reason = _submission_block_reason(row)
     if block_reason:
         messages.error(request, block_reason)
         return redirect(UPLOAD_PAGE)
- 
+
     was_complete_before = _has_completed_required_submissions(user)
-    new_submission_count = sum(not row['is_resubmission'] for row in rows)
-    resubmission_count = len(rows) - new_submission_count
+    new_submission_count = int(not row['is_resubmission'])
+    resubmission_count = int(row['is_resubmission'])
 
     try:
-        submissions = create_submissions(user, rows)
+        create_submissions(user, [row])
     except Exception:
         logger.exception('Submission failed during final processing.')
         messages.error(
@@ -780,7 +835,6 @@ def process_submission(request):
         
         return redirect(UPLOAD_PAGE)
  
-    request.session['recently_submitted_ids'] = [str(s.id) for s in submissions]
     transaction.on_commit(
         lambda: _send_submission_updates(
             user,
@@ -790,8 +844,8 @@ def process_submission(request):
         )
     )
  
-    messages.success(request, 'Selected documents submitted successfully.')
-    return redirect('faculty_portal:submission_complete')
+    messages.success(request, 'Document submitted successfully.')
+    return redirect(UPLOAD_PAGE)
 
 
 # ---------------------------------------------------------------------------

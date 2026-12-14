@@ -8,7 +8,7 @@ from faculty_portal.views.core.submission_bin_views import (
     remove_document,
     retry_document_extraction,
     resubmit_document,
-    submission_complete,
+    mark_document_reviewed,
     view_document,
 )
 
@@ -45,7 +45,7 @@ __all__ = [
     'remove_document',
     'retry_document_extraction',
     'resubmit_document',
-    'submission_complete',
+    'mark_document_reviewed',
     'view_document',
 
     'submissions_list',

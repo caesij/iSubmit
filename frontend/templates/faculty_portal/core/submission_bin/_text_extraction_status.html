@@ -1,15 +1,16 @@
-{% if not row.requirement.text_extraction_enabled %}
+{% if not row.requirement.text_extraction_enabled and not row.requirement.validation_enabled %}
     <span class="ocr-badge disabled">Disabled</span>
 {% elif row.draft and row.draft.draft_file and row.metadata %}
-    <span class="status-badge text-extraction-status" data-status="{{ row.metadata.text_extraction_status|default:'PENDING' }}">
-        {% if row.metadata.text_extraction_status == 'PENDING' %}
-            Pending
-        {% elif row.metadata.text_extraction_status == 'PROCESSING' %}
-            Processing
-        {% else %}
-            {{ row.metadata.get_text_extraction_status_display|default:'Processing' }}
+    <div class="processing-statuses">
+        <span class="status-badge text-extraction-status" data-status="{{ row.metadata.text_extraction_status }}">
+            Text: {{ row.metadata.get_text_extraction_status_display }}
+        </span>
+        {% if row.requirement.validation_enabled %}
+            <span class="status-badge text-extraction-status" data-status="{{ row.metadata.validation_status }}">
+                NLP: {{ row.metadata.get_validation_status_display }}
+            </span>
         {% endif %}
-    </span>
+    </div>
     {% if row.can_retry_extraction and perms.accounts.retry_document_extraction %}
         <form
             action="{% url 'faculty_portal:retry_document_extraction' row.draft.id %}"
@@ -17,11 +18,7 @@
             class="text-extraction-retry-form"
         >
             {% csrf_token %}
-            <button
-                type="submit"
-                class="text-extraction-retry-button"
-                aria-label="Retry text extraction"
-            >
+            <button type="submit" class="text-extraction-retry-button" aria-label="Retry document processing">
                 Retry
             </button>
         </form>

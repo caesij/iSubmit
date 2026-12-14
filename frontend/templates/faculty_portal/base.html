@@ -7,7 +7,7 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     {% block portal_assets %}{% include 'faculty_portal/_assets.html' with modules=' shared-header-styles ' only %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-11">
+    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=faculty-ui-12">
     <link rel="stylesheet" href="{% static 'css/shared/static-states.css' %}">
     <link id="runtime-values" rel="stylesheet" href="{% static 'css/shared/runtime-values.css' %}">
     <script src="{% static 'js/shared/runtime-values.js' %}"></script>
@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="{% static 'css/shared/dropdowns.css' %}">
     <link rel="stylesheet" href="{% static 'css/shared/back-button.css' %}">
     <link rel="stylesheet" href="{% static 'css/shared/form-focus.css' %}">
-    <link rel="stylesheet" href="{% static 'css/shared/mobile-table-cards.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/mobile-table-cards.css' %}?v=faculty-action-center-20261214-1">
     <script src="{% static 'js/shared/mobile-table-cards.js' %}" defer></script>
 </head>
 
@@ -72,7 +72,7 @@
 
                     <li class="nav-item">
                         <a
-                            class="nav-link {% if request.resolver_match.url_name == 'upload_files' or request.resolver_match.url_name == 'submission_complete' or request.resolver_match.url_name == 'view_uploaded_document' %}active{% endif %}"
+                            class="nav-link {% if request.resolver_match.url_name == 'upload_files' or request.resolver_match.url_name == 'view_uploaded_document' %}active{% endif %}"
                             href="{% url 'faculty_portal:upload_files' %}"
                         >
                             <span class="icon">
@@ -151,7 +151,7 @@
                 <button type="button" class="mobile-nav-toggle" aria-controls="portal-sidebar" aria-expanded="false" aria-label="Open navigation"><span aria-hidden="true">&#9776;</span></button>
                 <div>
                     <div class="topbar-title-wrap">
-                        {% if request.resolver_match.url_name == 'upload_files' or request.resolver_match.url_name == 'submission_complete' or request.resolver_match.url_name == 'view_uploaded_document' %}
+                        {% if request.resolver_match.url_name == 'upload_files' or request.resolver_match.url_name == 'view_uploaded_document' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/Submission Faculty.svg' %}" alt="Submission Bin icon">
                             </span>

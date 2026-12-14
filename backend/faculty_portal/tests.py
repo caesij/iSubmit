@@ -30,7 +30,7 @@ class SupportedUploadTypeTests(SimpleTestCase):
 class SubmissionPreparationTests(SimpleTestCase):
     def _row(self, *, enabled=True, metadata=None):
         return {
-            'requirement': SimpleNamespace(text_extraction_enabled=enabled),
+            'requirement': SimpleNamespace(text_extraction_enabled=enabled, validation_enabled=False),
             'metadata': metadata,
         }
 
@@ -64,6 +64,65 @@ class SubmissionPreparationTests(SimpleTestCase):
         )
 
         self.assertIsNone(_submission_block_reason(self._row(metadata=metadata)))
+
+    def test_nlp_processing_blocks_submission_until_validation_completes(self):
+        row = {
+            'requirement': SimpleNamespace(text_extraction_enabled=False, validation_enabled=True),
+            'metadata': SimpleNamespace(
+                text_extraction_status=DocumentMetadata.TextExtractionStatus.COMPLETED,
+                text_extraction_error='',
+                validation_status=DocumentMetadata.ValidationStatus.PROCESSING,
+                validation_error='',
+                faculty_reviewed_at=None,
+            ),
+        }
+
+        self.assertIn('NLP processing is still in progress', _submission_block_reason(row))
+
+    def test_completed_nlp_requires_faculty_review(self):
+        row = {
+            'requirement': SimpleNamespace(text_extraction_enabled=False, validation_enabled=True),
+            'metadata': SimpleNamespace(
+                text_extraction_status=DocumentMetadata.TextExtractionStatus.COMPLETED,
+                text_extraction_error='',
+                validation_status=DocumentMetadata.ValidationStatus.COMPLETED,
+                validation_error='',
+                faculty_reviewed_at=None,
+            ),
+        }
+
+        self.assertIn('Mark as Reviewed', _submission_block_reason(row))
+
+    def test_reviewed_nlp_document_can_be_submitted(self):
+        row = {
+            'requirement': SimpleNamespace(text_extraction_enabled=False, validation_enabled=True),
+            'metadata': SimpleNamespace(
+                text_extraction_status=DocumentMetadata.TextExtractionStatus.COMPLETED,
+                text_extraction_error='',
+                validation_status=DocumentMetadata.ValidationStatus.COMPLETED,
+                validation_error='',
+                faculty_reviewed_at=object(),
+            ),
+        }
+
+        self.assertIsNone(_submission_block_reason(row))
+
+    def test_failed_nlp_blocks_submission_with_validation_error(self):
+        row = {
+            'requirement': SimpleNamespace(text_extraction_enabled=False, validation_enabled=True),
+            'metadata': SimpleNamespace(
+                text_extraction_status=DocumentMetadata.TextExtractionStatus.COMPLETED,
+                text_extraction_error='',
+                validation_status=DocumentMetadata.ValidationStatus.FAILED,
+                validation_error='The document could not be validated.',
+                faculty_reviewed_at=None,
+            ),
+        }
+
+        self.assertEqual(
+            _submission_block_reason(row),
+            'The document could not be validated.',
+        )
 
     def test_original_filename_uses_metadata_then_storage_name(self):
         draft = SimpleNamespace(draft_file=SimpleNamespace(name='drafts/user_1/revised.pdf'))

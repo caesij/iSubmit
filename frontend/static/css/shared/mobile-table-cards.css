@@ -121,3 +121,76 @@
         flex-wrap: wrap;
     }
 }
+
+/* Faculty Submission Bin: center action controls within each requirement row.
+   The shared submissions rules add a bottom margin to .submission-actions and
+   reset mobile alignment to flex-start; override both here, after shared CSS. */
+html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell > .submission-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell > .submission-actions > form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+}
+
+/* Tablet keeps the table layout; center the action stack within the row. */
+@media screen and (max-width: 760px) and (min-width: 601px) {
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell > .submission-actions {
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .table-card .data-table td.action-cell > .submission-actions > form {
+        justify-content: center;
+    }
+}
+
+/* Phone layout uses cards: keep the Action section full-width and centered. */
+@media screen and (max-width: 600px) {
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container table.mobile-card-table[data-mobile-cards-ready] tbody tr:not([hidden]) > td.action-cell {
+        display: block;
+        grid-column: 1 / -1;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container table.mobile-card-table[data-mobile-cards-ready] tbody tr:not([hidden]) > td.action-cell::before {
+        display: block;
+        width: 100%;
+        text-align: left;
+    }
+
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container table.mobile-card-table[data-mobile-cards-ready] tbody tr:not([hidden]) > td.action-cell > .submission-actions {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container table.mobile-card-table[data-mobile-cards-ready] tbody tr:not([hidden]) > td.action-cell > .submission-actions > form {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+}

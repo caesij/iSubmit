@@ -3,12 +3,11 @@ from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from accounts.decorators import access_required
 from submissions.forms import MAX_UPLOAD_SIZE, MAX_UPLOAD_SIZE_ERROR_MESSAGE
-from submissions.querysets import active_document_queryset
-
 from faculty_portal.helpers.submission_bin import (
     UPLOAD_PAGE,
     cancel_extraction,
@@ -139,27 +138,29 @@ def retry_document_extraction(request, document_id):
     )
 
     if not draft.draft_file:
-        messages.error(request, 'Upload a file before retrying text extraction.')
+        messages.error(request, 'Upload a file before retrying document processing.')
         return redirect(UPLOAD_PAGE)
 
     metadata = DocumentMetadata.objects.filter(draft=draft).only(
         'text_extraction_status',
+        'validation_status',
         'updated_at',
     ).first()
     can_retry = bool(
-        draft.requirement.text_extraction_enabled
+        (draft.requirement.text_extraction_enabled or draft.requirement.validation_enabled)
         and metadata
         and (
             metadata.text_extraction_status == DocumentMetadata.TextExtractionStatus.FAILED
+            or metadata.validation_status == DocumentMetadata.ValidationStatus.FAILED
             or is_extraction_stale(metadata)
         )
     )
     if not can_retry:
-        messages.info(request, 'Text extraction does not currently need a retry.')
+        messages.info(request, 'Document processing does not currently need a retry.')
         return redirect(UPLOAD_PAGE)
 
     retry_extraction(draft)
-    messages.success(request, 'Text extraction was queued again.')
+    messages.success(request, 'Document processing was queued again.')
     
     return redirect(UPLOAD_PAGE)
 
@@ -182,29 +183,40 @@ def resubmit_document(request, submission_id):
     return save_draft_form(
         request,
         draft,
-        success_message='Replacement file uploaded. Select it and submit it when ready.',
+        success_message='Replacement file uploaded. Submit it from its row when it is ready.',
     )
 
 
 @access_required('access_faculty_submission_bin')
-@require_http_methods(['GET'])
-def submission_complete(request):
-    submitted_ids = request.session.pop('recently_submitted_ids', [])
-
-    submitted_documents = list(
-        active_document_queryset()
-        .filter(faculty=request.user, id__in=submitted_ids)
-        .select_related('requirement__period', 'slot__course', 'slot__program')
-        .order_by('-initially_submitted_at')
+@require_http_methods(['POST'])
+def mark_document_reviewed(request, document_id):
+    draft = get_object_or_404(
+        DraftUpload.objects.select_related('requirement'),
+        pk=document_id,
+        faculty=request.user,
     )
 
-    if not submitted_documents:
-        messages.info(request, 'No recent submission to show.')
-        return redirect(UPLOAD_PAGE)
+    if not draft.draft_file or not draft.requirement.validation_enabled:
+        messages.error(request, 'This document does not require an NLP review.')
+        return redirect('faculty_portal:view_uploaded_document', document_id=draft.pk)
 
-    context = {'submitted_documents': submitted_documents}
+    metadata = DocumentMetadata.objects.filter(draft=draft).first()
+    if (
+        metadata is None
+        or metadata.text_extraction_status != DocumentMetadata.TextExtractionStatus.COMPLETED
+        or metadata.validation_status != DocumentMetadata.ValidationStatus.COMPLETED
+    ):
+        messages.error(request, 'NLP processing must finish before this document can be marked as reviewed.')
+        return redirect('faculty_portal:view_uploaded_document', document_id=draft.pk)
 
-    return render(request, f'{TEMPLATE_DIR}/submission_complete.html', context)
+    if metadata.faculty_reviewed_at:
+        messages.info(request, 'This document has already been marked as reviewed.')
+    else:
+        metadata.faculty_reviewed_at = timezone.now()
+        metadata.save(update_fields=['faculty_reviewed_at', 'updated_at'])
+        messages.success(request, 'Document marked as reviewed. You can now submit it from the Submission Bin.')
+
+    return redirect('faculty_portal:view_uploaded_document', document_id=draft.pk)
 
 
 @access_required('access_faculty_submission_bin')
@@ -225,5 +237,12 @@ def view_document(request, document_id):
         'uploaded_document': uploaded_document,
         'metadata': getattr(uploaded_document, 'document_metadata', None),
     }
+    context['can_mark_reviewed'] = bool(
+        context['metadata']
+        and uploaded_document.requirement.validation_enabled
+        and context['metadata'].text_extraction_status == DocumentMetadata.TextExtractionStatus.COMPLETED
+        and context['metadata'].validation_status == DocumentMetadata.ValidationStatus.COMPLETED
+        and context['metadata'].faculty_reviewed_at is None
+    )
 
     return render(request, f'{TEMPLATE_DIR}/view_uploaded_document.html', context)

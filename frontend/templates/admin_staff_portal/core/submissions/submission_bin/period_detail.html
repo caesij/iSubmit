@@ -40,7 +40,7 @@
             </div>
 
             <div class="period-actions">
-                <a href="{% url 'admin_staff_portal:edit_period' period.id %}" class="period-button period-button-primary"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</a>
+                <a href="{% url 'admin_staff_portal:edit_period' period.id %}" class="period-button"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</a>
 
                 <form action="{% url 'admin_staff_portal:toggle_period_status' period.id %}" method="POST">
                     {% csrf_token %}

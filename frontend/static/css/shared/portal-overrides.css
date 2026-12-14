@@ -2324,22 +2324,28 @@ html[data-portal="admin-staff"] .content-shell .role-filter-actions > button {
 /* Faculty Submission filters: one aligned row of controls, with responsive wrapping. */
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters { padding: 18px; }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    display: grid;
+    grid-template-columns: minmax(250px, 1.8fr) repeat(3, minmax(170px, 1fr)) auto;
+    align-items: end;
     gap: 12px;
+    width: 100%;
+    min-width: 0;
 }
-html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex: 1 1 320px; min-width: 0; }
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field,
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap {
+    width: 100%;
+    min-width: 0;
+}
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: 8px;
+    min-width: 0;
 }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-controls .btn-search {
     grid-column: auto;
 }
-html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 0 1 150px; min-width: 140px; }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters label {
     display: block;
     margin: 0 0 6px;
@@ -2371,6 +2377,7 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters .search-ico
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(input, select) {
     box-sizing: border-box;
     width: 100%;
+    min-width: 0;
     height: 42px;
     margin: 0;
     padding: 9px 12px;
@@ -2378,7 +2385,12 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(input, 
     border-radius: 7px;
     background: #fff;
     font: inherit;
-    font-size: 14px;
+    font-size: 13px;
+}
+html[data-portal="admin-staff"] .content-shell .faculty-list-filters select {
+    line-height: normal;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search input { padding-left: 40px; }
 html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(.btn-search, .btn-clear) {
@@ -2394,9 +2406,34 @@ html[data-portal="admin-staff"] .content-shell .faculty-list-filters :is(.btn-se
     white-space: nowrap;
     font-size: 14px;
 }
-@media (max-width: 600px) {
-    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field { flex-basis: 100%; }
-    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap { flex: 0 0 100%; min-width: 0; }
+@media (max-width: 1180px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field {
+        grid-column: span 2;
+    }
+}
+@media (max-width: 760px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field {
+        grid-column: 1 / -1;
+    }
+}
+@media (max-width: 520px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .faculty-search-field,
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .select-wrap,
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .btn-clear {
+        grid-column: 1;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-list-filters .btn-clear {
+        justify-self: start;
+    }
 }
 
 /* Reserve a separate icon slot so search text cannot overlap it. */
@@ -2437,8 +2474,7 @@ html[data-portal="admin-staff"] #faculty-submission-search {
 
 
 /* Faculty Submission Bin header styling. */
-html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th,
-html[data-css~="submission-complete-page"] .content-shell .submission-complete-page .data-table thead th {
+html[data-css~="upload-files-page"] .content-shell .upload-table-scroll .data-table thead th {
     border-bottom: 1px solid #e5cccc;
     background: #f3dada;
     color: #111;
@@ -3521,17 +3557,213 @@ html[data-portal] .content-shell .file-view-page .file-view-review-item { margin
 html[data-portal] .content-shell .file-view-page .file-view-review-item .when { color: #667085; font-size: 12px; }
 html[data-portal] .content-shell .file-view-page .dfv-status-box { display: block; padding: 0; background: transparent; }
 html[data-portal] .content-shell .file-view-page .dfv-status-check { display: none; }
-html[data-portal] .content-shell .file-view-page .validation-results-card { max-height: 420px; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; scrollbar-color: #cbd0d8 transparent; }
-html[data-portal] .content-shell .file-view-page .file-validation-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 0 10px; padding: 14px; border: 1px solid #e1e5eb; border-radius: 8px; background: #f7f8fa; }
-html[data-portal] .content-shell .file-view-page .file-validation-label { color: #667085; font-size: 12px; }
-html[data-portal] .content-shell .file-view-page .file-validation-status { padding: 3px 8px; border-radius: 4px; background: #eef0f3; color: #475467; font-size: 12px; font-weight: 600; }
+html[data-portal] .content-shell .file-view-page .validation-results-card {
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+    scrollbar-color: #cbd0d8 transparent;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 11px 12px;
+    border: 1px solid #e1e5eb;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-summary-item {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    min-width: 0;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-summary-label {
+    color: #667085;
+    font-size: 11px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-summary-value {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-outcome {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: 24px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: #eef0f3;
+    color: #475467;
+    font-size: 12px;
+    font-weight: 700;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-outcome.is-passed { background: #d9f3e5; color: #17663a; }
+html[data-portal] .content-shell .file-view-page .file-validation-outcome.is-review { background: #fff3cd; color: #855d00; }
+html[data-portal] .content-shell .file-view-page .file-validation-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-width: 0;
+    margin: 0 0 12px;
+    padding: 14px;
+    border: 1px solid #e1e5eb;
+    border-radius: 9px;
+    background: #fff;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-row:last-child { margin-bottom: 0; }
+html[data-portal] .content-shell .file-view-page .file-validation-row-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-field-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    min-width: 0;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-label {
+    margin: 0;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-requirement-type {
+    color: #98a2b3;
+    font-size: 11px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-status {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: 24px;
+    padding: 3px 9px;
+    border-radius: 5px;
+    background: #eef0f3;
+    color: #475467;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+}
 html[data-portal] .content-shell .file-view-page .file-validation-status.is-found { background: #d9f3e5; color: #17663a; }
 html[data-portal] .content-shell .file-view-page .file-validation-status.is-missing { background: #fee2e2; color: #9f2020; }
 html[data-portal] .content-shell .file-view-page .file-validation-status.is-review { background: #fff3cd; color: #855d00; }
-html[data-portal] .content-shell .file-view-page .file-validation-value { color: #344054; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-html[data-portal] .content-shell .file-view-page .file-validation-confidence { color: #667085; font-size: 11px; }
-html[data-portal] .content-shell .file-view-page .file-validation-candidates { display: grid; gap: 4px; font-size: 12px; overflow-wrap: anywhere; }
-html[data-portal] .content-shell .file-view-page .file-validation-message { margin: 12px 0 0; color: #9f2020; font-size: 12px; overflow-wrap: anywhere; }
+html[data-portal] .content-shell .file-view-page .file-validation-detected-value {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+    padding-top: 2px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-value-label {
+    color: #667085;
+    font-size: 11px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-value {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-confidence {
+    color: #667085;
+    font-size: 11px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-recheck {
+    min-width: 0;
+    margin-top: 2px;
+    padding: 12px;
+    border: 1px solid #f0dcae;
+    border-left: 3px solid #d7a33d;
+    border-radius: 7px;
+    background: #fffaf0;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-recheck-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    color: #755313;
+    font-size: 12px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-recheck-heading span {
+    color: #987333;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-recheck-description {
+    margin: 7px 0 0;
+    color: #66563a;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-candidates {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-candidates-title {
+    color: #755313;
+    font-size: 11px;
+    font-weight: 700;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-candidate {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 12px;
+    min-width: 0;
+    padding: 8px 9px;
+    border: 1px solid #f0e5ce;
+    border-radius: 6px;
+    background: #fff;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-candidate-text {
+    min-width: 0;
+    color: #344054;
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-candidate-confidence {
+    flex: 0 0 auto;
+    color: #667085;
+    font-size: 10px;
+    white-space: nowrap;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-empty,
+html[data-portal] .content-shell .file-view-page .file-validation-global-message {
+    margin: 10px 0 0;
+    padding: 11px 12px;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #475467;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-global-message {
+    border-color: #f0dcae;
+    background: #fffaf0;
+    color: #755313;
+}
+html[data-portal] .content-shell .file-view-page .file-validation-global-message p { margin: 4px 0 0; }
 @media (max-width: 1000px) {
     html[data-portal] .content-shell .file-view-page .file-view-grid { grid-template-columns: minmax(0, 1fr); }
     html[data-portal] .content-shell .file-view-page .file-view-body { height: min(640px, 70vh); }
@@ -3657,3 +3889,261 @@ html[data-portal] .content-shell .filter-clear-button.filter-clear-button.filter
     outline: 2px solid #8f1d1d;
     outline-offset: 2px;
 }
+
+/* Dashboard metric cards are navigable on every portal. */
+:where([data-css~="management-dashboard"], [data-css~="reviewer-dashboard-page"], [data-css~="dashboard-page"]) a.stat-card-link {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+:where([data-css~="management-dashboard"], [data-css~="reviewer-dashboard-page"], [data-css~="dashboard-page"]) a.stat-card-link:hover {
+    color: inherit;
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(15, 23, 42, 0.09);
+}
+
+:where([data-css~="management-dashboard"], [data-css~="reviewer-dashboard-page"], [data-css~="dashboard-page"]) a.stat-card-link:focus-visible {
+    outline: 2px solid #A60700;
+    outline-offset: 3px;
+}
+
+
+/* Faculty review confirmation: keep the prompt calm and the action centered. */
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 18px 16px;
+    border: 1px solid #e1e5eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: var(--ui-shadow);
+    text-align: center;
+}
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-help {
+    max-width: 38rem;
+    margin: 0 auto;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.55;
+    text-align: center;
+}
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: min(100%, 240px);
+    min-height: 42px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    border: 1px solid #A60700;
+    border-radius: 6px;
+    background: #A60700;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+}
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-button:hover {
+    border-color: #850600;
+    background: #850600;
+}
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-button:focus-visible {
+    outline: 2px solid #A60700;
+    outline-offset: 3px;
+}
+html[data-portal="faculty"] .content-shell .file-view-page .faculty-reviewed-note {
+    text-align: center;
+}
+
+/* Submit and Replace share one physical footprint on the faculty upload list. */
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .submission-replace-button,
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex: 0 0 99px;
+    width: 99px;
+    min-width: 99px;
+    height: 32px;
+    min-height: 32px;
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-family: "Poppins", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+}
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .submission-replace-button {
+    border: 1px solid #6b7280;
+    background: #fff;
+    color: #6b7280;
+    cursor: pointer;
+}
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .submission-replace-button:hover {
+    border-color: #4b5563;
+    background: #f9fafb;
+    color: #4b5563;
+}
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row {
+    border: 1px solid #A60700;
+    background: #A60700;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row:hover:not(:disabled) {
+    border-color: #850600;
+    background: #850600;
+}
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row:disabled,
+html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row[aria-disabled="true"] {
+    border-color: #d1d5db;
+    background: #d1d5db;
+    color: #6b7280;
+    cursor: not-allowed;
+    opacity: 1;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    html[data-portal="faculty"] .content-shell .file-view-page .file-validation-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    html[data-portal="faculty"] .content-shell .file-view-page .validation-results-card {
+        max-height: none;
+        overflow: visible;
+        scrollbar-gutter: auto;
+    }
+    html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-action {
+        padding: 16px 14px;
+    }
+    html[data-portal="faculty"] .content-shell .file-view-page .faculty-review-button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 600px) {
+    html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions {
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+    html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions form {
+        justify-content: stretch;
+        width: 100%;
+        min-width: 0;
+    }
+    html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .submission-replace-button,
+    html[data-portal="faculty"] .content-shell .submission-bin-container .submission-actions .btn-submit-row {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        min-height: 44px;
+        font-size: 12px;
+    }
+    html[data-portal="faculty"] .content-shell .file-view-page .file-validation-candidate {
+        flex-direction: column;
+        gap: 3px;
+    }
+}
+
+/* Submission period actions: keep the Edit link and status form button identical. */
+html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > form {
+    display: flex;
+    flex: 0 0 92px;
+    width: 92px;
+    min-width: 0;
+    margin: 0;
+}
+
+html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > .period-button,
+html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > form > .period-button {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 92px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 92px;
+    min-width: 92px;
+    max-width: 92px;
+    height: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid #ad0800;
+    border-radius: 5px;
+    background: #ad0800;
+    color: #fff;
+    appearance: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: normal;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions .period-button img {
+    display: block;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    filter: brightness(0) invert(1);
+}
+
+html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions .period-button:hover {
+    border-color: #850600;
+    background: #850600;
+    color: #fff;
+    box-shadow: 0 2px 5px #a6070033;
+}
+
+@media (max-width: 700px) {
+    html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > form {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > .period-button,
+    html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions > form > .period-button {
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        height: 44px;
+        min-height: 44px;
+        max-height: 44px;
+    }
+}
+

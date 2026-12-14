@@ -79,7 +79,7 @@
             const id = opener.closest('tr').dataset.rowId;
             opener = [...rows.querySelectorAll('tr[data-row-id]')].find(row => row.dataset.rowId === id)?.querySelector('[data-edit-requirement]');
             dialog.close();
-            document.querySelector('.requirement-save-status').textContent = 'Requirement saved.';
+            window.showPortalMessage('Requirement saved.', 'success');
         } catch (error) {
             errorBox.textContent = error.message;
             errorBox.hidden = false;

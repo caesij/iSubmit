@@ -706,6 +706,7 @@ class DocumentMetadata(models.Model):
     validation_result = models.JSONField(default=dict, blank=True)
     validation_error = models.TextField(blank=True)
     validation_completed_at = models.DateTimeField(null=True, blank=True)
+    faculty_reviewed_at = models.DateTimeField(null=True, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -741,12 +742,25 @@ class DocumentMetadata(models.Model):
 
     @property
     def is_ready_for_submission(self):
+        extraction_required = (
+            self.requirement.text_extraction_enabled
+            or self.requirement.validation_enabled
+        )
         text_extraction_ready = (
-            not self.requirement.text_extraction_enabled
+            not extraction_required
             or self.text_extraction_status == self.TextExtractionStatus.COMPLETED
         )
 
-        return text_extraction_ready
+        if not text_extraction_ready:
+            return False
+
+        if self.requirement.validation_enabled:
+            return (
+                self.validation_status == self.ValidationStatus.COMPLETED
+                and self.faculty_reviewed_at is not None
+            )
+
+        return True
 
     def __str__(self):
         return f'Metadata for {self.original_filename or self.requirement.requirement_title}'
