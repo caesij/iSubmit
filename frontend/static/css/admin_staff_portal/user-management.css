@@ -44,3 +44,36 @@
 }
 
 
+
+
+/* Keep the User Management search action attached to the search field. */
+:where([data-css~="user-directory-styles"]) .user-management-page .user-search-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+:where([data-css~="user-directory-styles"]) .user-management-page .user-search-controls input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+:where([data-css~="user-directory-styles"]) .user-management-page .user-search-controls .user-search-submit {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 92px;
+  margin: 0;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+@media (max-width: 650px) {
+    :where([data-css~="user-directory-styles"]) .user-management-page .table-toolbar .filters {
+        align-items: stretch;
+    }
+
+    :where([data-css~="user-directory-styles"]) .user-management-page .filters .search-field,
+    :where([data-css~="user-directory-styles"]) .user-management-page .filters .status-filter {
+        width: 100%;
+    }
+}

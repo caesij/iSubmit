@@ -36,66 +36,13 @@
         </div>
     </div>
 
-    <div class="tab-nav">
-        <a
-            href="{% url 'faculty_portal:upload_files' %}"
-            class="tab-link active"
-        >
-            Upload Files
-        </a>
-
-        <a
-            href="{% url 'faculty_portal:submission_complete' %}"
-            class="tab-link"
-        >
-            Submitted Files
-        </a>
-    </div>
-
-    <div class="step-card">
-
-        <div class="step-item active">
-            <span class="step-circle">1</span>
-            <div>
-                <div class="step-title">Upload Files</div>
-                <div class="step-sub">Upload your document</div>
-            </div>
-        </div>
-
-        <div class="step-divider"></div>
-
-        <div class="step-item">
-            <span class="step-circle">2</span>
-            <div>
-                <div class="step-title">Submission Complete</div>
-                <div class="step-sub">
-                    Your document has been submitted for review
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <h2 class="section-title">Step 1. Upload Files</h2>
+    <h2 class="section-title">Upload Documents</h2>
 
     <p class="section-desc">
-        Upload a file first, then select its checkbox to include it in your submission.
+        Upload each required document, review it when NLP processing is enabled, then submit it directly from its row.
     </p>
 
     <p class="upload-size-limit"><strong>File size limit:</strong> 10 MB per file.</p>
-
-    <form
-        id="selection-form"
-        action="{% url 'faculty_portal:upload_files' %}"
-        method="post"
-    >
-        {% csrf_token %}
-        <input
-            type="hidden"
-            name="action"
-            value="submit"
-        >
-    </form>
 
     <div class="table-card">
 
@@ -111,20 +58,12 @@
 
             <thead>
                 <tr>
-                    <th>
-                        <input
-                            type="checkbox"
-                            aria-label="Select all"
-                            id="select-all-requirements"
-                            form="selection-form"
-                        >
-                    </th>
-                    <th>Bin Title</th>
+                    <th>Requirement</th>
                     <th>For</th>
                     <th>Deadline</th>
                     <th>Status</th>
                     <th>File</th>
-                    <th>Text Extraction</th>
+                    <th>Processing</th>
                     <th class="action-heading">Action</th>
                 </tr>
             </thead>
@@ -143,21 +82,9 @@
         <div class="info-note">
             <span class="info-icon">ⓘ</span>
             <p>
-                You can upload one or more documents. You may continue even if some bins are empty.
+                Each document is submitted individually. Requirements with NLP enabled must finish processing and be marked as reviewed before submission is available.
             </p>
         </div>
-
-        <button
-            type="submit"
-            form="selection-form"
-            id="submit-selected-documents"
-            class="btn-continue"
-        >
-            Continue to Step 2 &rarr;
-        </button>
-        <p class="submission-readiness" id="submission-readiness" aria-live="polite">
-            Select documents to check whether they are ready for final submission.
-        </p>
 
     </div>
 
@@ -167,29 +94,6 @@
     <div class="upload-loading-card">
         <span class="upload-spinner" aria-hidden="true"></span>
         <span>Uploading file...</span>
-    </div>
-</div>
-
-<div
-    class="submission-confirmation"
-    id="remove-file-confirmation"
-    hidden
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="remove-file-confirmation-title"
->
-    <div class="submission-confirmation-card">
-        <div class="submission-confirmation-icon" aria-hidden="true">!</div>
-        <h2 id="remove-file-confirmation-title">Remove uploaded file?</h2>
-        <p>This file will be removed from your submission bin. You can upload it again later.</p>
-        <div class="submission-confirmation-actions">
-            <button type="button" class="confirmation-cancel" id="cancel-remove-file">
-                Keep File
-            </button>
-            <button type="button" class="confirmation-remove" id="confirm-remove-file">
-                Remove File
-            </button>
-        </div>
     </div>
 </div>
 

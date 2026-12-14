@@ -1,26 +1,91 @@
 {% load core_extras %}
 {% if metadata and metadata.requirement.validation_enabled %}
 <section class="file-view-card validation-results-card" role="region" aria-label="Validation results" tabindex="0">
-    <h2>Validation</h2>
-    <div class="file-view-detail"><span class="label">Processing</span><span class="value">{{ metadata.get_validation_status_display }}</span></div>
-    {% for name, field in metadata.validation_result.fields.items %}
-        <div class="file-validation-row">
-            <span class="file-validation-label">{{ name|title }}</span>
-            <span class="file-validation-status {% if field.state == 'found' or field.found %}is-found{% elif field.state == 'uncertain' or field.state == 'ambiguous' %}is-review{% elif field.required %}is-missing{% endif %}">
-                {% if field.state == 'found' or field.found %}Found{% elif field.state == 'uncertain' %}Needs Review{% elif field.state == 'ambiguous' %}Ambiguous{% elif field.required %}Missing{% else %}Not provided (optional){% endif %}
-            </span>
-            {% if field.best %}
-                <span class="file-validation-value">{{ field.best.text }}</span>
-                <span class="file-validation-confidence">Confidence {{ field.confidence|floatformat:2 }}</span>
-            {% else %}
-                {% for candidate in field.candidates %}{% if candidate.reliable %}<span class="file-validation-value">{{ candidate.text }}</span><span class="file-validation-confidence">Confidence {{ candidate.confidence|floatformat:2 }}</span>{% endif %}{% endfor %}
-            {% endif %}
-            {% if field.state == 'ambiguous' and field.candidates|length > 1 %}
-                <div class="file-validation-candidates"><strong>Possible values</strong>{% for candidate in field.candidates %}<span>{{ candidate.text }} ({{ candidate.confidence|floatformat:2 }})</span>{% endfor %}</div>
-            {% endif %}
+    <h2>Validation results</h2>
+
+    <div class="file-validation-summary" aria-live="polite">
+        <div class="file-validation-summary-item">
+            <span class="file-validation-summary-label">NLP processing</span>
+            <strong class="file-validation-summary-value">{{ metadata.get_validation_status_display }}</strong>
         </div>
+        <div class="file-validation-summary-item">
+            <span class="file-validation-summary-label">Validation outcome</span>
+            <strong class="file-validation-outcome {% if metadata.validation_result.status == 'PASSED' %}is-passed{% elif metadata.validation_result.status == 'REVIEW' %}is-review{% endif %}">
+                {% if metadata.validation_result.status == 'PASSED' %}Passed{% elif metadata.validation_result.status == 'REVIEW' %}Needs review{% else %}Awaiting result{% endif %}
+            </strong>
+        </div>
+    </div>
+
+    {% for name, field in metadata.validation_result.fields.items %}
+        <article class="file-validation-row" aria-label="{{ name|title }} validation result">
+            <div class="file-validation-row-header">
+                <div class="file-validation-field-heading">
+                    <h3 class="file-validation-label">{{ name|title }}</h3>
+                    <span class="file-validation-requirement-type">{% if field.required %}Required{% else %}Optional{% endif %}</span>
+                </div>
+                <span class="file-validation-status {% if field.state == 'found' or field.found %}is-found{% elif field.state == 'uncertain' or field.state == 'ambiguous' %}is-review{% elif field.required %}is-missing{% endif %}">
+                    {% if field.state == 'found' or field.found %}Found{% elif field.state == 'uncertain' %}Check value{% elif field.state == 'ambiguous' %}Choose a value{% elif field.required %}Not found{% else %}Not provided{% endif %}
+                </span>
+            </div>
+
+            {% if field.state == 'found' and field.best %}
+                <div class="file-validation-detected-value">
+                    <span class="file-validation-value-label">Detected value</span>
+                    <strong class="file-validation-value">{{ field.best.text }}</strong>
+                    <span class="file-validation-confidence">Match confidence: {{ field.confidence|floatformat:2 }}</span>
+                </div>
+            {% endif %}
+
+            {% for item in metadata.validation_result.recheck %}
+                {% if item.field == name %}
+                    <section class="file-validation-recheck" aria-label="Re-check {{ name|title }}">
+                        <div class="file-validation-recheck-heading">
+                            <strong>Re-check this field</strong>
+                            <span>Needs your attention</span>
+                        </div>
+
+                        {% if field.candidates %}
+                            {% if field.state == 'ambiguous' %}
+                                <p class="file-validation-recheck-description">Several values may match this requirement. Compare the options with the document and confirm the correct value.</p>
+                            {% elif field.state == 'uncertain' %}
+                                <p class="file-validation-recheck-description">A possible match was found, but it could not be confirmed automatically. Check the options against the document.</p>
+                            {% else %}
+                                <p class="file-validation-recheck-description">Check these possible matches against the document before continuing.</p>
+                            {% endif %}
+                            <div class="file-validation-candidates">
+                                <span class="file-validation-candidates-title">Possible values</span>
+                                {% for candidate in field.candidates %}
+                                    <div class="file-validation-candidate">
+                                        <span class="file-validation-candidate-text">{{ candidate.text }}</span>
+                                        <span class="file-validation-candidate-confidence">{{ candidate.confidence|floatformat:2 }} confidence</span>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="file-validation-recheck-description">{{ item.reason }}</p>
+                        {% endif %}
+                    </section>
+                {% endif %}
+            {% endfor %}
+        </article>
+    {% empty %}
+        <p class="file-validation-empty">No individual validation fields are available. Check the validation instructions below.</p>
     {% endfor %}
-    {% for item in metadata.validation_result.recheck %}<p class="file-validation-message"><strong>Re-check {{ item.field|title }}:</strong> {{ item.reason }}</p>{% endfor %}
-    {% if metadata.validation_error %}<p class="file-validation-message">{{ metadata.validation_error }}</p>{% endif %}
+
+    {% for item in metadata.validation_result.recheck %}
+        {% if item.field == 'validation_instructions' %}
+            <div class="file-validation-global-message" role="alert">
+                <strong>Validation instructions need attention</strong>
+                <p>{{ item.reason }}</p>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    {% if metadata.validation_error %}
+        <div class="file-validation-global-message" role="alert">
+            <strong>Processing issue</strong>
+            <p>{{ metadata.validation_error }}</p>
+        </div>
+    {% endif %}
 </section>
 {% endif %}

@@ -8,7 +8,7 @@
     <title>{% block title %}iSubmit - {{ request.user.role.group.name }} Portal{% endblock %}</title>
 
     {% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' shared-header-styles ' only %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}">
+    <link rel="stylesheet" href="{% static 'css/shared/portal-overrides.css' %}?v=20261214-period-actions-final">
     <link rel="stylesheet" href="{% static 'css/shared/static-states.css' %}">
     <link id="runtime-values" rel="stylesheet" href="{% static 'css/shared/runtime-values.css' %}">
     <script src="{% static 'js/shared/runtime-values.js' %}"></script>

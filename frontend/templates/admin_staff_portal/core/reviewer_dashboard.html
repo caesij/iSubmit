@@ -34,7 +34,7 @@ Overview of system activities and updates
     <!-- Stat cards -->
     <div class="stats-grid">
 
-        <div class="stat-card faculty-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="stat-card faculty-card stat-card-link" aria-label="View faculty submissions">
             <div class="stat-icon">
                 <img
                     src="{% static 'images/Icon - Total Faculty Member.svg' %}"
@@ -49,9 +49,9 @@ Overview of system activities and updates
                     Total Faculty Members
                 </span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card completed-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="stat-card completed-card stat-card-link" aria-label="View reviewed faculty submissions">
             <div class="stat-icon">
                 <img
                     src="{% static 'images/Icon - Approved Documents.svg' %}"
@@ -66,9 +66,9 @@ Overview of system activities and updates
                     Completed Reviews
                 </span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card submitted-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="stat-card submitted-card stat-card-link" aria-label="View submitted documents">
             <div class="stat-icon">
                 <img
                     src="{% static 'images/Icon Submitted Documents.svg' %}"
@@ -83,9 +83,9 @@ Overview of system activities and updates
                     Submitted Documents
                 </span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card review-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}?status=UNDER_REVIEW" class="stat-card review-card stat-card-link" aria-label="View documents under review">
             <div class="stat-icon">
                 <img
                     src="{% static 'images/Icon - Pending Review.svg' %}"
@@ -100,9 +100,9 @@ Overview of system activities and updates
                     Under Review
                 </span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card returned-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}?status=NEEDS_REVISION" class="stat-card returned-card stat-card-link" aria-label="View documents returned for revision">
             <div class="stat-icon">
                 <img
                     src="{% static 'images/Icon - Pending Review.svg' %}"
@@ -117,7 +117,7 @@ Overview of system activities and updates
                     Returned for Revision
                 </span>
             </div>
-        </div>
+        </a>
 
     </div>
 

@@ -35,47 +35,47 @@
 
     <!-- Stat cards -->
     <div class="stat-row">
-        <div class="stat-card stat-total">
+        <a href="{% url 'faculty_portal:upload_files' %}" class="stat-card stat-total stat-card-link" aria-label="View all upload requirements">
             <span class="stat-icon" id="stat-total">{{ total_requirements }}</span>
             <div class="stat-content">
                 <span class="stat-label">Total Requirements</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card stat-approved">
+        <a href="{% url 'faculty_portal:my_submissions' %}?status=APPROVED" class="stat-card stat-approved stat-card-link" aria-label="View approved submissions">
             <span class="stat-icon" id="stat-approved">{{ approved_count }}</span>
             <div class="stat-content">
                 <span class="stat-label">Approved</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card stat-submitted">
+        <a href="{% url 'faculty_portal:my_submissions' %}" class="stat-card stat-submitted stat-card-link" aria-label="View submitted documents">
             <span class="stat-icon" id="stat-submitted">{{ total_submitted_count }}</span>
             <div class="stat-content">
                 <span class="stat-label">Submitted</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card stat-under-review">
+        <a href="{% url 'faculty_portal:my_submissions' %}?status=UNDER_REVIEW" class="stat-card stat-under-review stat-card-link" aria-label="View documents under review">
             <span class="stat-icon" id="stat-under-review">{{ under_review_count }}</span>
             <div class="stat-content">
                 <span class="stat-label">Under Review</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card stat-pending-approval">
+        <a href="{% url 'faculty_portal:my_submissions' %}?status=PENDING_APPROVAL" class="stat-card stat-pending-approval stat-card-link" aria-label="View documents pending approval">
             <span class="stat-icon" id="stat-pending-approval">{{ pending_approval_count }}</span>
             <div class="stat-content">
                 <span class="stat-label">Pending Approval</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card stat-returned">
+        <a href="{% url 'faculty_portal:my_submissions' %}?status=NEEDS_REVISION" class="stat-card stat-returned stat-card-link" aria-label="View returned documents">
             <span class="stat-icon" id="stat-returned">{{ returned_count }}</span>
             <div class="stat-content">
                 <span class="stat-label">Returned</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <!-- Action buttons -->

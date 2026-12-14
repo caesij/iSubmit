@@ -26,7 +26,7 @@
 
     <!-- Stat cards -->
     <div class="stats-grid">
-        <div class="stat-card faculty-card">
+        <a href="{% url 'user_management:user_list' %}" class="stat-card faculty-card stat-card-link" aria-label="View faculty members">
             <div class="stat-icon">
                 <img src="{% static 'images/Icon - Total Faculty Member.svg' %}" alt="Total faculty members">
             </div>
@@ -34,9 +34,9 @@
                 <span class="stat-number" id="stat-faculty">{{ faculty_count }}</span>
                 <span class="stat-label">Total Faculty Members</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card approved-card">
+        <a href="{% url 'admin_staff_portal:document_repo' %}" class="stat-card approved-card stat-card-link" aria-label="View approved documents">
             <div class="stat-icon">
                 <img src="{% static 'images/Icon - Approved Documents.svg' %}" alt="Approved documents">
             </div>
@@ -44,9 +44,9 @@
                 <span class="stat-number" id="stat-approved">{{ approved_count }}</span>
                 <span class="stat-label">Approved Documents</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card submitted-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}" class="stat-card submitted-card stat-card-link" aria-label="View submitted documents">
             <div class="stat-icon">
                 <img src="{% static 'images/Icon Submitted Documents.svg' %}" alt="Submitted documents">
             </div>
@@ -54,9 +54,9 @@
                 <span class="stat-number" id="stat-submitted">{{ submitted_count }}</span>
                 <span class="stat-label">Submitted Documents</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card pending-approval-card">
+        <a href="{% url 'admin_staff_portal:faculty_submissions_list' %}?status=PENDING_APPROVAL" class="stat-card pending-approval-card stat-card-link" aria-label="View documents pending approval">
             <div class="stat-icon">
                 <img src="{% static 'images/Icon - Pending Review.svg' %}" alt="Documents pending approval">
             </div>
@@ -64,9 +64,9 @@
                 <span class="stat-number" id="stat-pending-approval">{{ pending_approval_count }}</span>
                 <span class="stat-label">Pending Approval</span>
             </div>
-        </div>
+        </a>
 
-        <div class="stat-card requirements-card">
+        <a href="{% url 'admin_staff_portal:requirements_list' %}" class="stat-card requirements-card stat-card-link" aria-label="View active requirements">
             <div class="stat-icon">
                 <img src="{% static 'images/Icon - Pending Review.svg' %}" alt="Active requirements">
             </div>
@@ -74,7 +74,7 @@
                 <span class="stat-number" id="stat-requirements">{{ active_requirement_count }}</span>
                 <span class="stat-label">Active Requirements</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <!-- Dashboard grid -->

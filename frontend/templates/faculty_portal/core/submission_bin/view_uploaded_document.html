@@ -53,6 +53,20 @@
         </div>
 
         {% include 'shared/document_validation.html' %}
+
+        {% if can_mark_reviewed %}
+          <form
+            action="{% url 'faculty_portal:mark_document_reviewed' uploaded_document.id %}"
+            method="post"
+            class="faculty-review-action"
+          >
+            {% csrf_token %}
+            <p class="faculty-review-help" id="faculty-review-help">NLP processing is complete. Review the document above, then confirm that you have checked it.</p>
+            <button type="submit" class="faculty-review-button" aria-describedby="faculty-review-help">Mark as Reviewed</button>
+          </form>
+        {% elif metadata and metadata.faculty_reviewed_at %}
+          <p class="faculty-reviewed-note" role="status">You marked this document as reviewed on {{ metadata.faculty_reviewed_at|display_date:request.user }} at {{ metadata.faculty_reviewed_at|display_time:request.user }}.</p>
+        {% endif %}
       </aside>
     </div>
   {% else %}

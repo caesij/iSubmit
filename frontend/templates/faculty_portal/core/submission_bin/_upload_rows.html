@@ -3,53 +3,15 @@
     <tr
         data-slot-id="{{ row.slot.id }}"
         data-deadline="{{ row.requirement.deadline|date:'c' }}"
+        data-processing="{{ row.is_processing|yesno:'true,false' }}"
     >
-        <td>
-            {% if row.is_resubmission and row.draft and row.draft.draft_file %}
-                <input
-                    type="checkbox"
-                    name="selected_slots"
-                    value="{{ row.slot.id }}"
-                    form="selection-form"
-                    class="requirement-checkbox"
-                    data-text-required="{{ row.requirement.text_extraction_enabled|yesno:'true,false' }}"
-                    data-text-extraction-status="{{ row.metadata.text_extraction_status|default:'PENDING' }}"
-                >
-            {% elif row.is_resubmission %}
-                <input
-                    type="checkbox"
-                    disabled
-                    aria-label="Upload a replacement file first"
-                >
-            {% elif row.draft and row.draft.draft_file %}
-                <input
-                    type="checkbox"
-                    name="selected_slots"
-                    value="{{ row.slot.id }}"
-                    form="selection-form"
-                    class="requirement-checkbox"
-                    data-text-required="{{ row.requirement.text_extraction_enabled|yesno:'true,false' }}"
-                    data-text-extraction-status="{{ row.metadata.text_extraction_status|default:'PENDING' }}"
-                >
-            {% else %}
-                <input
-                    type="checkbox"
-                    disabled
-                    aria-label="No file available for this requirement"
-                >
-            {% endif %}
-        </td>
-
-        <td class="font-bold">
-            {{ forloop.counter }}.
-            {{ row.requirement.requirement_title }}
+        <td class="font-bold" data-mobile-label="Requirement">
+            {{ forloop.counter }}. {{ row.requirement.requirement_title }}
             {% if row.submission %}{% include 'shared/_late_badge.html' with submission=row.submission %}{% endif %}
-
             <div class="text-sub">
                 {{ row.requirement.period.get_semester_display }}
                 · AY {{ row.requirement.period.academic_year }}
             </div>
-
             {% if not row.requirement.is_required %}<span class="status-badge status-no-file">Optional</span>{% endif %}
 
             {% if row.requirement.validation_instructions %}
@@ -67,7 +29,7 @@
                     </div>
                     <dl class="validation-popup-meta">
                         <div><dt>Requirement for</dt><dd>{{ row.slot.label }}</dd></div>
-                        <div><dt>Submission deadline</dt><dd>{{ row.requirement.deadline|display_date:request.user }} &middot; {{ row.requirement.deadline|display_time:request.user }}</dd></div>
+                        <div><dt>Submission deadline</dt><dd>{{ row.requirement.deadline|display_date:request.user }} · {{ row.requirement.deadline|display_time:request.user }}</dd></div>
                     </dl>
                     <section class="validation-popup-content" aria-label="Required validation fields and instructions">
                         <h3>Required fields and instructions</h3>
@@ -77,141 +39,71 @@
             {% endif %}
         </td>
 
-        <td>
-            {{ row.slot.label }}
-        </td>
+        <td data-mobile-label="For">{{ row.slot.label }}</td>
 
-        <td>
-            <div>
-                {{ row.requirement.deadline|display_date:request.user }}
-            </div>
-            <div class="text-sub">
-                {{ row.requirement.deadline|display_time:request.user }}
-            </div>
+        <td data-mobile-label="Deadline">
+            <div>{{ row.requirement.deadline|display_date:request.user }}</div>
+            <div class="text-sub">{{ row.requirement.deadline|display_time:request.user }}</div>
             {% if row.requirement.is_overdue %}<span class="status-badge status-inactive">Overdue</span>{% endif %}
         </td>
 
-        {% if row.is_resubmission %}
-            <td>
+        <td data-mobile-label="Status">
+            {% if row.needs_faculty_review %}
+                <span class="status-badge status-needs-review">Please Review</span>
+            {% elif not row.is_ready %}
+                <span class="status-badge status-no-file">No file uploaded</span>
+            {% elif row.can_retry_extraction %}
+                <span class="status-badge status-needs-revision">Processing Failed</span>
+            {% elif row.is_processing %}
+                <span class="status-badge status-processing">Processing</span>
+            {% elif row.requirement.validation_enabled and row.metadata and row.metadata.faculty_reviewed_at %}
+                <span class="status-badge status-attached">Ready to Submit</span>
+            {% elif row.is_resubmission %}
                 <span class="status-badge status-needs-revision">Needs Revision</span>
-            </td>
+            {% elif row.requirement.validation_enabled %}
+                <span class="status-badge status-processing">Processing</span>
+            {% else %}
+                <span class="status-badge status-attached">File Attached</span>
+            {% endif %}
+        </td>
 
-            <td>
-                {% if row.draft and row.draft.draft_file %}
-                    <a
-                        href="{% url 'faculty_portal:view_uploaded_document' row.draft.id %}"
-                        class="file-view-button"
-                        title="{{ row.draft.draft_file.name }}"
-                    >
-                        View
-                    </a>
-                {% else %}
-                    <form
-                        action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
-                        method="post"
-                        enctype="multipart/form-data"
-                    >
-                        {% csrf_token %}
-                        <input
-                            type="file"
-                            name="draft_file"
-                            id="resubmit-upload-{{ row.submission.id }}"
-                            accept=".pdf,.docx,.xlsx"
-                            hidden
-                            required
-                            data-auto-upload
-                        >
-                        <label for="resubmit-upload-{{ row.submission.id }}" class="btn-outline-danger">
-                            <img src="{% static 'images/upload.svg' %}" alt="" class="upload-button-icon">
-                            Upload
-                        </label>
-                    </form>
-                {% endif %}
-            </td>
-
-            <td class="action-cell">
-                {% include 'faculty_portal/core/submission_bin/_text_extraction_status.html' with row=row %}
-            </td>
-
-            <td class="action-cell">
-                {% if row.draft and row.draft.draft_file %}
-                    <form
-                        action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
-                        method="post"
-                        enctype="multipart/form-data"
-                    >
-                        {% csrf_token %}
-                        <input
-                            type="file"
-                            name="draft_file"
-                            id="resubmit-{{ row.submission.id }}"
-                            accept=".pdf,.docx,.xlsx"
-                            hidden
-                            required
-                            data-auto-upload
-                        >
-                        <label for="resubmit-{{ row.submission.id }}" class="submission-replace-button">
-                            Replace
-                        </label>
-                    </form>
-                {% endif %}
-            </td>
-
-        {% elif row.draft and row.draft.draft_file %}
-            <td>
-                <span class="status-badge status-attached">
-                    File Attached
-                </span>
-            </td>
-
-            <td>
+        <td class="upload-file-cell" data-mobile-label="File">
+            {% if row.draft and row.draft.draft_file %}
                 <a
                     href="{% url 'faculty_portal:view_uploaded_document' row.draft.id %}"
                     class="file-view-button"
                     title="{{ row.draft.draft_file.name }}"
                 >
-                    View
+                    {% if row.needs_faculty_review %}Review{% else %}View{% endif %}
                 </a>
-            </td>
-
-            <td class="action-cell">
-                {% include 'faculty_portal/core/submission_bin/_text_extraction_status.html' with row=row %}
-            </td>
-
-            <td class="action-cell">
+            {% elif row.is_resubmission %}
                 <form
-                    action="{% url 'faculty_portal:replace_document' row.draft.id %}"
+                    action="{% url 'faculty_portal:resubmit_document' row.submission.id %}"
                     method="post"
                     enctype="multipart/form-data"
+                    class="upload-file-form"
                 >
                     {% csrf_token %}
                     <input
                         type="file"
                         name="draft_file"
-                        id="replace-{{ row.draft.id }}"
+                        id="resubmit-upload-{{ row.submission.id }}"
                         accept=".pdf,.docx,.xlsx"
                         hidden
                         required
                         data-auto-upload
                     >
-                    <label for="replace-{{ row.draft.id }}" class="submission-replace-button">
-                        Replace
+                    <label for="resubmit-upload-{{ row.submission.id }}" class="btn-outline-danger">
+                        <img src="{% static 'images/upload.svg' %}" alt="" class="upload-button-icon">
+                        Upload Replacement
                     </label>
                 </form>
-            </td>
-
-        {% else %}
-            <td>
-                <span class="status-badge status-no-file">
-                    No file uploaded
-                </span>
-            </td>
-
-            <td>
+            {% else %}
                 <form
                     action="{% url 'faculty_portal:attach_document' row.slot.id %}"
                     method="post"
                     enctype="multipart/form-data"
+                    class="upload-file-form"
                 >
                     {% csrf_token %}
                     <input
@@ -223,29 +115,61 @@
                         required
                         data-auto-upload
                     >
-                    <label
-                        for="upload-file-{{ row.slot.id }}"
-                        class="btn-outline-danger"
-                    >
+                    <label for="upload-file-{{ row.slot.id }}" class="btn-outline-danger">
                         <img src="{% static 'images/upload.svg' %}" alt="" class="upload-button-icon">
                         Upload
                     </label>
                 </form>
-            </td>
+            {% endif %}
+        </td>
 
-            <td class="action-cell">
-                {% include 'faculty_portal/core/submission_bin/_text_extraction_status.html' with row=row %}
-            </td>
+        <td class="text-processing-cell" data-mobile-label="Processing">
+            {% include 'faculty_portal/core/submission_bin/_text_extraction_status.html' with row=row %}
+        </td>
 
-            <td class="action-cell"></td>
-        {% endif %}
+        <td class="action-cell" data-mobile-label="Action">
+            {% if row.draft and row.draft.draft_file %}
+                <div class="submission-actions">
+                    <form
+                        action="{% if row.is_resubmission %}{% url 'faculty_portal:resubmit_document' row.submission.id %}{% else %}{% url 'faculty_portal:replace_document' row.draft.id %}{% endif %}"
+                        method="post"
+                        enctype="multipart/form-data"
+                        class="replace-file-form"
+                    >
+                        {% csrf_token %}
+                        <input
+                            type="file"
+                            name="draft_file"
+                            id="replace-{{ row.draft.id }}"
+                            accept=".pdf,.docx,.xlsx"
+                            hidden
+                            required
+                            data-auto-upload
+                        >
+                        <label for="replace-{{ row.draft.id }}" class="submission-replace-button">Replace</label>
+                    </form>
+
+                    <form action="{% url 'faculty_portal:upload_files' %}" method="post" class="submit-document-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="submit">
+                        <input type="hidden" name="slot_id" value="{{ row.slot.id }}">
+                        <button
+                            type="submit"
+                            class="btn-submit-row"
+                            {% if not row.can_submit %}disabled aria-disabled="true" title="{% if row.needs_faculty_review %}Review the document first.{% elif row.is_processing %}Wait for document processing to finish.{% elif row.can_retry_extraction %}Retry document processing before submitting.{% else %}The document is not ready to submit.{% endif %}"{% endif %}
+                        >
+                            Submit
+                        </button>
+                    </form>
+                </div>
+            {% else %}
+                <span class="text-sub">Upload a file to continue.</span>
+            {% endif %}
+        </td>
     </tr>
 {% empty %}
     <tr>
-        <td
-            colspan="8"
-            class="text-center py-4 upload-empty-state"
-        >
+        <td colspan="7" class="text-center py-4 upload-empty-state">
             No active requirements assigned.
         </td>
     </tr>
