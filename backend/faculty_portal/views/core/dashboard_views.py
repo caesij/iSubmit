@@ -46,9 +46,6 @@ def dashboard_view(request):
     if profile is not None:
         if profile.faculty_type:
             faculty_details.append(profile.get_faculty_type_display())
-        faculty_details.extend(
-            profile.assigned_programs.order_by('program_name').values_list('program_name', flat=True)
-        )
 
     context = {
         **data,
