@@ -198,6 +198,8 @@ class RequirementQuerySet(models.QuerySet):
 
 
 class Requirement(StatusModel, RequirementBase):
+    template_file = models.FileField(upload_to='requirement-templates/', blank=True)
+
     period = models.ForeignKey(
         SubmissionPeriod,
         on_delete=models.PROTECT,
@@ -784,3 +786,34 @@ def resync_upload_slots_for_new_user(sender, instance, created, **kwargs):
 
     for period in SubmissionPeriod.objects.filter(status=StatusModel.ReqStatus.ACTIVE):
         transaction.on_commit(lambda period=period: sync_upload_slots(period))
+
+
+class DocumentArchiveBatch(models.Model):
+    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
+    source_filename = models.CharField(max_length=255)
+    imported_at = models.DateTimeField(auto_now_add=True)
+    manifest_version = models.PositiveSmallIntegerField(default=1)
+    record_count = models.PositiveIntegerField(default=0)
+    checksum_verified = models.BooleanField(default=False)
+    package_sha256 = models.CharField(max_length=64, unique=True)
+
+    class Meta:
+        ordering = ['-imported_at']
+
+
+class ImportedDocumentRecord(models.Model):
+    batch = models.ForeignKey(DocumentArchiveBatch, on_delete=models.CASCADE, related_name='documents')
+    original_file = models.FileField(upload_to='imported-document-archives/')
+    original_filename = models.CharField(max_length=512)
+    snapshot = models.JSONField(default=dict)
+    source_record_id = models.CharField(max_length=64, blank=True)
+    content_sha256 = models.CharField(max_length=64)
+    faculty_key = models.CharField(max_length=128, blank=True)
+    requirement_key = models.CharField(max_length=255, blank=True)
+    academic_year = models.CharField(max_length=32, blank=True)
+    semester = models.CharField(max_length=32, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        constraints = [models.UniqueConstraint(fields=['content_sha256', 'faculty_key', 'requirement_key', 'academic_year', 'semester'], name='uniq_imported_doc_context_checksum')]

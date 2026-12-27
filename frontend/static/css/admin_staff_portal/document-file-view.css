@@ -90,3 +90,14 @@
     :where([data-css~="document-file-view-page"]) .adf-thumbrail { flex-direction: row; width: 100%; max-height: none; }
   }
 
+
+
+/* Historical imported-document viewer additions. */
+.imported-document-view-page .imported-record-tag { display: inline-flex; margin-top: 6px; color: #766262; font-size: 12px; font-weight: 600; }
+.imported-document-view-page .imported-file-download { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px; border-radius: 5px; background: #a60700; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.imported-document-view-page .imported-file-download:hover { background: #850600; }
+.imported-document-view-page .adf-row .value { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .imported-document-view-page .adf-viewer-header { align-items: flex-start; flex-direction: column; } .imported-document-view-page .imported-file-download { width: 100%; } }
+.imported-document-view-page .imported-extracted-text details { color: #514949; font-size: 12px; }
+.imported-document-view-page .imported-extracted-text summary { cursor: pointer; font-weight: 600; }
+.imported-document-view-page .imported-extracted-text pre { max-height: 260px; overflow: auto; margin: 12px 0 0; padding: 12px; border-radius: 6px; background: #f7f6f6; color: #494242; font: 11px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }

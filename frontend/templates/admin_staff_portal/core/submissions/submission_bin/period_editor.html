@@ -28,7 +28,7 @@
 
     <h1 class="requirement-editor-title">{% if period %}Edit {{ period }}{% else %}Add Submission{% endif %}</h1>
 
-    <form class="requirement-form" method="POST">
+    <form class="requirement-form" method="POST" enctype="multipart/form-data">
         {% csrf_token %}
         {{ formset.management_form }}
 

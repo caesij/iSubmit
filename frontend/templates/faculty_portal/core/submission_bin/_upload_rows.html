@@ -7,6 +7,9 @@
     >
         <td class="font-bold" data-mobile-label="Requirement">
             {{ forloop.counter }}. {{ row.requirement.requirement_title }}
+            {% if row.requirement.template_file %}
+                <a class="requirement-template-download" href="{% url 'admin_staff_portal:download_requirement_template' row.requirement.id %}" aria-label="Download template for {{ row.requirement.requirement_title }}">Download Template</a>
+            {% endif %}
             {% if row.submission %}{% include 'shared/_late_badge.html' with submission=row.submission %}{% endif %}
             <div class="text-sub">
                 {{ row.requirement.period.get_semester_display }}

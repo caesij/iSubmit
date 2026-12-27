@@ -19,6 +19,12 @@
             <label class="checklist-select">{{ form.applies_to.label }} {{ form.applies_to }}</label>
         </div>
 
+        <div class="checklist-template-upload">
+            <label for="{{ form.template_file.id_for_label }}">Requirement template <span>(optional)</span></label>
+            {{ form.template_file }}
+            <small>PDF, DOCX, or XLSX · Maximum 10 MB</small>
+        </div>
+
         <small class="nlp-hint" data-nlp-hint>Enable Text extraction to use NLP validation.</small>
 
         {% if form.locked %}

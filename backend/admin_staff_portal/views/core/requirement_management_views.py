@@ -3,12 +3,13 @@ from django.core.paginator import Paginator
 from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
-from django.http import JsonResponse
+from django.http import JsonResponse, FileResponse
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods
+from django.core.exceptions import PermissionDenied
 
 from accounts.decorators import access_required
 from audits.models import AuditEvent
@@ -18,6 +19,7 @@ from submissions.models import Requirement, SubmissionPeriod
 from submissions.services import publish_updates, save_requirements
 from submissions.forms import PeriodForm, RequirementFormSet, RequirementRowForm
 from submissions.slots import sync_upload_slots
+from submissions.models import UploadSlot
 
 TEMPLATE_DIR = 'admin_staff_portal/core/submissions/submission_bin'
 PERIODS_PER_PAGE = 10
@@ -80,7 +82,11 @@ def period_editor(request, period_id=None):
     posted = request.POST or None
 
     period_form = PeriodForm(posted, instance=period)
-    formset = RequirementFormSet(posted, initial=get_requirement_rows(period))
+    formset = RequirementFormSet(
+        posted,
+        request.FILES if request.method == 'POST' else None,
+        initial=get_requirement_rows(period),
+    )
 
     if request.method == 'POST' and all([period_form.is_valid(), formset.is_valid()]):
         is_new = period is None
@@ -204,3 +210,55 @@ def toggle_period_status(request, period_id):
 def toggle_requirement_status(request, requirement_id):
     requirement = _toggle_status(request, Requirement, requirement_id, 'Requirement status updated.')
     return _redirect_back(request, reverse('admin_staff_portal:period_detail', args=[requirement.period_id]))
+
+
+@manage_bins_only
+@require_http_methods(['POST'])
+def upload_requirement_template(request, requirement_id):
+    requirement=get_object_or_404(Requirement,pk=requirement_id)
+    if request.POST.get('remove_template') == '1':
+        if requirement.template_file:
+            old_name=requirement.template_file.name
+            storage=requirement.template_file.storage
+            requirement.template_file.delete(save=True)
+            record_audit_event(action=AuditEvent.Action.REQUIREMENT_UPDATE,description=f'Removed template for requirement {requirement.requirement_title}.',request=request,target=requirement)
+            messages.success(request,'Requirement template removed.')
+        return redirect('admin_staff_portal:period_detail',period_id=requirement.period_id)
+   
+    uploaded=request.FILES.get('template_file')
+    
+    if not uploaded:
+        messages.error(request,'Choose a template file.'); return redirect('admin_staff_portal:period_detail',period_id=requirement.period_id)
+   
+    if uploaded.size>10*1024*1024:
+        messages.error(request,'Template files must not exceed 10 MB.'); return redirect('admin_staff_portal:period_detail',period_id=requirement.period_id)
+    
+    ext=uploaded.name.rsplit('.',1)[-1].lower() if '.' in uploaded.name else ''
+    
+    if ext not in {'pdf','docx','xlsx'}:
+        messages.error(request,'Only PDF, DOCX, and XLSX templates are accepted.'); return redirect('admin_staff_portal:period_detail',period_id=requirement.period_id)
+    
+    old_name=requirement.template_file.name
+    requirement.template_file=uploaded; requirement.save(update_fields=['template_file','updated_at'])
+    
+    if old_name: transaction.on_commit(lambda: requirement.template_file.storage.delete(old_name))
+    
+    record_audit_event(action=AuditEvent.Action.REQUIREMENT_UPDATE,description=f'Updated template for requirement {requirement.requirement_title}.',request=request,target=requirement,metadata={'template_filename':uploaded.name})
+    
+    messages.success(request,'Requirement template uploaded.'); return redirect('admin_staff_portal:period_detail',period_id=requirement.period_id)
+
+
+@access_required('access_faculty_submission_bin')
+@require_http_methods(['GET'])
+def download_requirement_template(request, requirement_id):
+    requirement=get_object_or_404(Requirement,pk=requirement_id,period__status='ACTIVE',status='ACTIVE')
+    
+    if not UploadSlot.objects.active().filter(faculty=request.user,requirement=requirement).exists():
+        raise PermissionDenied('You are not assigned to this requirement.')
+   
+    if not requirement.template_file: from django.http import Http404; raise Http404('No template is available.')
+   
+    response=FileResponse(requirement.template_file.open('rb'),as_attachment=True,filename=requirement.template_file.name.rsplit('/',1)[-1])
+    response['Cache-Control']='private, no-store'
+    
+    return response

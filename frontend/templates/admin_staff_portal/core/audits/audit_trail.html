@@ -16,6 +16,7 @@
 
 
     <div class="audit-intro">
+    <div class="audit-export-actions"><a class="btn-action" href="{% url 'audits:export_audit_trail' %}?{{ request.GET.urlencode }}">Export CSV</a></div>
         <div>
             <h2>Administrative Access</h2>
             <p>A chronological record of account, role, program, document, and submission actions.</p>

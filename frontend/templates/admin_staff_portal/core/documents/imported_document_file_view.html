@@ -1,0 +1,86 @@
+{% extends 'admin_staff_portal/base.html' %}
+{% block portal_assets %}{% include 'admin_staff_portal/_assets.html' with modules=' document-file-view-page shared-header-styles ' only %}{% endblock %}
+{% block css_modules %}document-file-view-page{% endblock %}
+{% load static core_extras %}
+{% block title %}{{ snapshot.requirement_title|default:record.original_filename }} - Imported Document{% endblock %}
+{% block heading %}Imported Document{% endblock %}
+{% block subtitle %}Read-only historical copy from an imported document backup.{% endblock %}
+{% block content %}
+<div class="adf-wrap file-view-page imported-document-view-page">
+    <a href="{% url back_url_name %}" class="adf-back file-view-back app-back-button">Back to Imported Documents</a>
+    <div class="adf-crumbs file-view-crumbs"><a href="{% url back_url_name %}">Imported Documents</a><span class="sep">›</span><span class="current">{{ snapshot.requirement_title|default:record.original_filename }}</span></div>
+    <div class="adf-title-row file-view-title">
+        <div><h1>{{ snapshot.requirement_title|default:'Imported document' }}</h1><span class="imported-record-tag">Historical record · Read only</span></div>
+        <div class="uploaded-by">Originally submitted by {{ snapshot.faculty_name|default:'Unknown faculty' }}</div>
+    </div>
+    <div class="adf-grid file-view-grid">
+        <div class="adf-viewer file-view-viewer">
+            <div class="adf-viewer-header file-view-toolbar">
+                <span class="adf-viewer-name file-view-filename">{{ record.original_filename }}</span>
+                <a class="imported-file-download" href="{% url 'admin_staff_portal:imported_document_download' record.pk %}">Download file</a>
+            </div>
+            <div class="adf-viewer-body file-view-body"><div class="adf-page-area file-view-preview"><iframe class="document-preview-frame" src="{{ request.path }}?preview=1#toolbar=0&amp;navpanes=0" title="Historical document preview"></iframe></div></div>
+        </div>
+        <div class="adf-panel file-view-panel">
+            <div class="adf-card file-view-card">
+                <h2>Historical Document Details</h2>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Original file name</span><span class="value">{{ record.original_filename }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">File size</span><span class="value">{{ record.original_file.size|filesizeformat }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Requirement</span><span class="value">{{ snapshot.requirement_title|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Academic term</span><span class="value">{{ record.semester|default:'—' }} · A.Y. {{ record.academic_year|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Original submission date</span><span class="value">{% if submitted_at %}{{ submitted_at|display_date:request.user }} {{ submitted_at|display_time:request.user }}{% else %}—{% endif %}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Imported into this system</span><span class="value">{{ record.created_at|display_date:request.user }} {{ record.created_at|display_time:request.user }}</span></div></div>
+            </div>
+            <div class="adf-card file-view-card">
+                <h2>Original Faculty Details</h2>
+                <div class="adf-faculty-head"><div class="adf-avatar">{{ snapshot.faculty_name|default:'?'|first|upper }}</div><div><div class="adf-faculty-name">{{ snapshot.faculty_name|default:'Unknown faculty' }}</div><div class="adf-faculty-sub">Historical information from the backup</div></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Email</span><span class="value">{{ snapshot.faculty_email|default:'—' }}</span></div></div>
+            </div>
+            <div class="adf-card file-view-card">
+                <h2>Approval and Review History</h2>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Historical status</span><span class="value">{{ snapshot.status|default:'APPROVED' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Reviewed by</span><span class="value">{{ snapshot.reviewed_by|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Reviewed on</span><span class="value">{% if reviewed_at %}{{ reviewed_at|display_date:request.user }} {{ reviewed_at|display_time:request.user }}{% else %}—{% endif %}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Approved by</span><span class="value">{{ snapshot.approved_by|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Approved on</span><span class="value">{% if approved_at %}{{ approved_at|display_date:request.user }} {{ approved_at|display_time:request.user }}{% else %}—{% endif %}</span></div></div>
+                {% if snapshot.review_remarks %}<div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Review remarks</span><span class="value">{{ snapshot.review_remarks|linebreaksbr }}</span></div></div>{% endif %}
+            </div>
+            <div class="adf-card file-view-card">
+                <h2>Preserved Processing Metadata</h2>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Text extraction status</span><span class="value">{{ latest_metadata.text_extraction_status|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Validation status</span><span class="value">{{ latest_metadata.validation_status|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Page count</span><span class="value">{{ latest_metadata.page_count|default:'—' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Previous revision files</span><span class="value">Not included in backups by design</span></div></div>
+            </div>
+            {% if latest_metadata.extracted_text %}
+            <div class="adf-card file-view-card imported-extracted-text">
+                <h2>Extracted Text Snapshot</h2>
+                <details><summary>View preserved extracted text</summary><pre>{{ latest_metadata.extracted_text }}</pre></details>
+            </div>
+            {% endif %}
+            {% if revisions %}
+            <div class="adf-card file-view-card">
+                <h2>Revision and Review History</h2>
+                {% for revision in revisions %}
+                <div class="adf-review-item file-view-review-item">
+                    <div class="who">Revision {{ revision.version_number|default:forloop.counter }}</div>
+                    <div class="when">Uploaded: {{ revision.uploaded_at|default:'Date unavailable' }}</div>
+                    {% for review in revision.reviews %}
+                    <div class="when">{% if review.reviewer %}{{ review.reviewer }}{% else %}Reviewer{% endif %}{% if review.reviewed_at %} · {{ review.reviewed_at }}{% endif %}{% if review.remarks %} · {{ review.remarks }}{% endif %}</div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+                <p class="adf-status-note">Revision history is metadata only. Previous revision file contents are intentionally not included.</p>
+            </div>
+            {% endif %}
+            <div class="adf-card file-view-card imported-provenance-card">
+                <h2>Backup Provenance</h2>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Source archive</span><span class="value">{{ record.batch.source_filename }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Imported by</span><span class="value">{{ record.batch.uploaded_by.get_full_name|default:'Former user' }}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">Checksum verification</span><span class="value">{% if record.batch.checksum_verified %}Verified{% else %}Not verified{% endif %}</span></div></div>
+                <div class="adf-row file-view-detail"><span class="dot"></span><div><span class="label">SHA-256</span><span class="value">{{ record.content_sha256 }}</span></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

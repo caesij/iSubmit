@@ -190,6 +190,14 @@ class RequirementRowForm(forms.Form):
         }),
     )
 
+    template_file = forms.FileField(
+        required=False,
+        label='Requirement template',
+        widget=forms.ClearableFileInput(attrs={
+            'accept': '.pdf,.docx,.xlsx',
+        }),
+    )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.empty_permitted = True
@@ -200,10 +208,30 @@ class RequirementRowForm(forms.Form):
                 self.fields[name].disabled = True
 
     def has_changed(self):
-        return bool(self['include'].data or self['id'].data)
+        return bool(
+            self['include'].data
+            or self['id'].data
+            or self.files.get(self.add_prefix('template_file'))
+        )
 
     def clean_requirement_title(self):
         return ' '.join(self.cleaned_data['requirement_title'].split())
+
+    def clean_template_file(self):
+        uploaded = self.cleaned_data.get('template_file')
+        
+        if not uploaded:
+            return uploaded
+        
+        if uploaded.size > 10 * 1024 * 1024:
+            raise ValidationError('Template files must not exceed 10 MB.')
+        
+        extension = uploaded.name.rsplit('.', 1)[-1].lower() if '.' in uploaded.name else ''
+        
+        if extension not in {'pdf', 'docx', 'xlsx'}:
+            raise ValidationError('Only PDF, DOCX, and XLSX templates are accepted.')
+
+        return uploaded
 
     def clean(self):
         from core.document_validation import parse_validation_instructions

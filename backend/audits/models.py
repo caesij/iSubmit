@@ -42,6 +42,9 @@ class AuditEvent(models.Model):
         DOCUMENT_DELETE = 'document.delete', 'Document permanently deleted'
         ACCESS_ATTEMPT_RESET = 'access_attempt.reset', 'Access attempts cleared'
         AUDIT_PURGE = 'audit.purge', 'Oldest audit records deleted'
+        AUDIT_EXPORT = 'audit.export', 'Audit trail exported'
+        DOCUMENT_BACKUP_EXPORT = 'document.backup.export', 'Document backup exported'
+        DOCUMENT_BACKUP_IMPORT = 'document.backup.import', 'Document backup imported'
 
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,

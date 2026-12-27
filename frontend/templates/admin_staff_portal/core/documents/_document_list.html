@@ -10,6 +10,18 @@
             <a href="{% url 'admin_staff_portal:document_archive' %}" class="docs-tab {% if is_archive %}active{% endif %}">Archive</a>
         {% endif %}
     </div>
+    {% if not is_archive and perms.accounts.manage_document_archive %}
+    <section class="document-backup-tools" aria-label="Document backup tools">
+        <a class="btn-action" href="{% url 'admin_staff_portal:export_document_backup' %}">Download Backup ZIP</a>
+        <a class="btn-action" href="{% url 'admin_staff_portal:imported_document_archive' %}">Imported Documents</a>
+        <form method="post" enctype="multipart/form-data" action="{% url 'admin_staff_portal:import_document_backup' %}" class="document-backup-import">
+            {% csrf_token %}
+            <label for="document-backup-file">Import historical backup (ZIP)</label>
+            <input id="document-backup-file" type="file" name="backup_file" accept=".zip,application/zip" required>
+            <button type="submit" class="btn-action">Import Backup</button>
+        </form>
+    </section>
+    {% endif %}
     <div class="filter-card">
         <form method="get" action="{% if is_archive %}{% url 'admin_staff_portal:document_archive' %}{% else %}{% url 'admin_staff_portal:document_repo' %}{% endif %}" class="filter-inputs">
             <div class="search-group">
@@ -127,4 +139,18 @@
     {% endif %}
 </div>
 
+<dialog class="backup-import-summary" id="backup-import-summary" aria-labelledby="backup-import-summary-title">
+    <div class="backup-import-summary-content">
+        <button type="button" class="backup-summary-close" data-close-backup-summary aria-label="Close">&times;</button>
+        <h2 id="backup-import-summary-title">Import Summary</h2>
+        <p>Your backup import has finished.</p>
+        <div class="backup-summary-counts">
+            <div><strong id="backup-imported-count">0</strong><span>Imported</span></div>
+            <div><strong id="backup-skipped-count">0</strong><span>Skipped</span></div>
+            <div><strong id="backup-failed-count">0</strong><span>Failed</span></div>
+        </div>
+        <button type="button" class="backup-summary-done" data-close-backup-summary>Done</button>
+    </div>
+</dialog>
+<script src="{% static 'js/admin_staff_portal/backup-import-summary.js' %}" defer></script>
 <script src="{% static 'js/admin_staff_portal/documents.js' %}"></script>

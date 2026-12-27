@@ -1,5 +1,6 @@
 import logging
 
+from django.db import transaction
 from django.urls import reverse
 from core.date_formatting import format_display_date
 
@@ -58,30 +59,44 @@ NOTICES = {
 
 
 def save_requirements(period, rows):
-    saved_ids = set(period.requirements.values_list('pk', flat=True))
+    existing = {requirement.pk: requirement for requirement in period.requirements.all()}
 
-    requirements = [
-        Requirement(
-            id=row['id'] if row['id'] in saved_ids else None,
-            period=period,
-            order=position,
-            status=(
-                Requirement.ReqStatus.ACTIVE
-                if row['include']
-                else Requirement.ReqStatus.INACTIVE
-            ),
-            **{field: row[field] for field in Requirement.SETTING_FIELDS},
+    for position, row in enumerate(rows):
+        if not row:
+            continue
+
+        requirement_id = row.get('id')
+        requirement = existing.get(requirement_id)
+        
+        if requirement is None:
+            requirement = Requirement(period=period)
+
+        old_template_name = requirement.template_file.name if requirement.template_file else ''
+        
+        for field in Requirement.SETTING_FIELDS:
+            setattr(requirement, field, row[field])
+
+        requirement.order = position
+        requirement.status = (
+            Requirement.ReqStatus.ACTIVE
+            if row['include']
+            else Requirement.ReqStatus.INACTIVE
         )
-        for position, row in enumerate(rows)
-        if row
-    ]
 
-    Requirement.objects.bulk_create(
-        requirements,
-        update_conflicts=True,
-        unique_fields=['id'],
-        update_fields=[*Requirement.SETTING_FIELDS, 'order', 'status', 'updated_at'],
-    )
+        uploaded_template = row.get('template_file')
+        
+        if uploaded_template:
+            requirement.template_file = uploaded_template
+
+        requirement.save()
+
+        new_template_name = requirement.template_file.name if requirement.template_file else ''
+        
+        if old_template_name and old_template_name != new_template_name:
+            storage = requirement.template_file.storage
+            transaction.on_commit(
+                lambda storage=storage, name=old_template_name: storage.delete(name)
+            )
 
 
 def publish_updates(period=None, notice=None):
