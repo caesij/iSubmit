@@ -102,12 +102,12 @@ html[data-css~="document-list-page"] .content-shell .bulk-actions .document-bulk
 .backup-import-summary-content h2 { margin: 0 28px 7px; font-size: 20px; font-weight: 650; }
 .backup-import-summary-content > p { margin: 0 0 20px; color: #737373; font-size: 13px; }
 .backup-summary-close { position: absolute; top: 10px; right: 13px; border: 0; background: transparent; color: #666; font-size: 25px; cursor: pointer; }
-.backup-summary-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0 0 22px; }
+.backup-summary-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin: 0 0 22px; }
 .backup-summary-counts > div { display: flex; flex-direction: column; gap: 4px; padding: 12px 5px; border: 1px solid #e8e5e5; border-radius: 8px; background: #fafafa; }
 .backup-summary-counts strong { font-size: 22px; line-height: 1.2; }
 .backup-summary-counts span { color: #6d6d6d; font-size: 11px; }
 .backup-summary-done { min-width: 100px; min-height: 40px; padding: 9px 20px; border: 0; border-radius: 6px; background: #a60700; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-@media (max-width: 420px) { .backup-import-summary-content { padding: 23px 16px; } .backup-summary-counts { gap: 6px; } }
+@media (max-width: 420px) { .backup-import-summary-content { padding: 23px 16px; } .backup-summary-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
 
 
 /* Imported documents: flat, filterable records rather than per-backup cards. */
