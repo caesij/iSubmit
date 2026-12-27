@@ -802,18 +802,29 @@ class DocumentArchiveBatch(models.Model):
 
 
 class ImportedDocumentRecord(models.Model):
-    batch = models.ForeignKey(DocumentArchiveBatch, on_delete=models.CASCADE, related_name='documents')
+    batch = models.ForeignKey(
+        DocumentArchiveBatch,
+        on_delete=models.CASCADE,
+        related_name='documents'
+    )
     original_file = models.FileField(upload_to='imported-document-archives/')
     original_filename = models.CharField(max_length=512)
     snapshot = models.JSONField(default=dict)
     source_record_id = models.CharField(max_length=64, blank=True)
+
     content_sha256 = models.CharField(max_length=64)
+    snapshot_sha256 = models.CharField(
+        max_length=64,
+        unique=True,
+        editable=False,
+    )
+
     faculty_key = models.CharField(max_length=128, blank=True)
     requirement_key = models.CharField(max_length=255, blank=True)
     academic_year = models.CharField(max_length=32, blank=True)
     semester = models.CharField(max_length=32, blank=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at']
-        constraints = [models.UniqueConstraint(fields=['content_sha256', 'faculty_key', 'requirement_key', 'academic_year', 'semester'], name='uniq_imported_doc_context_checksum')]
