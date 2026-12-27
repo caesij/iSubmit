@@ -1,4 +1,6 @@
 from datetime import datetime, time, timedelta
+import csv
+from django.http import HttpResponse
 
 from axes.models import AccessAttempt
 from axes.utils import reset as axes_reset
@@ -261,3 +263,39 @@ def delete_oldest_audit_events_view(request):
         messages.info(request, 'There are no audit records to delete.')
 
     return redirect('audits:audit_trail')
+
+
+@access_required('access_audit_trail')
+@require_GET
+def export_audit_trail_view(request):
+    query=request.GET.get('q','').strip(); action=request.GET.get('action','').strip()
+    date_from=request.GET.get('from','').strip(); date_to=request.GET.get('to','').strip()
+    
+    events=AuditEvent.objects.select_related('actor')
+    
+    if query: events=events.filter(Q(actor_name__icontains=query)|Q(description__icontains=query)|Q(target_label__icontains=query)|Q(target_type__icontains=query)|Q(ip_address__icontains=query))
+    
+    if action in {value for value,_ in AuditEvent.Action.choices}: events=events.filter(action=action)
+    
+    start=_local_datetime(date_from); end=_local_datetime(date_to,end=True)
+    
+    if start and end and start>end: start=end=None
+    
+    if start: events=events.filter(created_at__gte=start)
+    
+    if end: events=events.filter(created_at__lte=end)
+    
+    response=HttpResponse(content_type='text/csv; charset=utf-8')
+    response.write('\ufeff')
+    response['Content-Disposition']='attachment; filename="isubmit-audit-trail.csv"'
+    response['Cache-Control']='no-store'
+    
+    writer=csv.writer(response); writer.writerow(['Timestamp (Asia/Manila)','Actor','Action','Description','Target Type','Target','IP Address'])
+    
+    for event in events.order_by('-created_at','-pk').iterator():
+        values=[timezone.localtime(event.created_at).isoformat(),event.actor_name,event.get_action_display(),event.description,event.target_type,event.target_label,mask_ip_address(event.ip_address)]
+        writer.writerow([("'"+value if isinstance(value,str) and value.startswith(('=','+','-','@','\t','\r')) else value) for value in values])
+    
+    record_audit_event(action=AuditEvent.Action.AUDIT_EXPORT,description='Exported filtered audit trail records.',request=request,metadata={'query':query,'action':action,'from':date_from,'to':date_to})
+    
+    return response

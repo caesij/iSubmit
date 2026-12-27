@@ -33,6 +33,13 @@
     <td class="action-cell">
         <div class="requirement-actions">
             <a class="requirement-edit" data-edit-requirement="{% url 'admin_staff_portal:edit_requirement' req.id %}" href="{% url 'admin_staff_portal:edit_period' period.id %}#requirement-{{ req.id }}" aria-label="Edit {{ req.requirement_title }}"><img src="{% static 'images/Edit Submission.svg' %}" alt=""> Edit</a>
+            <form action="{% url 'admin_staff_portal:upload_requirement_template' req.id %}" method="POST" enctype="multipart/form-data" class="requirement-template-form">
+                {% csrf_token %}
+                <label class="requirement-template-label" for="requirement-template-{{ req.id }}">{% if req.template_file %}Replace Template{% else %}Upload Template{% endif %}</label>
+                <input id="requirement-template-{{ req.id }}" type="file" name="template_file" accept=".pdf,.docx,.xlsx" required>
+                <button type="submit" class="requirement-toggle">Save Template</button>
+                {% if req.template_file %}<span class="text-sub">{{ req.template_file.name|cut:'requirement-templates/' }}</span><button type="submit" name="remove_template" value="1" class="requirement-toggle" formnovalidate>Remove Template</button>{% endif %}
+            </form>
             <form action="{% url 'admin_staff_portal:toggle_requirement_status' req.id %}" method="POST">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ request.get_full_path }}">

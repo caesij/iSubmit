@@ -32,7 +32,7 @@ def seed_requirement_templates(sender, using, **kwargs):
         ("Laboratory Manual", YEAR, LAB, True),
         ("Rubrics", YEAR, ALL, True),
         ("Workplan", YEAR, ALL, True),
-        ("PDS/CV", FACULTY, ALL, True),
+        ("CV", FACULTY, ALL, True),
     ]
 
     templates = [

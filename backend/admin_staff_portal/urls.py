@@ -18,6 +18,11 @@ urlpatterns = [
     
     # Document Repo URLs
     path('documents/document_repository/', views.document_repo_view, name='document_repo'),
+    path('documents/backup/export/', views.export_document_backup_view, name='export_document_backup'),
+    path('documents/backup/import/', views.import_document_backup_view, name='import_document_backup'),
+    path('documents/backup/imported/', views.imported_document_archive_view, name='imported_document_archive'),
+    path('documents/backup/imported/<int:record_id>/view/', views.imported_document_file_view, name='imported_document_file_view'),
+    path('documents/backup/imported/<int:record_id>/download/', views.imported_document_download_view, name='imported_document_download'),
     path('documents/document_archive/', views.document_archive_view, name='document_archive'),
     path('documents/<uuid:document_id>/archive/', views.archive_document_view, name='archive_document'),
     path('documents/<uuid:document_id>/restore/', views.restore_document_view, name='restore_document'),
@@ -30,6 +35,8 @@ urlpatterns = [
     # Requirement Management (Submission Bin) URLs
     path('submissions/submission_bins/', views.requirements_list, name='requirements_list'),
     path('submissions/submission_bins/<int:requirement_id>/edit/', views.edit_requirement, name='edit_requirement'),
+    path('submissions/submission_bins/<int:requirement_id>/template/', views.upload_requirement_template, name='upload_requirement_template'),
+    path('submissions/submission_bins/<int:requirement_id>/template/download/', views.download_requirement_template, name='download_requirement_template'),
     path('submissions/submission_bins/period/new/', views.period_editor, name='create_period'),
     path('submissions/submission_bins/period/<int:period_id>/', views.period_detail, name='period_detail'),
     path('submissions/submission_bins/period/<int:period_id>/edit/', views.period_editor, name='edit_period'),
