@@ -3229,7 +3229,9 @@ html:where([data-css~="submissions"]),
 .requirement-template-form { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0; min-width:0; }
 .requirement-template-form input[type="file"] { max-width:190px; font-size:12px; }
 .requirement-template-label { font-size:12px; font-weight:600; }
-.requirement-template-download { display:inline-flex; align-items:center; margin:5px 0 0 4px; padding:5px 9px; border:1px solid #a60700; border-radius:6px; color:#a60700; font-size:12px; font-weight:600; text-decoration:none; }
+.requirement-title-row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0; }
+.requirement-title-row .requirement-name { flex:1 1 auto; min-width:0; }
+.requirement-template-download { display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; margin:0; padding:6px 10px; border:1px solid #a60700; border-radius:6px; background:#fff; color:#a60700; font-size:12px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; }
 .requirement-template-download:hover, .requirement-template-download:focus-visible { background:#a60700; color:#fff; }
 @media (max-width:700px) { .requirement-template-form { align-items:stretch; flex-direction:column; } .requirement-template-form input[type="file"] { max-width:100%; width:100%; } }
-@media (max-width:600px) { .requirement-template-download { margin-left:0; } }
+@media (max-width:600px) { .requirement-title-row { align-items:flex-start; flex-wrap:wrap; } .requirement-template-download { margin-top:2px; } }

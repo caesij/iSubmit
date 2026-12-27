@@ -24,7 +24,7 @@
             href="{% url back_url_name %}"
             class="adf-back file-view-back app-back-button"
         >
-            Back to Imported Documents
+            Back
         </a>
 
         <div class="adf-crumbs file-view-crumbs">
@@ -163,30 +163,6 @@
                                 {% else %}
                                     —
                                 {% endif %}
-                            </span>
-                        </div>
-                    </div>
-
-                    {% if exported_at %}
-                        <div class="adf-row file-view-detail">
-                            <span class="dot"></span>
-                            <div>
-                                <span class="label">Snapshot Exported On</span>
-                                <span class="value">
-                                    {{ exported_at|display_date:request.user }}
-                                    {{ exported_at|display_time:request.user }}
-                                </span>
-                            </div>
-                        </div>
-                    {% endif %}
-
-                    <div class="adf-row file-view-detail">
-                        <span class="dot"></span>
-                        <div>
-                            <span class="label">Imported On</span>
-                            <span class="value">
-                                {{ record.created_at|display_date:request.user }}
-                                {{ record.created_at|display_time:request.user }}
                             </span>
                         </div>
                     </div>
@@ -365,8 +341,8 @@
                 </div>
 
                 <!-- Latest Processing Metadata -->
-                <div class="adf-card file-view-card">
-                    <h2>Latest Processing Metadata</h2>
+                <div class="adf-card file-view-card imported-latest-processing">
+                    <h2>Latest Processing Status</h2>
 
                     <div class="adf-row file-view-detail">
                         <span class="dot"></span>
@@ -398,22 +374,14 @@
                         </div>
                     </div>
 
-                    {% if latest_metadata.content_type %}
-                        <div class="adf-row file-view-detail">
-                            <span class="dot"></span>
-                            <div>
-                                <span class="label">Content Type</span>
-                                <span class="value">{{ latest_metadata.content_type }}</span>
-                            </div>
-                        </div>
-                    {% endif %}
-
                     {% if latest_metadata.validation_result %}
                         <div class="adf-row file-view-detail">
                             <span class="dot"></span>
                             <div>
-                                <span class="label">Validation Result</span>
-                                <pre>{{ latest_metadata.validation_result }}</pre>
+                                <details class="imported-validation-result">
+                                    <summary>View validation result</summary>
+                                    <pre>{{ latest_metadata.validation_result }}</pre>
+                                </details>
                             </div>
                         </div>
                     {% endif %}
@@ -440,6 +408,11 @@
                                 </span>
                             </div>
                         </div>
+                    {% endif %}
+
+                    {% if latest_metadata.text_extraction_completed_at_display or latest_metadata.validation_completed_at_display or latest_metadata.faculty_reviewed_at_display %}
+                        <details class="imported-processing-timestamps">
+                            <summary>Processing timestamps</summary>
                     {% endif %}
 
                     {% if latest_metadata.text_extraction_completed_at_display %}
@@ -480,12 +453,15 @@
                             </div>
                         </div>
                     {% endif %}
+                    {% if latest_metadata.text_extraction_completed_at_display or latest_metadata.validation_completed_at_display or latest_metadata.faculty_reviewed_at_display %}
+                        </details>
+                    {% endif %}
                 </div>
 
                 <!-- Processing Metadata History -->
                 {% if metadata_versions %}
-                    <div class="adf-card file-view-card imported-processing-history">
-                        <h2>Processing Metadata History</h2>
+                    <details class="adf-card file-view-card imported-processing-history imported-collapsible-card">
+                        <summary>Processing Metadata History</summary>
                         <p class="adf-status-note">
                             Each entry represents the processing information preserved for a document version.
                         </p>
@@ -586,13 +562,13 @@
                                 {% endif %}
                             </div>
                         {% endfor %}
-                    </div>
+                    </details>
                 {% endif %}
 
                 <!-- Revision and Review History -->
                 {% if revisions %}
-                    <div class="adf-card file-view-card">
-                        <h2>Revision and Review History</h2>
+                    <details class="adf-card file-view-card imported-collapsible-card">
+                        <summary>Revision and Review History</summary>
 
                         {% for revision in revisions %}
                             <div class="adf-review-item file-view-review-item">
@@ -635,18 +611,15 @@
                             Revision history is metadata only. Previous revision
                             file contents are intentionally not included.
                         </p>
-                    </div>
+                    </details>
                 {% endif %}
 
                 <!-- Extracted Text Snapshot for the Latest Metadata Version -->
                 {% if latest_metadata.extracted_text %}
-                    <div class="adf-card file-view-card imported-extracted-text">
-                        <h2>Latest Extracted Text Snapshot</h2>
-                        <details>
-                            <summary>View Preserved Extracted Text</summary>
-                            <pre>{{ latest_metadata.extracted_text }}</pre>
-                        </details>
-                    </div>
+                    <details class="adf-card file-view-card imported-extracted-text imported-collapsible-card">
+                        <summary>Latest Extracted Text Snapshot</summary>
+                        <pre>{{ latest_metadata.extracted_text }}</pre>
+                    </details>
                 {% endif %}
 
                 <!-- Backup Provenance -->
@@ -671,6 +644,16 @@
                         </div>
                     </div>
 
+                    <div class="adf-row file-view-detail">
+                        <span class="dot"></span>
+                        <div>
+                            <span class="label">Imported On</span>
+                            <span class="value">{{ record.created_at|display_date:request.user }} {{ record.created_at|display_time:request.user }}</span>
+                        </div>
+                    </div>
+
+                    <details class="imported-provenance-technical">
+                        <summary>Integrity and source identifiers</summary>
                     <div class="adf-row file-view-detail">
                         <span class="dot"></span>
                         <div>
@@ -722,6 +705,7 @@
                             </span>
                         </div>
                     </div>
+                    </details>
                 </div>
             </div>
         </div>

@@ -97,6 +97,39 @@
 .imported-document-view-page .imported-file-download { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px; border-radius: 5px; background: #a60700; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .imported-document-view-page .imported-file-download:hover { background: #850600; }
 .imported-document-view-page .adf-row .value { overflow-wrap: anywhere; }
+.imported-document-view-page .file-view-panel,
+.imported-document-view-page .file-view-card,
+.imported-document-view-page .file-view-detail > div { min-width: 0; }
+.imported-document-view-page .file-view-card pre { box-sizing: border-box; max-width: 100%; max-height: 220px; overflow: auto; margin: 8px 0 0; padding: 10px; border: 1px solid #e6e8ec; border-radius: 6px; background: #f8f9fb; color: #475467; font: 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.imported-document-view-page .imported-collapsible-card > summary,
+.imported-document-view-page .imported-provenance-technical > summary,
+.imported-document-view-page .imported-processing-timestamps > summary,
+.imported-document-view-page .imported-validation-result > summary { color: #344054; font-size: 13px; font-weight: 650; line-height: 1.45; cursor: pointer; }
+.imported-document-view-page .imported-collapsible-card > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #e1e5eb; list-style: none; }
+.imported-document-view-page .imported-collapsible-card > summary::-webkit-details-marker { display: none; }
+.imported-document-view-page .imported-collapsible-card > summary::after { content: '+'; color: #a60700; font-size: 18px; font-weight: 500; }
+.imported-document-view-page .imported-collapsible-card[open] > summary { margin-bottom: 14px; }
+.imported-document-view-page .imported-collapsible-card[open] > summary::after { content: '−'; }
+.imported-document-view-page .imported-provenance-technical,
+.imported-document-view-page .imported-processing-timestamps,
+.imported-document-view-page .imported-validation-result { margin-top: 6px; }
+.imported-document-view-page .imported-provenance-technical > summary,
+.imported-document-view-page .imported-processing-timestamps > summary,
+.imported-document-view-page .imported-validation-result > summary { padding: 7px 0; }
+.imported-document-view-page .imported-validation-result pre { max-height: 180px; }
+.imported-results-table .imported-record-actions { text-align: left; vertical-align: middle; }
+.imported-results-table .imported-record-action-buttons { min-width: 0; }
+@media (min-width: 901px) {
+  .imported-document-view-page .file-view-panel {
+    box-sizing: border-box;
+    height: 640px;
+    max-height: 640px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd0d8 transparent;
+  }
+}
 @media (max-width: 600px) { .imported-document-view-page .adf-viewer-header { align-items: flex-start; flex-direction: column; } .imported-document-view-page .imported-file-download { width: 100%; } }
 .imported-document-view-page .imported-extracted-text details { color: #514949; font-size: 12px; }
 .imported-document-view-page .imported-extracted-text summary { cursor: pointer; font-weight: 600; }

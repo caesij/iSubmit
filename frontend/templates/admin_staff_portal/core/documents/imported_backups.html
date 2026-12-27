@@ -14,23 +14,17 @@
 
 {% block content %}
     <div class="docs-container imported-archive-page">
-        <div class="imported-archive-heading">
-            <a
-                class="docs-tab"
-                href="{% url 'admin_staff_portal:document_repo' %}"
-            >
-                Back to Repository
-            </a>
-
-            <div class="imported-archive-count" aria-live="polite">
-                <strong>{{ result_count }}</strong>
-                <span>matching documents</span>
-                <span class="imported-archive-total">
-                    of {{ total_count }} imported
-                </span>
-            </div>
+        <div class="docs-tabs">
+            {% if perms.accounts.access_document_repository %}
+                <a href="{% url 'admin_staff_portal:document_repo' %}" class="docs-tab">Repository</a>
+            {% endif %}
+            {% if perms.accounts.access_document_archive %}
+                <a href="{% url 'admin_staff_portal:document_archive' %}" class="docs-tab">Archive</a>
+            {% endif %}
+            {% if perms.accounts.manage_document_archive %}
+                <a href="{% url 'admin_staff_portal:imported_document_archive' %}" class="docs-tab active" aria-current="page">Imported Documents</a>
+            {% endif %}
         </div>
-
         <div class="filter-card">
             <form
                 method="get"
@@ -138,7 +132,14 @@
         >
             <div class="imported-results-heading">
                 <h2>Imported document records</h2>
-                <span>Read-only historical copies</span>
+                <div class="imported-results-meta">
+                    <span class="imported-archive-count" aria-live="polite">
+                        <strong>{{ result_count }}</strong>
+                        <span>matching documents</span>
+                        <span class="imported-archive-total">of {{ total_count }} imported</span>
+                    </span>
+                    <span>Read-only historical copies</span>
+                </div>
             </div>
 
             <div class="table-card imported-results-table-wrap">
@@ -182,10 +183,8 @@
                                 </td>
 
                                 <td>
-                                    {{ record.academic_year|default:'—' }}
-                                    <span class="text-sub imported-cell-sub">
-                                        {{ record.semester_display }}
-                                    </span>
+                                    {{ record.semester_display }}
+                                    <span class="text-sub imported-cell-sub">A.Y. {{ record.academic_year|default:'—' }}</span>
                                 </td>
 
                                 <td>
@@ -207,12 +206,10 @@
                                 </td>
 
                                 <td class="imported-record-actions">
-                                    <a href="{% url 'admin_staff_portal:imported_document_file_view' record.pk %}">
-                                        View
-                                    </a>
-                                    <a href="{% url 'admin_staff_portal:imported_document_download' record.pk %}">
-                                        Download
-                                    </a>
+                                    <div class="imported-record-action-buttons">
+                                        <a href="{% url 'admin_staff_portal:imported_document_file_view' record.pk %}">View</a>
+                                        <a href="{% url 'admin_staff_portal:imported_document_download' record.pk %}">Download</a>
+                                    </div>
                                 </td>
                             </tr>
                         {% empty %}

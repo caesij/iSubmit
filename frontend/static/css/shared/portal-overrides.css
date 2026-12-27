@@ -3342,19 +3342,17 @@ html[data-css~="submissions-list-page"] .content-shell .filter-panel .btn-reset 
     }
 }
 
-/* Submission requirement actions: Edit and Deactivate with a vertical divider. */
-html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-}
-html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions form {
-    display: flex;
-    margin: 0;
-    padding-left: 16px;
-    border-left: 1px solid #d0d0d0;
-}
+/* Submission requirement actions and template controls occupy separate columns. */
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-status-form { display: flex; margin: 0; padding-left: 12px; border-left: 1px solid #d0d0d0; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-form { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 6px; min-width: 0; margin: 0; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-label { color: #596273; font-size: 11px; font-weight: 650; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-form input[type="file"] { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; padding: 5px; border: 1px solid #d7dce3; border-radius: 5px; color: #596273; font: inherit; font-size: 10px; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-controls .text-sub { flex: 1 1 100%; order: -1; min-width: 0; overflow: hidden; color: #778195; text-overflow: ellipsis; white-space: nowrap; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-controls .requirement-toggle { min-height: 30px; padding: 4px 9px; border-radius: 5px; background: #fff; color: #a60700; border: 1px solid #e4c6c4; font-size: 11px; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-controls .requirement-toggle:hover { background: #fff5f4; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-template-controls .requirement-remove-template { color: #596273; border-color: #d7dce3; }
 html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-actions :is(.requirement-edit, .requirement-toggle) {
     display: inline-flex;
     align-items: center;
@@ -3387,7 +3385,8 @@ html[data-portal="admin-staff"] .content-shell .period-detail-page .requirement-
     height: 20px;
     object-fit: contain;
 }
-html[data-portal="admin-staff"] .content-shell .period-detail-page table.admin-data-table thead th:last-child { text-align: center; width: 240px; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page table.admin-data-table thead th:nth-last-child(2) { text-align: left; width: 270px; }
+html[data-portal="admin-staff"] .content-shell .period-detail-page table.admin-data-table thead th:last-child { text-align: left; width: 160px; }
 
 /* Faculty submission records: compact identity, filters, approval, and direct View actions. */
 html[data-portal="admin-staff"] .content-shell .faculty-bins-page .faculty-header { margin: 4px 0 16px; }
@@ -3506,6 +3505,41 @@ html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-da
 html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(10) { width: 10%; }
 html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table :is(th, td):nth-child(11) { width: 7%; }
 html[data-portal="admin-staff"] .content-shell .faculty-bins-page table.admin-data-table thead th:last-child { white-space: nowrap; }
+
+@media (min-width: 601px) and (max-width: 1200px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table {
+        width: 100%;
+        min-width: 900px;
+        table-layout: fixed;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td) {
+        box-sizing: border-box;
+        padding: 13px 10px;
+        overflow-wrap: normal;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(1) { width: 25%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(2) { width: 15%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(3) { width: 14%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(4) { width: 16%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(5) { width: 17%; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):nth-child(6) { width: 13%; white-space: nowrap; }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll .view-bins-link { font-size: 12px; white-space: nowrap; }
+}
+@media (max-width: 600px) {
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll table.admin-data-table :is(th, td):last-child {
+        box-sizing: border-box;
+        width: 112px;
+        min-width: 112px;
+        white-space: nowrap;
+        word-break: normal;
+        overflow-wrap: normal;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll .view-bins-link {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+    html[data-portal="admin-staff"] .content-shell .faculty-overview-page .faculty-overview-table-scroll .view-bins-link span { display: none; }
+}
 
 /* Shared file viewer: faculty Submission Bin is the reference layout. */
 html[data-portal] .content-shell .file-view-page { width: 100%; min-width: 0; color: #344054; }
