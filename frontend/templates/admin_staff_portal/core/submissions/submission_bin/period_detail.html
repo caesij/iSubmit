@@ -62,6 +62,7 @@
                     <th>Status</th>
                     <th>Text Extraction</th>
                     <th>NLP Validation</th>
+                    <th class="template-heading">File Template</th>
                     <th class="action-heading">Action</th>
                 </tr>
             </thead>
@@ -71,7 +72,7 @@
                     {% include 'admin_staff_portal/core/submissions/submission_bin/_requirement_row.html' %}
                 {% empty %}
                     <tr>
-                        <td colspan="7" class="text-center py-4">This period has no requirements.</td>
+                        <td colspan="8" class="text-center py-4">This period has no requirements.</td>
                     </tr>
                 {% endfor %}
             </tbody>

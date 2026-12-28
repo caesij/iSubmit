@@ -28,13 +28,13 @@
 }
 
 /* Seven columns: requirement, audience, deadline, status, file, processing, action. */
-:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(1) { width: 23%; }
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(1) { width: 20%; }
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(2) { width: 14%; }
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(3) { width: 13%; }
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(4) { width: 13%; }
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(5) { width: 10%; }
-:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(6) { width: 14%; }
-:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(7) { width: 13%; }
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(6) { width: 13%; }
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(7) { width: 17%; }
 
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table td {
     height: 56px;
@@ -60,6 +60,16 @@
 
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .file-view-button {
     width: 78px;
+}
+
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table .requirement-template-download {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 150px;
+    min-height: 29px;
+    margin: 0;
+    padding: 5px 8px;
+    font-size: 11px;
 }
 
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table .btn-outline,
@@ -157,5 +167,20 @@
 
     :where([data-css~="upload-files-page"]) .submission-bin-container .data-table td {
         height: auto;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.action-cell > .submission-actions {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.action-cell .requirement-template-download {
+        display: inline-flex;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-height: 44px;
+        margin: 0;
+        padding: 8px 12px;
+        font-size: 12px;
     }
 }

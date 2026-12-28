@@ -6,10 +6,9 @@
         data-processing="{{ row.is_processing|yesno:'true,false' }}"
     >
         <td class="font-bold" data-mobile-label="Requirement">
-            {{ forloop.counter }}. {{ row.requirement.requirement_title }}
-            {% if row.requirement.template_file %}
-                <a class="requirement-template-download" href="{% url 'admin_staff_portal:download_requirement_template' row.requirement.id %}" aria-label="Download template for {{ row.requirement.requirement_title }}">Download Template</a>
-            {% endif %}
+            <div class="requirement-title-row">
+                <span class="requirement-name">{{ forloop.counter }}. {{ row.requirement.requirement_title }}</span>
+            </div>
             {% if row.submission %}{% include 'shared/_late_badge.html' with submission=row.submission %}{% endif %}
             <div class="text-sub">
                 {{ row.requirement.period.get_semester_display }}
@@ -71,7 +70,7 @@
         </td>
 
         <td class="upload-file-cell" data-mobile-label="File">
-            {% if row.draft and row.draft.draft_file %}
+                {% if row.draft and row.draft.draft_file %}
                 <a
                     href="{% url 'faculty_portal:view_uploaded_document' row.draft.id %}"
                     class="file-view-button"
@@ -131,8 +130,11 @@
         </td>
 
         <td class="action-cell" data-mobile-label="Action">
+            <div class="submission-actions">
+                {% if row.requirement.template_file %}
+                    <a class="requirement-template-download" href="{% url 'admin_staff_portal:download_requirement_template' row.requirement.id %}" aria-label="Download template for {{ row.requirement.requirement_title }}">Download Template</a>
+                {% endif %}
             {% if row.draft and row.draft.draft_file %}
-                <div class="submission-actions">
                     <form
                         action="{% if row.is_resubmission %}{% url 'faculty_portal:resubmit_document' row.submission.id %}{% else %}{% url 'faculty_portal:replace_document' row.draft.id %}{% endif %}"
                         method="post"
@@ -164,10 +166,10 @@
                             Submit
                         </button>
                     </form>
-                </div>
-            {% else %}
-                <span class="text-sub">Upload a file to continue.</span>
-            {% endif %}
+                {% else %}
+                    <span class="text-sub">Upload a file to continue.</span>
+                {% endif %}
+            </div>
         </td>
     </tr>
 {% empty %}
