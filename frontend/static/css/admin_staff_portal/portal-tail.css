@@ -463,7 +463,11 @@ body:has(.management-form-dialog[open]) { overflow: hidden; }
 :where([data-css~="submissions"]) .faculty-overview-page {
     display: grid;
     gap: 16px;
+    width: 100%;
+    max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
+    overflow-x: clip;
 }
 :where([data-css~="submissions"]) .faculty-overview-page .faculty-list-filters {
     width: 100%;

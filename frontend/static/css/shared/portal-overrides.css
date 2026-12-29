@@ -4140,6 +4140,27 @@ html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actio
     transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
+@media (max-width: 600px) {
+    html[data-portal] .admin-shell {
+        background: var(--ui-page);
+    }
+
+    html[data-portal] .main-area {
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    html[data-portal] .topbar-controls .notification-wrap {
+        order: 1;
+        margin-left: 0;
+    }
+
+    html[data-portal] .topbar-controls .user-badge {
+        order: 2;
+        margin-left: auto;
+    }
+}
+
 html[data-portal="admin-staff"] .content-shell .period-detail-page .period-actions .period-button img {
     display: block;
     flex: 0 0 14px;
