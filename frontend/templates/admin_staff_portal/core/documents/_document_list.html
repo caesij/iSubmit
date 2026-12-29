@@ -9,41 +9,7 @@
         {% if perms.accounts.access_document_archive %}
             <a href="{% url 'admin_staff_portal:document_archive' %}" class="docs-tab {% if is_archive %}active{% endif %}">Archive</a>
         {% endif %}
-        {% if perms.accounts.manage_document_archive %}
-            <a class="docs-tab docs-tab-action" href="{% url 'admin_staff_portal:imported_document_archive' %}">Imported Documents</a>
-        {% endif %}
     </div>
-    {% if perms.accounts.manage_document_archive %}
-    <section class="document-backup-section" aria-labelledby="document-backup-label">
-        <h2 id="document-backup-label">System Backup</h2>
-        <div class="document-backup-actions" aria-label="System backup actions">
-            <a class="document-backup-button" href="{% url 'admin_staff_portal:export_document_backup' %}">
-                <img src="{% static 'images/Download.svg' %}" alt="" aria-hidden="true">
-                <span>Download Backup</span>
-            </a>
-            <button type="button" class="document-backup-button document-backup-toggle" aria-haspopup="dialog" aria-controls="system-backup-dialog">
-                <img src="{% static 'images/upload.svg' %}" alt="" aria-hidden="true">
-                <span>Upload Backup</span>
-            </button>
-        </div>
-    </section>
-    <dialog class="document-backup-dialog" id="system-backup-dialog" aria-labelledby="system-backup-title">
-        <div class="document-backup-dialog-content">
-            <button type="button" class="document-backup-close" aria-label="Close upload backup dialog">&times;</button>
-            <h2 id="system-backup-title">System Backup</h2>
-        <form method="post" enctype="multipart/form-data" action="{% url 'admin_staff_portal:import_document_backup' %}" class="document-backup-import">
-            {% csrf_token %}
-            <label for="document-backup-file">Choose a system backup ZIP to import</label>
-            <input id="document-backup-file" type="file" name="backup_file" accept=".zip,application/zip" required>
-            <button type="submit" class="document-backup-submit">
-                <img src="{% static 'images/upload.svg' %}" alt="" aria-hidden="true">
-                <span>Import Backup</span>
-            </button>
-        </form>
-        </div>
-    </dialog>
-    <script src="{% static 'js/admin_staff_portal/document-backup-controls.js' %}" defer></script>
-    {% endif %}
     <div class="filter-card">
         <form method="get" action="{% if is_archive %}{% url 'admin_staff_portal:document_archive' %}{% else %}{% url 'admin_staff_portal:document_repo' %}{% endif %}" class="filter-inputs">
             <div class="search-group">
@@ -161,19 +127,4 @@
     {% endif %}
 </div>
 
-<dialog class="backup-import-summary" id="backup-import-summary" aria-labelledby="backup-import-summary-title">
-    <div class="backup-import-summary-content">
-        <button type="button" class="backup-summary-close" data-close-backup-summary aria-label="Close">&times;</button>
-        <h2 id="backup-import-summary-title">Import Summary</h2>
-        <p>Your backup import has finished.</p>
-        <div class="backup-summary-counts">
-            <div><strong id="backup-imported-count">0</strong><span>Imported</span></div>
-            <div><strong id="backup-recovered-count">0</strong><span>Recovered</span></div>
-            <div><strong id="backup-skipped-count">0</strong><span>Skipped</span></div>
-            <div><strong id="backup-failed-count">0</strong><span>Failed</span></div>
-        </div>
-        <button type="button" class="backup-summary-done" data-close-backup-summary>Done</button>
-    </div>
-</dialog>
-<script src="{% static 'js/admin_staff_portal/backup-import-summary.js' %}" defer></script>
 <script src="{% static 'js/admin_staff_portal/documents.js' %}"></script>

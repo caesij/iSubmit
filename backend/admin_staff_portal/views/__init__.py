@@ -18,11 +18,6 @@ from admin_staff_portal.views.core.document_repo_views import (
     bulk_restore_document_view,
     bulk_permanently_delete_document_view,
     document_file_view,
-    export_document_backup_view,
-    import_document_backup_view,
-    imported_document_archive_view,
-    imported_document_file_view,
-    imported_document_download_view,
 )
 
 from admin_staff_portal.views.core.requirement_management_views import (

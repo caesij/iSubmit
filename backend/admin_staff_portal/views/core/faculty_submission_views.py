@@ -21,6 +21,7 @@ from admin_staff_portal.realtime import refresh_submission_pages
 from notifications.services import build_approval_email, notify_user
 from notifications.models import NotificationPreference
 from submissions.models import DocumentMetadata, DocumentSubmission, DocumentRevision, Requirement, active_q
+from submissions.querysets import compliance_document_queryset
 from role_management.models import Role
 from accounts.models import FacultyProfile
 from admin_staff_portal.helpers.submissions import get_active_submissions
@@ -155,7 +156,9 @@ def faculty_submission_bins_view(request, faculty_id):
 
     status = DocumentSubmission.SubmissionStatus
 
-    pending_approval_count = all_submissions.filter(status=status.PENDING_APPROVAL).count()
+    pending_approval_count = compliance_document_queryset(all_submissions).filter(
+        status=status.PENDING_APPROVAL
+    ).count()
 
     can_approve_submissions = (
         request.user.is_superuser
@@ -487,7 +490,8 @@ def approve_selected_submissions_view(request, faculty_id):
                 active_q('requirement__'),
                 pk__in=selected_ids,
                 faculty=faculty_member,
-                status=pending_status
+                is_archived=False,
+                status=pending_status,
             )
             .values_list('pk', flat=True)
         )
@@ -504,7 +508,8 @@ def approve_selected_submissions_view(request, faculty_id):
             active_q('requirement__'),
             pk__in=eligible_ids,
             faculty=faculty_member,
-            status=pending_status
+            is_archived=False,
+            status=pending_status,
         ).update(
             status=approved_status,
             approved_by=request.user,

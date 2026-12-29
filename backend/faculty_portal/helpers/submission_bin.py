@@ -5,7 +5,6 @@ from pathlib import Path
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model
-from django.core.files import File
 from django.db import transaction
 from django.db.models import Count, Max, Q
 from django.shortcuts import redirect
@@ -559,8 +558,22 @@ def _original_filename(draft, metadata):
 
 
 def _copy_draft_to_submission(draft, submission, filename, save):
-    with draft.draft_file.open('rb') as source:
-        submission.document_file.save(filename, File(source), save=save)
+    previous_name = submission.document_file.name
+    try:
+        with draft.draft_file.open('rb') as source:
+            submission.document_file.save(filename, source, save=False)
+
+        if save:
+            submission.save(update_fields=['document_file'])
+    except Exception:
+        new_name = submission.document_file.name
+        if new_name and new_name != previous_name:
+            try:
+                submission.document_file.storage.delete(new_name)
+            except Exception:
+                logger.exception('Could not remove an incomplete submission file %s.', new_name)
+        submission.document_file.name = previous_name
+        raise
 
 
 def _transfer_metadata_to_submission(draft, submission, metadata=None):
@@ -597,12 +610,25 @@ def apply_resubmission(submission, draft, original_name, metadata=None):
     old_file_name = submission.document_file.name
     old_storage = submission.document_file.storage
 
-    _copy_draft_to_submission(draft, submission, original_name, save=False)
-    submission.status = DocumentSubmission.SubmissionStatus.RESUBMITTED
-    submission.resubmitted_at = timezone.now()
-    submission.save(update_fields=['document_file', 'status', 'resubmitted_at'])
-
-    _transfer_metadata_to_submission(draft, submission, metadata)
+    try:
+        _copy_draft_to_submission(draft, submission, original_name, save=False)
+        submission.status = DocumentSubmission.SubmissionStatus.RESUBMITTED
+        submission.resubmitted_at = timezone.now()
+        submission.save(update_fields=[
+            'document_file',
+            'status',
+            'resubmitted_at',
+        ])
+        _transfer_metadata_to_submission(draft, submission, metadata)
+    except Exception:
+        new_file_name = submission.document_file.name
+        if new_file_name and new_file_name != old_file_name:
+            try:
+                old_storage.delete(new_file_name)
+            except Exception:
+                logger.exception('Could not remove an incomplete resubmission file %s.', new_file_name)
+        submission.document_file.name = old_file_name
+        raise
 
     if old_file_name and old_file_name != submission.document_file.name:
         delete_file_after_commit(old_storage, old_file_name)
@@ -627,8 +653,16 @@ def create_submissions(user, rows):
                     slot=row['slot'],
                     status=DocumentSubmission.SubmissionStatus.SUBMITTED
                 )
-                _copy_draft_to_submission(draft, submission, original_name, save=True)
-                _transfer_metadata_to_submission(draft, submission, metadata)
+                try:
+                    _copy_draft_to_submission(draft, submission, original_name, save=True)
+                    _transfer_metadata_to_submission(draft, submission, metadata)
+                except Exception:
+                    if submission.document_file.name:
+                        try:
+                            submission.document_file.storage.delete(submission.document_file.name)
+                        except Exception:
+                            logger.exception('Could not remove an incomplete submission file %s.', submission.document_file.name)
+                    raise
 
             submissions.append(submission)
 
@@ -649,6 +683,7 @@ def _has_completed_required_submissions(faculty_member):
                 'pk',
                 filter=(
                     Q(submission__isnull=True)
+                    | Q(submission__is_archived=True)
                     | Q(submission__status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION)
                 ),
             ),

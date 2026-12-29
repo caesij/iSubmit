@@ -4,9 +4,7 @@ from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 from django.db.models import Q
@@ -21,21 +19,12 @@ from faculty_portal.realtime import refresh_faculty_submission_bin
 from submissions.models import (
     DocumentMetadata,
     DocumentSubmission,
-    ImportedDocumentRecord,
 )
 from admin_staff_portal.helpers.document_repo import (
     _document_redirect,
     _selected_ids,
-    get_imported_document_archive_context,
-    get_imported_document_file_context,
     render_document_list,
 )
-from admin_staff_portal.helpers.document_repo_backup import (
-    BackupLimitExceeded,
-    create_document_backup_archive,
-    import_document_backup,
-)
-
 logger = logging.getLogger(__name__)
 
 TEMPLATE_DIR = 'admin_staff_portal/core/documents'
@@ -277,141 +266,3 @@ def document_file_view(request, document_id):
     }
 
     return render(request, f'{TEMPLATE_DIR}/document_file_view.html', context)
-
-
-@access_required('access_document_repository', 'manage_document_archive')
-@require_http_methods(['GET'])
-def export_document_backup_view(request):
-    try:
-        buffer, document_count = create_document_backup_archive()
-    except BackupLimitExceeded as exc:
-        logger.warning('Document backup export stopped: %s', exc)
-        messages.error(request, str(exc))
-        return redirect('admin_staff_portal:document_repo')
-    except Exception:
-        logger.exception('Unable to create the document backup archive.')
-        messages.error(
-            request,
-            'The document backup could not be completed. '
-            'No partial backup was downloaded.',
-        )
-        return redirect('admin_staff_portal:document_repo')
-
-    response = FileResponse(
-        buffer,
-        as_attachment=True,
-        filename='isubmit-document-backup.zip',
-        content_type='application/zip',
-    )
-    response['Cache-Control'] = 'no-store'
-
-    try:
-        record_audit_event(
-            action=AuditEvent.Action.DOCUMENT_BACKUP_EXPORT,
-            description=(
-                'Exported backup containing '
-                f'{document_count} non-draft document submission(s).'
-            ),
-            request=request,
-            metadata={'count': document_count},
-        )
-    except Exception:
-        logger.exception(
-            'Could not record the document-backup export audit event.'
-        )
-
-    return response
-
-
-@access_required('access_document_repository', 'manage_document_archive')
-@require_http_methods(['POST'])
-def import_document_backup_view(request):
-    repository_url = reverse('admin_staff_portal:document_repo')
-    upload = request.FILES.get('backup_file')
-    source_filename = getattr(upload, 'name', '') or 'unknown backup'
-
-    result = import_document_backup(upload, request.user)
-    imported = result['imported']
-    recovered = result['recovered']
-    skipped = result['skipped']
-    failed = result['failed']
-    batch = result['batch']
-
-    if batch or imported or recovered or skipped or failed:
-        try:
-            record_audit_event(
-                action=AuditEvent.Action.DOCUMENT_BACKUP_IMPORT,
-                description=(
-                    f'Imported {imported} historical document snapshot(s) '
-                    f'from {source_filename}; recovered {recovered}; '
-                    f'skipped {skipped}; failed {failed}.'
-                ),
-                request=request,
-                metadata={
-                    'batch_id': batch.pk if batch else None,
-                    'manifest_version': result['manifest_version'],
-                    'package_sha256': result['package_sha256'],
-                    'imported': imported,
-                    'recovered': recovered,
-                    'skipped': skipped,
-                    'failed': failed,
-                },
-            )
-        except Exception:
-            logger.exception(
-                'Could not record the document-backup import audit event.'
-            )
-
-    return redirect(
-        f'{repository_url}?imported={imported}'
-        f'&recovered={recovered}&skipped={skipped}&failed={failed}'
-    )
-
-
-@access_required('access_document_repository', 'manage_document_archive')
-@require_http_methods(['GET'])
-def imported_document_archive_view(request):
-    context = get_imported_document_archive_context(request)
-    return render(
-        request,
-        f'{TEMPLATE_DIR}/imported_backups.html',
-        context,
-    )
-
-
-@access_required('access_document_repository', 'manage_document_archive')
-@require_http_methods(['GET'])
-def imported_document_file_view(request, record_id):
-    record = get_object_or_404(
-        ImportedDocumentRecord.objects.select_related(
-            'batch',
-            'batch__uploaded_by',
-        ),
-        pk=record_id,
-    )
-
-    if request.GET.get('preview') == '1':
-        return document_preview_response(request, record.original_file)
-
-    context = get_imported_document_file_context(record)
-    return render(
-        request,
-        f'{TEMPLATE_DIR}/imported_document_file_view.html',
-        context,
-    )
-
-
-@access_required('access_document_repository', 'manage_document_archive')
-@require_http_methods(['GET'])
-def imported_document_download_view(request, record_id):
-    record = get_object_or_404(ImportedDocumentRecord, pk=record_id)
-    
-    response = FileResponse(
-        record.original_file.open('rb'),
-        as_attachment=True,
-        filename=record.original_filename,
-    )
-    
-    response['Cache-Control'] = 'private, no-store'
-    
-    return response

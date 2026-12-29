@@ -54,19 +54,25 @@ COMPLIANCE_CHOICES = [('approved', 'Approved'), ('complete', 'Complete'), ('inco
 
 def annotate_upload_progress(faculty):
     from submissions.models import DocumentSubmission, active_q, required_q
+    from submissions.querysets import completed_submission_filter
 
     owed = active_q('upload_slots__requirement__') & required_q('upload_slots__requirement__')
+    completed = completed_submission_filter('upload_slots__submission__')
     status = DocumentSubmission.SubmissionStatus
 
     return faculty.annotate(
         total_count=Count('upload_slots', filter=owed),
         submitted_count=Count(
             'upload_slots__submission',
-            filter=owed & ~Q(upload_slots__submission__status=status.NEEDS_REVISION),
+            filter=owed & completed,
         ),
         approved_count=Count(
             'upload_slots__submission',
-            filter=owed & Q(upload_slots__submission__status=status.APPROVED),
+            filter=(
+                owed
+                & completed
+                & Q(upload_slots__submission__status=status.APPROVED)
+            ),
         ),
     ).annotate(
         compliance_status=Case(

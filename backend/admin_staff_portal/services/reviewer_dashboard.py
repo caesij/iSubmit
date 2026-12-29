@@ -1,14 +1,11 @@
-from collections import OrderedDict
-from datetime import timedelta
-
 from django.contrib.auth import get_user_model
-from django.utils import timezone
-
+from django.db.models import Count, Q
 from role_management.models import Role
 from submissions.models import DocumentSubmission
-from submissions.querysets import active_document_queryset
+from submissions.querysets import compliance_document_queryset
 from submissions.helpers import get_target_faculty_queryset
 from admin_staff_portal.services.department_compliance import get_compliance_by_department
+from admin_staff_portal.services.submission_trends import get_submission_trends
 
 User = get_user_model()
 
@@ -20,7 +17,8 @@ def get_reviewer_dashboard_data():
         is_active=True,
     ).count()
 
-    submissions = active_document_queryset().select_related(
+    activity_submissions = DocumentSubmission.objects.all()
+    submissions = compliance_document_queryset().select_related(
         'faculty',
         'faculty__faculty_profile',
         'requirement__period',
@@ -39,17 +37,24 @@ def get_reviewer_dashboard_data():
         DocumentSubmission.SubmissionStatus.APPROVED
     ]
     
-    submitted_count = submissions.count()
-    
-    completed_reviews_count = submissions.filter(status__in=reviewed_statuses).count()
-
-    under_review_count = submissions.filter(status=DocumentSubmission.SubmissionStatus.UNDER_REVIEW).count()
-
-    returned_count = submissions.filter(status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION).count()
-
-    pending_review_count = submissions.filter(
-        status__in=pending_review_statuses
-    ).count()
+    counts = submissions.aggregate(
+        submitted=Count('pk'),
+        completed_reviews=Count('pk', filter=Q(status__in=reviewed_statuses)),
+        under_review=Count(
+            'pk',
+            filter=Q(status=DocumentSubmission.SubmissionStatus.UNDER_REVIEW),
+        ),
+        returned=Count(
+            'pk',
+            filter=Q(status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION),
+        ),
+        pending_review=Count('pk', filter=Q(status__in=pending_review_statuses)),
+    )
+    submitted_count = counts['submitted']
+    completed_reviews_count = counts['completed_reviews']
+    under_review_count = counts['under_review']
+    returned_count = counts['returned']
+    pending_review_count = counts['pending_review']
 
     review_total = completed_reviews_count + pending_review_count
 
@@ -72,7 +77,7 @@ def get_reviewer_dashboard_data():
         .order_by('-initially_submitted_at')[:5]
     )
 
-    trends = get_submission_trends(submissions)
+    trends = get_submission_trends(activity_submissions)
 
     return {
         'faculty_count': faculty_count,
@@ -90,30 +95,3 @@ def get_reviewer_dashboard_data():
         
         'compliance_by_department': get_compliance_by_department(get_target_faculty_queryset()),
     }
-
-
-def get_submission_trends(submissions):
-    today = timezone.localdate()
-    months = []
-
-    for index in range(5, -1, -1):
-        month_date = today.replace(day=1)
-
-        for _ in range(index):
-            month_date = (month_date - timedelta(days=1)).replace(day=1)
-
-        months.append(month_date)
-
-    results = OrderedDict()
-
-    for month in months:
-        next_month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
-
-        count = submissions.filter(
-            initially_submitted_at__gte=month,
-            initially_submitted_at__lt=next_month,
-        ).count()
-
-        results[month.strftime('%b')] = count
-
-    return [{'month': month, 'count': count} for month, count in results.items()]

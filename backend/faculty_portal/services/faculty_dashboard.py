@@ -3,7 +3,7 @@ from django.utils import timezone
 from core.date_formatting import format_display_date
 
 from submissions.models import DocumentSubmission, SubmissionPeriod, UploadSlot
-from submissions.querysets import active_document_queryset
+from submissions.querysets import compliance_document_queryset
 
 Status = DocumentSubmission.SubmissionStatus
 
@@ -12,7 +12,7 @@ def get_dashboard_data(user):
     owed = UploadSlot.objects.active().required().filter(faculty=user)
     total_requirements = owed.count()
 
-    submissions = active_document_queryset().filter(faculty=user, slot__in=owed)
+    submissions = compliance_document_queryset().filter(faculty=user, slot__in=owed)
 
     counts = submissions.aggregate(
         approved_count=Count('id', filter=Q(status=Status.APPROVED)),
@@ -50,8 +50,9 @@ def get_upcoming_deadlines(owed, user):
     rows = (
         owed
         .filter(
-            Q(submission__isnull=True) |
-            Q(submission__status=Status.NEEDS_REVISION)
+            Q(submission__isnull=True)
+            | Q(submission__status=Status.NEEDS_REVISION)
+            | Q(submission__is_archived=True)
         )
         .values(
             'requirement_id',
