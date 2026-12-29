@@ -26,6 +26,9 @@
     font-size: 12px;
     white-space: nowrap;
 }
+:where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(5) {
+    text-align: center;
+}
 
 /* Seven columns: requirement, audience, deadline, status, file, processing, action. */
 :where([data-css~="upload-files-page"]) .submission-bin-container .data-table th:nth-child(1) { width: 20%; }
@@ -167,6 +170,20 @@
 
     :where([data-css~="upload-files-page"]) .submission-bin-container .data-table td {
         height: auto;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.upload-file-cell {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.upload-file-cell > .upload-file-form {
+        display: flex;
+        justify-content: center !important;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.upload-file-cell > .upload-file-form > .btn-outline-danger {
+        margin: 0 !important;
+    }
+    html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.upload-file-cell::before {
+        text-align: center;
     }
     html[data-css~="upload-files-page"] .content-shell .submission-bin-container .data-table td.action-cell > .submission-actions {
         display: flex;

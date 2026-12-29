@@ -16,7 +16,6 @@
 
 
     <div class="audit-intro">
-    <div class="audit-export-actions"><a class="btn-action" href="{% url 'audits:export_audit_trail' %}?{{ request.GET.urlencode }}">Export CSV</a></div>
         <div>
             <h2>Administrative Access</h2>
             <p>A chronological record of account, role, program, document, and submission actions.</p>
@@ -48,6 +47,7 @@
                 <p>Search by administrator, action, target, description, or IP address.</p>
             </div>
             <div class="audit-card-heading-actions">
+                <a class="audit-button danger" href="{% url 'audits:export_audit_trail' %}?{{ request.GET.urlencode }}">Export CSV</a>
                 <span class="audit-result-count">{{ matching_records }} record{{ matching_records|pluralize }}</span>
                 {% if request.user.is_admin %}
                     <button type="button" class="audit-button danger" data-open-audit-purge>Delete oldest 30</button>

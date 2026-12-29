@@ -46,6 +46,10 @@
 .submission-bin-page .requirements-table-card .status-badge { min-width: 70px; padding: 7px 10px; font-size: 13px; font-weight: 600; }
 .submission-bin-page .view-all-link { color: #ad0800; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .submission-bin-page .view-all-link span { margin-left: 5px; }
+.submission-bin-page .requirements-table-card .action-cell,
+.submission-bin-page .requirements-table-card .action-heading { min-width: 112px; white-space: nowrap; }
+.submission-bin-page .requirements-table-card .view-all-link { display: inline-flex; align-items: center; gap: 5px; }
+.submission-bin-page .requirements-table-card .view-all-link span { margin-left: 0; flex: 0 0 auto; }
 .submission-bin-page a:focus-visible, .submission-bin-page select:focus-visible { outline: 2px solid #ad0800; outline-offset: 3px; }
 @media (max-width: 600px) {
     .submission-bin-page .filter-form { gap: 12px; }
@@ -539,8 +543,9 @@ body:has(.requirement-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   :where([data-portal="admin-staff"]) .content-shell { padding: 16px 12px; }
   :where([data-portal="admin-staff"]) .topbar-controls .global-search { flex: 1 0 100%; order: 3; }
+  :where([data-portal="admin-staff"]) .topbar-controls .user-badge { order: 2; }
   :where([data-portal="admin-staff"]) .notification-trigger { position: relative; }
-  :where([data-portal="admin-staff"]) .notification-wrap { margin-left: auto; position: static; }
+  :where([data-portal="admin-staff"]) .notification-wrap { order: 1; margin-left: 0; position: static; }
   :where([data-portal="admin-staff"]) .notif-dropdown { left: 12px; right: 12px; top: 100%; width: auto; max-width: none; }
   :where([data-portal="admin-staff"]) .notif-dropdown-list { max-height: min(320px, 45dvh); }
   :where([data-portal="admin-staff"]) .content-shell :is(.profile-card, .settings-card) { padding: 18px 14px; }
