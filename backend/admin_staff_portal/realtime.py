@@ -59,3 +59,4 @@ def refresh_document_surfaces(faculty_ids):
     for faculty_id in faculty_ids:
         send_to_group(f'user_{faculty_id}', 'documents.update', data)
         send_to_group(f'user_{faculty_id}', 'dashboard.update', data)
+        send_to_group(f'user_{faculty_id}', 'my-submissions.update')

@@ -1,10 +1,8 @@
-from django.db.models import Count, Q
+from django.db.models import Count
 
 from programs.models import Program
-from submissions.models import DocumentSubmission, UploadSlot
-
-
-Status = DocumentSubmission.SubmissionStatus
+from submissions.models import UploadSlot
+from submissions.querysets import completed_submission_filter
 
 
 def get_compliance_by_department(faculty):
@@ -38,10 +36,7 @@ def get_compliance_by_department(faculty):
             total_slots=Count('pk'),
             completed_slots=Count(
                 'submission',
-                filter=(
-                    Q(submission__isnull=False)
-                    & ~Q(submission__status=Status.NEEDS_REVISION)
-                ),
+                filter=completed_submission_filter(),
             ),
         )
         .order_by()

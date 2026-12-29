@@ -11,7 +11,7 @@ from accounts.decorators import access_required
 from admin_staff_portal.helpers.doc_repo_search import order_by_submitted_at, search_documents
 from submissions.models import DocumentMetadata, DocumentSubmission
 from submissions.helpers import get_submission_return_remarks
-from submissions.querysets import active_document_queryset
+from submissions.querysets import active_document_queryset, compliance_document_queryset
 
 TEMPLATE_DIR = 'faculty_portal/core/my_submissions'
 RELATED_DOCUMENT_FIELDS = (
@@ -71,7 +71,7 @@ def submissions_list(request):
 
     context = {
         'submitted_documents': _submission_filters(request, all_submissions),
-        'stats': _submission_stats(all_submissions),
+        'stats': _submission_stats(compliance_document_queryset(all_submissions)),
         'status_choices': DocumentSubmission.SubmissionStatus.choices,
         'search_query': request.GET.get('q', '').strip(),
     }
@@ -92,7 +92,7 @@ def submissions_data_view(request):
     )
     
     response = JsonResponse({
-        'stats': _submission_stats(all_submissions),
+        'stats': _submission_stats(compliance_document_queryset(all_submissions)),
         'rows_html': rows_html,
     })
     

@@ -73,7 +73,7 @@
                     {% if perms.accounts.access_document_repository or perms.accounts.access_document_archive %}
                         <li class="nav-item">
                             <a
-                                class="nav-link {% if current_url == 'document_repo' or current_url == 'document_archive' or current_url == 'document_file_view' or current_url == 'imported_document_archive' or current_url == 'imported_document_file_view' %}active{% endif %}"
+                                class="nav-link {% if current_url == 'document_repo' or current_url == 'document_archive' or current_url == 'document_file_view' %}active{% endif %}"
                                 href="{% if perms.accounts.access_document_repository %}{% url 'admin_staff_portal:document_repo' %}{% else %}{% url 'admin_staff_portal:document_archive' %}{% endif %}"
                             >
                                 <span class="icon">
@@ -263,7 +263,7 @@
                             <span class="page-icon">
                                 <img src="{% static 'images/submissions.svg' %}" alt="Submissions icon">
                             </span>
-                        {% elif current_url == 'document_repo' or current_url == 'document_archive' or current_url == 'document_file_view' or current_url == 'imported_document_archive' or current_url == 'imported_document_file_view' or current_url == 'archive_document' or current_url == 'restore_document' or current_url == 'permanently_delete_document' %}
+                        {% elif current_url == 'document_repo' or current_url == 'document_archive' or current_url == 'document_file_view' or current_url == 'archive_document' or current_url == 'restore_document' or current_url == 'permanently_delete_document' %}
                             <span class="page-icon">
                                 <img src="{% static 'images/documents.svg' %}" alt="Documents icon">
                             </span>

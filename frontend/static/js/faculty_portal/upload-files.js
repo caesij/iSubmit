@@ -5,7 +5,7 @@
     document.addEventListener("DOMContentLoaded", () => {
         const tableBody = document.getElementById("submission-bin-body");
         const uploadLoading = document.getElementById("upload-loading");
-        if (!tableBody || !dataUrl) return;
+        if (!tableBody) return;
 
         let refreshController = null;
         let pollTimer = null;
@@ -15,6 +15,74 @@
         const showUploadLoading = () => {
             if (uploadLoading) uploadLoading.hidden = false;
         };
+
+        const hideUploadLoading = () => {
+            if (uploadLoading) uploadLoading.hidden = true;
+        };
+
+        // Keep file submission with the page-specific upload code. This avoids
+        // relying on the shared template-actions script to initialize correctly.
+        // Delegation also covers rows replaced by the periodic Submission Bin refresh.
+        document.addEventListener("change", (event) => {
+            const input = event.target;
+            if (!(input instanceof HTMLInputElement) ||
+                !input.matches("#submission-bin-body input[type='file'][data-auto-upload]")) {
+                return;
+            }
+
+            if (!input.files || input.files.length === 0) return;
+
+            const uploadArea = input.closest("[data-max-upload-bytes]");
+            const maxBytes = Number(uploadArea?.dataset.maxUploadBytes || 0);
+            if (maxBytes > 0 && Array.from(input.files).some((file) => file.size > maxBytes)) {
+                const errorMessage = uploadArea?.dataset.uploadSizeErrorMessage ||
+                    "The selected file exceeds the upload size limit.";
+                input.value = "";
+                window.showPortalMessage?.(errorMessage, "error");
+                return;
+            }
+
+            const form = input.form;
+            if (!form) {
+                console.error("The selected upload input is not associated with a form.");
+                window.showPortalMessage?.(
+                    "The upload form could not be found. Please refresh the page and try again.",
+                    "error"
+                );
+                return;
+            }
+
+            activeUploadRow = input.closest("tr[data-slot-id]");
+            showUploadLoading();
+
+            // Submit after the file-input change event has finished. This also
+            // allows the upload row to be marked busy before background refreshes run.
+            window.setTimeout(() => {
+                if (!input.isConnected || !input.files || input.files.length === 0) {
+                    activeUploadRow = null;
+                    hideUploadLoading();
+                    return;
+                }
+
+                try {
+                    if (typeof form.requestSubmit === "function") {
+                        form.requestSubmit();
+                    } else {
+                        // Older browser fallback; a file has already been selected
+                        // and server-side validation remains authoritative.
+                        HTMLFormElement.prototype.submit.call(form);
+                    }
+                } catch (error) {
+                    console.error("Could not submit the selected document:", error);
+                    activeUploadRow = null;
+                    hideUploadLoading();
+                    window.showPortalMessage?.(
+                        "The upload could not be started. Please refresh the page and try again.",
+                        "error"
+                    );
+                }
+            }, 0);
+        }, true);
 
         const hasInProgressChecks = () =>
             tableBody.querySelector('tr[data-processing="true"]') !== null;
@@ -102,13 +170,6 @@
             }
         }
 
-        document.addEventListener("change", (event) => {
-            const input = event.target;
-            if (!input.matches("#submission-bin-body input[type='file'][data-auto-upload]")) return;
-            activeUploadRow = input.closest("tr[data-slot-id]");
-            showUploadLoading();
-        }, true);
-
         document.addEventListener("submit", (event) => {
             if (event.target.matches("#submission-bin-body form") &&
                 event.target.querySelector('input[type="file"]')) {
@@ -123,6 +184,8 @@
         });
 
         document.addEventListener("submission-bin-update", refreshSubmissionBin);
+
+        if (!dataUrl) return;
 
         scheduleStatusPolling();
         scheduleDeadlineRefresh();

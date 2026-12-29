@@ -5,7 +5,7 @@ from zipfile import ZipFile
 
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 
 from submissions.models import DocumentSubmission
 
@@ -142,4 +142,3 @@ class SubmissionFileValidationTests(SimpleTestCase):
         uploaded_file = SimpleUploadedFile('corrupt.pdf', b'%PDF-this-is-not-a-valid-pdf')
         with self.assertRaises(ValidationError):
             validate_submission_file(uploaded_file)
-

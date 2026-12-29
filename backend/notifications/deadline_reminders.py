@@ -28,6 +28,7 @@ def _outstanding_required_slots(period=None):
         .filter(
             Q(submission__isnull=True)
             | Q(submission__status=DocumentSubmission.SubmissionStatus.NEEDS_REVISION)
+            | Q(submission__is_archived=True)
         )
     )
 

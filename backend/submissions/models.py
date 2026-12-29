@@ -115,19 +115,18 @@ class RequirementBase(models.Model):
 
 class SubmissionPeriodQuerySet(models.QuerySet):
     def with_progress(self):
-        owed = Q(requirements__status=StatusModel.ReqStatus.ACTIVE) & required_q('requirements__')
-        needs_revision = DocumentSubmission.SubmissionStatus.NEEDS_REVISION
+        owed = active_q('requirements__') & required_q('requirements__')
 
         return self.annotate(
             requirement_count=Count(
                 'requirements',
-                filter=Q(requirements__status=StatusModel.ReqStatus.ACTIVE),
+                filter=active_q('requirements__'),
                 distinct=True,
             ),
             total_slots=Count('requirements__slots', filter=owed),
             submitted_slots=Count(
                 'requirements__slots__submission',
-                filter=owed & ~Q(requirements__slots__submission__status=needs_revision),
+                filter=owed & completed_submission_q('requirements__slots__submission__'),
             ),
         )
 
@@ -189,11 +188,14 @@ class RequirementQuerySet(models.QuerySet):
         return self.filter(active_q())
 
     def with_progress(self):
-        needs_revision = DocumentSubmission.SubmissionStatus.NEEDS_REVISION
+        active_required = active_q() & required_q()
 
         return self.annotate(
-            total_slots=Count('slots'),
-            submitted_slots=Count('slots__submission', filter=~Q(slots__submission__status=needs_revision)),
+            total_slots=Count('slots', filter=active_required),
+            submitted_slots=Count(
+                'slots__submission',
+                filter=active_required & completed_submission_q('slots__submission__'),
+            ),
         )
 
 
@@ -364,13 +366,12 @@ class UploadSlotQuerySet(models.QuerySet):
         return self.filter(required_q('requirement__'))
 
     def progress_by_faculty(self):
-        needs_revision = DocumentSubmission.SubmissionStatus.NEEDS_REVISION
         return (
             self.active().required()
             .values('faculty')
             .annotate(
                 total=Count('pk'),
-                completed=Count('submission', filter=~Q(submission__status=needs_revision)),
+                completed=Count('submission', filter=completed_submission_q()),
             )
         )
 
@@ -466,6 +467,7 @@ class DocumentSubmission(models.Model):
         NEEDS_REVISION = 'NEEDS_REVISION', 'Needs Revision'
         RESUBMITTED = 'RESUBMITTED', 'Resubmitted'
         APPROVED = 'APPROVED', 'Approved'
+
 
     id = models.UUIDField(
         primary_key=True,
@@ -572,6 +574,15 @@ class DocumentSubmission(models.Model):
 
     def __str__(self):
         return f'Submission: {self.requirement.requirement_title} by {self.faculty.get_full_name()}'
+
+
+
+def completed_submission_q(prefix='submission__'):
+    """Return the conditions a submission must meet to complete a required slot."""
+    return (
+        Q(**{f'{prefix}is_archived': False})
+        & ~Q(**{f'{prefix}status': DocumentSubmission.SubmissionStatus.NEEDS_REVISION})
+    )
 
 
 class DocumentRevision(models.Model):
@@ -786,45 +797,3 @@ def resync_upload_slots_for_new_user(sender, instance, created, **kwargs):
 
     for period in SubmissionPeriod.objects.filter(status=StatusModel.ReqStatus.ACTIVE):
         transaction.on_commit(lambda period=period: sync_upload_slots(period))
-
-
-class DocumentArchiveBatch(models.Model):
-    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
-    source_filename = models.CharField(max_length=255)
-    imported_at = models.DateTimeField(auto_now_add=True)
-    manifest_version = models.PositiveSmallIntegerField(default=1)
-    record_count = models.PositiveIntegerField(default=0)
-    checksum_verified = models.BooleanField(default=False)
-    package_sha256 = models.CharField(max_length=64, unique=True)
-
-    class Meta:
-        ordering = ['-imported_at']
-
-
-class ImportedDocumentRecord(models.Model):
-    batch = models.ForeignKey(
-        DocumentArchiveBatch,
-        on_delete=models.CASCADE,
-        related_name='documents'
-    )
-    original_file = models.FileField(upload_to='imported-document-archives/')
-    original_filename = models.CharField(max_length=512)
-    snapshot = models.JSONField(default=dict)
-    source_record_id = models.CharField(max_length=64, blank=True)
-
-    content_sha256 = models.CharField(max_length=64)
-    snapshot_sha256 = models.CharField(
-        max_length=64,
-        unique=True,
-        editable=False,
-    )
-
-    faculty_key = models.CharField(max_length=128, blank=True)
-    requirement_key = models.CharField(max_length=255, blank=True)
-    academic_year = models.CharField(max_length=32, blank=True)
-    semester = models.CharField(max_length=32, blank=True)
-
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ['-created_at']

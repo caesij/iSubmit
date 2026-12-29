@@ -4,7 +4,7 @@ from django.utils import timezone
 from admin_staff_portal.services.department_compliance import get_compliance_by_department
 from submissions.helpers import annotate_upload_progress, get_target_faculty_queryset
 from submissions.models import DocumentSubmission, Requirement, StatusModel, UploadSlot
-from submissions.querysets import active_document_queryset
+from submissions.querysets import completed_submission_filter, compliance_document_queryset
 
 Status = DocumentSubmission.SubmissionStatus
 
@@ -62,10 +62,7 @@ def get_compliance_report_data():
 
     required_slots = UploadSlot.objects.active().required().aggregate(
         total=Count('pk'),
-        completed=Count(
-            'submission',
-            filter=~Q(submission__status=Status.NEEDS_REVISION),
-        ),
+        completed=Count('submission', filter=completed_submission_filter()),
     )
     
     active_requirements = Requirement.objects.active().filter(
@@ -77,7 +74,7 @@ def get_compliance_report_data():
         required=Count('pk', filter=Q(is_required=True)),
     )
 
-    documents = active_document_queryset()
+    documents = compliance_document_queryset()
     document_counts = documents.aggregate(
         total_submitted=Count('pk'),
         submitted=Count('pk', filter=Q(status=Status.SUBMITTED)),

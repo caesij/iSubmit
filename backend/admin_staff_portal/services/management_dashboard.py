@@ -1,12 +1,9 @@
-from collections import OrderedDict
-from datetime import timedelta
-
-from django.db.models import Count, Q
-from django.utils import timezone
-
-from submissions.helpers import get_target_faculty_queryset
-from submissions.models import DocumentSubmission, Requirement, UploadSlot
+from django.db.models import Count, F, Q
+from submissions.helpers import annotate_upload_progress, get_target_faculty_queryset
+from submissions.models import DocumentSubmission, Requirement
+from submissions.querysets import compliance_document_queryset
 from admin_staff_portal.services.department_compliance import get_compliance_by_department
+from admin_staff_portal.services.submission_trends import get_submission_trends
 
 Status = DocumentSubmission.SubmissionStatus
 
@@ -15,7 +12,8 @@ def get_management_dashboard_data():
     faculty = get_target_faculty_queryset()
     faculty_count = faculty.count()
 
-    submissions = DocumentSubmission.objects.all()
+    activity_submissions = DocumentSubmission.objects.all()
+    submissions = compliance_document_queryset()
 
     counts = submissions.aggregate(
         approved=Count('id', filter=Q(status=Status.APPROVED)),
@@ -68,7 +66,7 @@ def get_management_dashboard_data():
         'not_submitted_percentage': percentage(not_submitted_count, faculty_count),
 
         'documents_overview': documents_overview,
-        'submission_trends': get_submission_trends(submissions),
+        'submission_trends': get_submission_trends(activity_submissions),
         
         'compliance_by_department': get_compliance_by_department(faculty),
     }
@@ -87,36 +85,23 @@ def get_compliance_counts(faculty):
     
     # Faculty who owe no uploads are skipped
     
-    rows = list(UploadSlot.objects.filter(faculty__in=faculty).progress_by_faculty())
-
-    fully_compliant = sum(1 for row in rows if row['completed'] == row['total'])
-    not_submitted = sum(1 for row in rows if row['completed'] == 0)
-
-    return fully_compliant, len(rows) - fully_compliant - not_submitted, not_submitted
-
-
-def get_submission_trends(submissions):
-    today = timezone.localdate()
-    months = []
-
-    for index in range(5, -1, -1):
-        month_date = today.replace(day=1)
-
-        for _ in range(index):
-            month_date = (month_date - timedelta(days=1)).replace(day=1)
-
-        months.append(month_date)
-
-    results = OrderedDict()
-
-    for month in months:
-        next_month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
-
-        count = submissions.filter(
-            initially_submitted_at__gte=month,
-            initially_submitted_at__lt=next_month,
-        ).count()
-
-        results[month.strftime('%b')] = count
-
-    return [{'month': month, 'count': count} for month, count in results.items()]
+    counts = annotate_upload_progress(faculty).aggregate(
+        fully_compliant=Count(
+            'pk',
+            filter=Q(total_count__gt=0, submitted_count=F('total_count')),
+        ),
+        in_progress=Count(
+            'pk',
+            filter=Q(total_count__gt=0, submitted_count__gt=0)
+            & ~Q(submitted_count=F('total_count')),
+        ),
+        not_submitted=Count(
+            'pk',
+            filter=Q(total_count__gt=0, submitted_count=0),
+        ),
+    )
+    return (
+        counts['fully_compliant'],
+        counts['in_progress'],
+        counts['not_submitted'],
+    )

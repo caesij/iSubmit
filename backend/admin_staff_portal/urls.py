@@ -18,11 +18,6 @@ urlpatterns = [
     
     # Document Repo URLs
     path('documents/document_repository/', views.document_repo_view, name='document_repo'),
-    path('documents/backup/export/', views.export_document_backup_view, name='export_document_backup'),
-    path('documents/backup/import/', views.import_document_backup_view, name='import_document_backup'),
-    path('documents/backup/imported/', views.imported_document_archive_view, name='imported_document_archive'),
-    path('documents/backup/imported/<int:record_id>/view/', views.imported_document_file_view, name='imported_document_file_view'),
-    path('documents/backup/imported/<int:record_id>/download/', views.imported_document_download_view, name='imported_document_download'),
     path('documents/document_archive/', views.document_archive_view, name='document_archive'),
     path('documents/<uuid:document_id>/archive/', views.archive_document_view, name='archive_document'),
     path('documents/<uuid:document_id>/restore/', views.restore_document_view, name='restore_document'),
